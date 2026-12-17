@@ -1,12 +1,14 @@
 <script setup>
 import HeroCarousel from '../components/HeroCarousel.vue'
 import CampaignBanners from '../components/CampaignBanners.vue'
+import CampaignGrid from '../components/CampaignGrid.vue'
 </script>
 
 <template>
   <main class="home-page">
     <HeroCarousel />
     <CampaignBanners />
+    <CampaignGrid />
   </main>
 </template>
 
