@@ -1,9 +1,12 @@
 <script setup>
+import { ref } from 'vue'
 import Carousel from 'primevue/carousel'
 import Button from 'primevue/button'
 import phoneImage from '../assets/hero/phone.png'
 import laptopImage from '../assets/hero/laptop.png'
 import headphonesImage from '../assets/hero/headphones.png'
+
+const activePage = ref(0)
 
 const campaigns = [
   {
@@ -54,6 +57,7 @@ const campaigns = [
 
     <Carousel
       :value="campaigns"
+      v-model:page="activePage"
       :num-visible="1"
       :num-scroll="1"
       :circular="true"
@@ -88,6 +92,23 @@ const campaigns = [
         </article>
       </template>
     </Carousel>
+
+    <nav class="campaign-previews" aria-label="Kampanya önizlemeleri">
+      <button
+        v-for="(campaign, index) in campaigns"
+        :key="campaign.id"
+        class="campaign-preview"
+        :class="{ 'is-active': activePage === index }"
+        type="button"
+        :aria-label="`${campaign.eyebrow}: ${campaign.visualLabel}`"
+        :aria-current="activePage === index ? 'true' : undefined"
+        @click="activePage = index"
+      >
+        <img :src="campaign.image" :alt="campaign.visualLabel" />
+        <span>{{ campaign.eyebrow }}</span>
+        <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+      </button>
+    </nav>
 
     <div class="carousel-caption" aria-hidden="true">
       <span class="caption-line"></span>
@@ -321,6 +342,71 @@ const campaigns = [
   font-weight: 600;
 }
 
+.campaign-previews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.campaign-preview {
+  display: flex;
+  min-width: 0;
+  min-height: 76px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 13px;
+  border: 1px solid #e8e3dd;
+  border-radius: 7px;
+  color: #4a4540;
+  background: rgb(255 255 255 / 84%);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.campaign-preview:hover {
+  border-color: rgb(249 115 22 / 55%);
+  background: #fff;
+}
+
+.campaign-preview.is-active {
+  border-color: #f97316;
+  box-shadow: 0 0 0 1px #f97316;
+  background: #fffaf6;
+}
+
+.campaign-preview img {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 auto;
+  border-radius: 4px;
+  background: #fff8f1;
+  object-fit: contain;
+}
+
+.campaign-preview span {
+  min-width: 0;
+  flex: 1;
+  color: #4d4741;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.campaign-preview > i {
+  color: #f97316;
+  font-size: 12px;
+}
+
+.campaign-preview:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 3px;
+}
+
 .caption-line {
   width: 28px;
   height: 2px;
@@ -397,6 +483,29 @@ const campaigns = [
     min-height: 0;
     grid-template-columns: 1fr;
     grid-template-rows: minmax(0, 1fr) 300px;
+  }
+
+  .campaign-previews {
+    gap: 8px;
+  }
+
+  .campaign-preview {
+    min-height: 66px;
+    gap: 7px;
+    padding: 6px;
+  }
+
+  .campaign-preview img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .campaign-preview span {
+    font-size: 10px;
+  }
+
+  .campaign-preview > i {
+    display: none;
   }
 
   .campaign-copy {
