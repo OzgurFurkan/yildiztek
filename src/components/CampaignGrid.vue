@@ -1,4 +1,5 @@
 <script setup>
+import { RouterLink } from 'vue-router'
 import robotVacuumImage from '../assets/campaigns/robot-vacuum.png'
 import gameConsoleImage from '../assets/campaigns/game-console.png'
 import smartwatchImage from '../assets/campaigns/smartwatch.png'
@@ -75,11 +76,13 @@ const campaigns = [
     </div>
 
     <div class="campaign-grid">
-      <article
+      <RouterLink
         v-for="(campaign, index) in campaigns"
         :key="campaign.id"
         class="campaign-card"
         :class="campaign.theme"
+        :to="{ name: 'category', params: { slug: campaign.id } }"
+        :aria-label="`${campaign.title} kategorisini incele`"
       >
         <div class="campaign-visual">
           <span class="visual-index">0{{ index + 1 }}</span>
@@ -97,7 +100,7 @@ const campaigns = [
             <i class="pi pi-arrow-up-right"></i>
           </div>
         </div>
-      </article>
+      </RouterLink>
     </div>
   </section>
 </template>
@@ -169,10 +172,17 @@ const campaigns = [
   border-radius: 8px;
   background: #fff;
   box-shadow: 0 4px 14px rgb(46 38 31 / 3%);
+  color: inherit;
+  text-decoration: none;
   transition:
     border-color 180ms ease,
     box-shadow 180ms ease,
     transform 180ms ease;
+}
+
+.campaign-card:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 3px;
 }
 
 .campaign-card:hover {
