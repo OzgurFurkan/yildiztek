@@ -1,6 +1,9 @@
 <script setup>
 import Carousel from 'primevue/carousel'
 import Button from 'primevue/button'
+import phoneImage from '../assets/hero/phone.png'
+import laptopImage from '../assets/hero/laptop.png'
+import headphonesImage from '../assets/hero/headphones.png'
 
 const campaigns = [
   {
@@ -10,8 +13,8 @@ const campaigns = [
     description: 'Yeni nesil akıllı telefonlarla her anın en iyi halini yakala.',
     offer: 'Seçili modellerde lansmana özel fırsatlar',
     action: 'Telefonları keşfet',
-    icon: 'pi-mobile',
-    visualLabel: 'Akıllı telefon görsel alanı',
+    image: phoneImage,
+    visualLabel: 'Akıllı telefon',
     theme: 'campaign-phone',
   },
   {
@@ -21,8 +24,8 @@ const campaigns = [
     description: 'İş, üretim ve oyun için güçlü dizüstü bilgisayar seçenekleri.',
     offer: 'Seçili bilgisayarlarda kaçırılmayacak fiyatlar',
     action: 'Bilgisayarları keşfet',
-    icon: 'pi-desktop',
-    visualLabel: 'Dizüstü bilgisayar görsel alanı',
+    image: laptopImage,
+    visualLabel: 'Dizüstü bilgisayar',
     theme: 'campaign-laptop',
   },
   {
@@ -32,8 +35,8 @@ const campaigns = [
     description: 'Günün her anına eşlik edecek kulaklıklarla kendi alanını yarat.',
     offer: 'Favori ses ürünlerinde özel fırsatlar',
     action: 'Kulaklıkları keşfet',
-    icon: 'pi-headphones',
-    visualLabel: 'Kulaklık görsel alanı',
+    image: headphonesImage,
+    visualLabel: 'Kulaklık',
     theme: 'campaign-audio',
   },
 ]
@@ -73,15 +76,11 @@ const campaigns = [
             <Button class="campaign-action" :label="data.action" icon="pi pi-arrow-right" icon-pos="right" />
           </div>
 
-          <div class="campaign-art" :aria-label="data.visualLabel" role="img">
+          <div class="campaign-art">
             <div class="art-orbit orbit-one"></div>
             <div class="art-orbit orbit-two"></div>
             <div class="art-stamp"><i class="pi pi-star-fill" aria-hidden="true"></i> YILDIZTEK SEÇİMİ</div>
-            <div class="product-placeholder">
-              <div class="placeholder-glow"></div>
-              <i class="pi" :class="data.icon" aria-hidden="true"></i>
-              <span>Görsel alanı</span>
-            </div>
+            <img class="campaign-product-image" :src="data.image" :alt="data.visualLabel" />
             <div class="art-index">0{{ campaigns.findIndex((campaign) => campaign.id === data.id) + 1 }} <span>/ 03</span></div>
           </div>
 
@@ -154,8 +153,10 @@ const campaigns = [
 .campaign-slide {
   position: relative;
   display: grid;
-  min-height: 430px;
+  height: 430px;
+  min-height: 0;
   grid-template-columns: 1fr 0.94fr;
+  grid-template-rows: minmax(0, 1fr);
   overflow: hidden;
   isolation: isolate;
 }
@@ -227,54 +228,21 @@ const campaigns = [
 .campaign-art {
   position: relative;
   display: grid;
-  min-height: 430px;
+  height: 100%;
+  min-height: 0;
   overflow: hidden;
   place-items: center;
 }
 
-.product-placeholder {
+.campaign-product-image {
   position: relative;
   z-index: 1;
-  display: flex;
-  width: min(66%, 330px);
-  aspect-ratio: 1 / 0.82;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  overflow: hidden;
-  border: 1px dashed rgb(92 73 57 / 35%);
-  border-radius: 10px;
-  color: #60574f;
-  background: rgb(255 255 255 / 54%);
-  box-shadow: 0 24px 56px rgb(62 46 32 / 12%);
-  backdrop-filter: blur(5px);
-}
-
-.product-placeholder > i {
-  position: relative;
-  z-index: 1;
-  color: #f97316;
-  font-size: clamp(66px, 9vw, 112px);
-}
-
-.product-placeholder > span {
-  position: relative;
-  z-index: 1;
-  padding: 5px 9px;
-  border-radius: 3px;
-  color: #6a615a;
-  background: rgb(255 255 255 / 82%);
-  font-size: 10px;
-  font-weight: 650;
-}
-
-.placeholder-glow {
-  position: absolute;
-  width: 70%;
+  display: block;
+  width: min(78%, 390px);
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(249 115 22 / 24%), transparent 68%);
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 22px 24px rgb(34 31 28 / 18%));
 }
 
 .art-orbit {
@@ -292,27 +260,6 @@ const campaigns = [
 .orbit-two {
   width: 410px;
   transform: scaleX(1.15) rotate(34deg);
-}
-
-.art-stamp {
-  position: absolute;
-  z-index: 1;
-  top: 13%;
-  right: 12%;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 12px;
-  border: 1px solid rgb(90 70 51 / 15%);
-  border-radius: 3px;
-  color: #594e43;
-  background: rgb(255 255 255 / 75%);
-  font-size: 9px;
-  font-weight: 750;
-}
-
-.art-stamp i {
-  color: #f97316;
 }
 
 .art-index {
@@ -354,15 +301,6 @@ const campaigns = [
 
 .campaign-laptop .campaign-art {
   background: radial-gradient(ellipse at 48% 51%, #fff 0%, #e8e9e5 57%, #d2d4d0 100%);
-}
-
-.campaign-laptop .product-placeholder {
-  border-color: rgb(50 57 59 / 31%);
-  background: rgb(255 255 255 / 67%);
-}
-
-.campaign-laptop .placeholder-glow {
-  background: radial-gradient(circle, rgb(68 91 96 / 18%), transparent 68%);
 }
 
 .campaign-audio {
@@ -455,8 +393,10 @@ const campaigns = [
   }
 
   .campaign-slide {
-    min-height: 540px;
+    height: 650px;
+    min-height: 0;
     grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) 300px;
   }
 
   .campaign-copy {
@@ -484,17 +424,12 @@ const campaigns = [
   }
 
   .campaign-art {
-    min-height: 210px;
+    height: 300px;
+    min-height: 0;
   }
 
-  .product-placeholder {
-    width: min(43%, 210px);
-    aspect-ratio: 1 / 0.68;
-    gap: 8px;
-  }
-
-  .product-placeholder > i {
-    font-size: 59px;
+  .campaign-product-image {
+    width: min(70%, 300px);
   }
 
   .orbit-one {
@@ -503,11 +438,6 @@ const campaigns = [
 
   .orbit-two {
     width: 290px;
-  }
-
-  .art-stamp {
-    top: 8%;
-    right: 8%;
   }
 
   .art-index {
@@ -549,7 +479,8 @@ const campaigns = [
   }
 
   .campaign-slide {
-    min-height: 560px;
+    height: 660px;
+    grid-template-rows: minmax(0, 1fr) 300px;
   }
 
   .campaign-copy {
@@ -557,17 +488,12 @@ const campaigns = [
   }
 
   .campaign-art {
-    min-height: 220px;
+    height: 300px;
   }
 
-  .product-placeholder {
-    width: 48%;
+  .campaign-product-image {
+    width: min(76%, 290px);
   }
 
-  .art-stamp {
-    right: 6%;
-    padding: 7px 8px;
-    font-size: 8px;
-  }
 }
 </style>
