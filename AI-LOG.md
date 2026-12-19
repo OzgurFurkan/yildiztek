@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-19 | Nuxt 3 PrimeVue entegrasyonu
+- **Kullanılan yapay zekâ aracı:** GitHub Copilot.
+- **İstem özeti:** PrimeVue 5.0.6'yı Nuxt 3.21.11'e `@primevue/nuxt-module` üzerinden bağla; Aura temasını, PrimeIcons CSS'ini ve mevcut lisansı güvenli env değişkeniyle kullan. Pinia'yı ve eski Vite uygulamasını koru.
+- **Çıktı değerlendirmesi:** `@primevue/nuxt-module` **5.0.6** yalnızca devDependency olarak exact sürümle eklendi. Nuxt **3.21.11**, Vue **3.5.47**, TypeScript **5.9.3**, Pinia **3.0.4**, `@pinia/nuxt` **0.10.1**, PrimeVue **5.0.6**, `@primeuix/themes` **3.1.1** ve PrimeIcons **8.1.0** korundu. Modül otomatik bileşen kaydı varsayılanıyla kullanıldı.
+- **Yapılan düzeltmeler:** `nuxt.config.ts` dosyasında Pinia ve PrimeVue modülleri, Aura preset'i, global `primeicons/primeicons.css` ve mevcut strict/typeCheck ayarları korundu. PrimeVue `@primevue/nuxt-module` resmi env desteğiyle `NUXT_PUBLIC_PRIMEUI_LICENSE` değerini kullanır; manuel `options.license`, `runtimeConfig` veya plugin gerekmediğinden config'ten kaldırıldı. `dev`, `build`, `preview` ve `typecheck` scriptlerine `--dotenv .env.local` eklendi. `.env.local` ignore kuralı korundu; eski `VITE_PRIMEUI_LICENSE` ve yeni `NUXT_PUBLIC_PRIMEUI_LICENSE` değişkenleri tutuldu. Lisans değerleri terminale, kaynak koda veya bu günlüğe yazdırılmadı. Eski Vite kodu değiştirilmedi. Commit oluşturulmadı.
+- **Test/doğrulama sonuçları:** `npm.cmd run typecheck` başarılı (`nuxt typecheck --dotenv .env.local`). `npm.cmd run build` exit code `0` (`nuxt build --dotenv .env.local`); PrimeIcons asset'i üretildi. `git diff --check` başarılı. `git check-ignore -v .env.local` dosyanın `.gitignore` içindeki `*.local` kuralıyla yok sayıldığını doğruladı. Paket sürümleri değiştirilmedi ve `npm audit fix` çalıştırılmadı.
+
 ### 2026-12-19 | Nuxt 3 Pinia entegrasyonu
 - **Kullanılan yapay zekâ aracı:** GitHub Copilot.
 - **İstem özeti:** Nuxt 3.21.11 uygulamasına, doğrulanmış sürüm kombinasyonu Pinia 3.0.4 ve `@pinia/nuxt` 0.10.1 ile Pinia entegrasyonu ekle. Eski Vite uygulamasına, PrimeVue entegrasyonuna veya gerçek store geliştirmesine dokunma.
