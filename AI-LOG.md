@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-19 | Nuxt 3 Pinia entegrasyonu
+- **Kullanılan yapay zekâ aracı:** GitHub Copilot.
+- **İstem özeti:** Nuxt 3.21.11 uygulamasına, doğrulanmış sürüm kombinasyonu Pinia 3.0.4 ve `@pinia/nuxt` 0.10.1 ile Pinia entegrasyonu ekle. Eski Vite uygulamasına, PrimeVue entegrasyonuna veya gerçek store geliştirmesine dokunma.
+- **Çıktı değerlendirmesi:** `npm.cmd install --save-exact pinia@3.0.4 @pinia/nuxt@0.10.1` başarılı oldu. `package.json` içinde iki paket exact sürümle kaydedildi; Nuxt 3.21.11, Vue 3.5.47 ve TypeScript 5.9.3 korundu. Nuxt ağacında `@pinia/nuxt@0.10.1`, `@nuxt/kit@3.21.11` ve `pinia@3.0.4` ile çözümlendi. Ayrı devtools/dxup bağımlılık yollarındaki `@nuxt/kit@4.7.1` kayıtlarının kurulum öncesinde de bulunduğu lockfile karşılaştırmasıyla doğrulandı; Nuxt framework 3.21.11 olarak kaldı.
+- **Yapılan düzeltmeler:** `nuxt.config.ts` dosyasına `@pinia/nuxt` modülü eklendi; mevcut TypeScript `strict` ve `typeCheck` ayarları korundu. Manuel `createPinia`, ayrı plugin veya store dosyası oluşturulmadı; store klasörü Nuxt/Pinia modülünün otomatik tanımasına bırakıldı. Eski Vite `src/` ve `main.js` dosyalarına dokunulmadı. Commit oluşturulmadı.
+- **Test/doğrulama sonuçları:** `npm.cmd ls nuxt vue typescript pinia @pinia/nuxt @nuxt/kit` başarılı; beklenen doğrudan sürümler doğrulandı. `npm.cmd run typecheck` hatasız tamamlandı. `npm.cmd run build` tamamlandı (`BUILD_EXIT=0`), Nuxt 3.21.11 ve Vue 3.5.47 ile production çıktısı üretildi. npm kurulum sırasında 14 moderate ve 1 high güvenlik bulgusu bildirdi; `npm audit fix` çalıştırılmadı.
+
 ### 2026-12-18 | Mevcut teknik uyumluluk denetimi
 - **Kullanılan yapay zekâ aracı:** GitHub Copilot.
 - **İstem özeti:** Proje manifesti ve klasör yapısını inceleyerek Nuxt 3 geçiş gereksinimlerini; mevcut teknoloji, sayfa/bileşen/store/composable/commit sayılarını, dokümantasyon durumunu, SSR/routing/bağımlılık risklerini ve varlık kaynaklarının doğrulanması gereken noktalarını raporla. Dosya değiştirme, paket kurma/silme veya commit oluşturma.
