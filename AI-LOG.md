@@ -13,6 +13,20 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Hero carousel autoplay süresi
+- **Kullanılan yapay zekâ aracı:** GitHub Copilot.
+- **İstem özeti:** Hero carousel otomatik slayt geçişini yaklaşık yüzde 15 hızlandır; manuel kontrolleri ve animasyonları değiştirme.
+- **Çıktı değerlendirmesi:** Otomatik geçiş aralığı 6000 ms'den 5100 ms'ye düşürüldü (yüzde 15 azalma). Manuel ok/önizleme geçişleri ve görsel animasyon süreleri aynı kaldı.
+- **Yapılan düzeltmeler:** Yalnızca `components/organisms/HeroCarousel.vue` içindeki `setInterval` süresi değiştirildi.
+- **Test/doğrulama sonuçları:** `npm.cmd run typecheck` başarılı (`nuxt typecheck --dotenv .env.local`). Git commit oluşturulmadı.
+
+### 2026-12-21 | Nuxt ana sayfa bileşenleri migrasyonu
+- **Kullanılan yapay zekâ aracı:** GitHub Copilot.
+- **İstem özeti:** Eski ana sayfa carousel, banner ve kategori grid'ini Nuxt 3 Atomic Design bileşenlerine taşı; strict TypeScript, SSR uyumlu autoplay ve mevcut Yıldıztek responsive tasarımını koru.
+- **Çıktı değerlendirmesi:** `HeroCarousel`, `CampaignBanners` ve `CampaignGrid` organism; tekrar kullanılan kampanya artwork/kartları molecule; `HomeTemplate` sayfa bileşenlerini birleştiriyor. Carousel `onMounted` içinde 6 saniyelik timer başlatıp `onUnmounted` içinde temizliyor; SSR sırasında browser timer çalıştırmıyor. Kampanya içerikleri ve kategori slug'ları korundu.
+- **Yapılan düzeltmeler:** Bileşenler `components/organisms/` ve `components/molecules/` altına eklendi; `pages/index.vue` `HomeTemplate` kullanıyor. `data/categories.ts` merkezi kaynak olarak kaldı; kullanım hakkı doğrulanmamış görsel import/alanları kaldırıldı ve Nuxt kartlarında lisansı paketle gelen PrimeIcons kullanılıyor. Eski `src/` dosyaları, Header/layout ve paketler değiştirilmedi. `src/assets/hero/{phone,laptop,headphones}.png` ile `src/assets/campaigns/{robot-vacuum,game-console,smartwatch,television,coffee-machine,stick-vacuum}.png` kullanım hakları doğrulanmadığı için yeni arayüzde kullanılmadı; eski kaynak dosyaları yerinde bırakıldı.
+- **Test/doğrulama sonuçları:** `npm.cmd run typecheck` başarılı (`nuxt typecheck --dotenv .env.local`). `npm.cmd run build` exit code `0`. Paket yüklenmedi ve Git commit oluşturulmadı. `pages/kategori/[slug].vue` henüz yok; kategori kartı bağlantıları kategori rotası migrasyonunu bekliyor.
+
 ### 2026-12-21 | Global CSS ve uygulama kabuğu
 - **Kullanılan yapay zekâ aracı:** GitHub Copilot.
 - **İstem özeti:** Yıldıztek global renk token'larını, Nuxt default layout'unu ve strict TypeScript Atomic Design Header'ını kur; PrimeVue/Pinia ayarlarını ve test sayfasının bağımsızlığını koru.

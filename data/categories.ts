@@ -1,10 +1,4 @@
 import type { Category } from '../types/catalog'
-import robotVacuumImage from '../src/assets/campaigns/robot-vacuum.png'
-import gameConsoleImage from '../src/assets/campaigns/game-console.png'
-import smartwatchImage from '../src/assets/campaigns/smartwatch.png'
-import televisionImage from '../src/assets/campaigns/television.png'
-import coffeeMachineImage from '../src/assets/campaigns/coffee-machine.png'
-import stickVacuumImage from '../src/assets/campaigns/stick-vacuum.png'
 
 export const categories = [
   {
@@ -14,8 +8,6 @@ export const categories = [
     icon: 'pi-sparkles',
     campaignCard: {
       description: 'Temizliği akıllı çözümlerle kolaylaştır.',
-      image: robotVacuumImage,
-      imageAlt: 'Robot süpürge ve şarj istasyonu',
       detail: 'Kampanyayı incele',
       theme: 'campaign-robot',
     },
@@ -27,8 +19,6 @@ export const categories = [
     icon: 'pi-play',
     campaignCard: {
       description: 'Yeni nesil oyun deneyimine hazır ol.',
-      image: gameConsoleImage,
-      imageAlt: 'Oyun konsolu ve kontrolcü',
       detail: 'Oyun fırsatlarını incele',
       theme: 'campaign-gaming',
     },
@@ -40,8 +30,6 @@ export const categories = [
     icon: 'pi-stopwatch',
     campaignCard: {
       description: 'Gününü takip et, ritmini yakala.',
-      image: smartwatchImage,
-      imageAlt: 'Siyah akıllı saat',
       detail: 'Saatleri incele',
       theme: 'campaign-watch',
     },
@@ -53,8 +41,6 @@ export const categories = [
     icon: 'pi-video',
     campaignCard: {
       description: 'Eğlenceyi daha büyük ve canlı yaşa.',
-      image: televisionImage,
-      imageAlt: 'Geniş ekran televizyon',
       detail: 'TV fırsatlarını incele',
       theme: 'campaign-tv',
     },
@@ -66,8 +52,6 @@ export const categories = [
     icon: 'pi-sparkles',
     campaignCard: {
       description: 'Kahve molana barista dokunuşu kat.',
-      image: coffeeMachineImage,
-      imageAlt: 'Espresso kahve makinesi',
       detail: 'Makineleri incele',
       theme: 'campaign-coffee',
     },
@@ -79,8 +63,6 @@ export const categories = [
     icon: 'pi-bolt',
     campaignCard: {
       description: 'Özgürce hareket et, güçlü temizliğin keyfini çıkar.',
-      image: stickVacuumImage,
-      imageAlt: 'Kablosuz dikey süpürge',
       detail: 'Süpürgeleri incele',
       theme: 'campaign-stick-vacuum',
     },

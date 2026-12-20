@@ -40,8 +40,6 @@ export interface Category {
   icon: CategoryIcon
   campaignCard: {
     description: string
-    image: string
-    imageAlt: string
     detail: string
     theme: CategoryCardTheme
   }
