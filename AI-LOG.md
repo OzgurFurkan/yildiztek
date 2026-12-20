@@ -13,6 +13,20 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Nuxt dev #app-manifest çözümlemesi
+- **Kullanılan yapay zekâ aracı:** GitHub Copilot.
+- **İstem özeti:** Nuxt 3 dev sunucusundaki `#app-manifest` pre-transform hatasının kaynağını araştır; mevcut değişiklikleri koru, yalnızca gerekirse generated cache'i temizle ve minimal düzeltmeyi uygula.
+- **Çıktı değerlendirmesi:** Nuxt 3.21.11 `@nuxt/nitro-server` `experimental.appManifest` açıkken `#app-manifest` alias'ı ve manifest dosyasını kuruyor. Bu projede dev client pre-transform aşaması alias'ı çözemedi. `.nuxt/` generated cache'ini temizleyip yeniden üretmek hatayı gidermedi; aynı Nuxt sürümünde `NUXT_EXPERIMENTAL_APP_MANIFEST=false` ile kontrol sunucusu hatasız başladı. Kalıcı ayar bu deneyle doğrulandı. Nuxt'un `vite.config.js` uyarısı `checkViteConfig()` içindeki dosya-varlığı kontrolünden geliyor; `@nuxt/vite-builder` `configFile: false` kullanıyor, bu nedenle eski Vite config'i manifest hatasının nedeni değil. Root Vite 8.4.4 ve Nuxt builder'ın iç Vite 7.3.8'i ayrıca bulundu; paketlerde değişiklik yapılmadı.
+- **Yapılan düzeltmeler:** `nuxt.config.ts` içine `experimental.appManifest: false` eklendi. Yalnızca Git-ignore altındaki otomatik üretilen `.nuxt/` temizlenip Nuxt tarafından yeniden oluşturuldu; `.output`, kullanıcı kaynakları ve mevcut migrasyon değişiklikleri korundu.
+- **Test/doğrulama sonuçları:** `npm.cmd run typecheck` başarılı. `npm.cmd run build` exit code `0`. Kalıcı ayarla `nuxt dev` başlatıldığında `#app-manifest` pre-transform hatası görülmedi; ayrı `vite.config.js` ve compatibility-date uyarıları kaldı. Dev server HTTP/SSR kontrollerinde `/`, `/kategori/robot-vacuum` ve `/kategori/game-console` 200 döndürdü; başlıklar ve ürün kartı adetleri doğruydu. Headless Edge'de ana sayfa ve kategori Vue app mount kontrolleri geçti. Paket sürümleri ve legacy `src/` değiştirilmedi; Git commit oluşturulmadı.
+
+### 2026-12-21 | Nuxt dinamik kategori ve katalog akışları
+- **Kullanılan yapay zekâ aracı:** GitHub Copilot.
+- **İstem özeti:** Merkezi katalog verileriyle Nuxt dinamik kategori sayfası, Atomic Design filtre/grid/card bileşenleri, filtreleme/sıralama ve kategori geçiş davranışlarını geliştir.
+- **Çıktı değerlendirmesi:** `pages/kategori/[slug].vue` route parametresini `useRoute()` ile okuyor; `CategoryTemplate` merkezi kategori/ürün verisini slug'a göre hesaplıyor. Ürün kartları geçici PrimeIcons kategori artwork'ü kullanıyor; Nuxt ürün tipi/verisi artık hakları doğrulanmamış PNG importlarına bağlı değil. Eski Vite `src/` dosyaları değiştirilmedi.
+- **Yapılan düzeltmeler:** `ProductCard` molecule; `ProductGrid` ve `ProductFilterBar` organism; `CategoryTemplate` template olarak eklendi. Filtre bileşeni marka/fiyat/sıralama değerlerini tipli tek bir `change` olayıyla parent'e iletiyor. Route slug değişince filtreler sıfırlanıyor. Geçersiz kategori ve boş sonuç durumları korunuyor.
+- **Test/doğrulama sonuçları:** `npm.cmd run typecheck` başarılı. `npm.cmd run build` exit code `0`. Production preview'da headless Edge ile gerçek klavye input'u kullanılarak marka filtresinin 2 üründen doğru 1 ürüne indiği; fiyat filtresinde boş durum; temizleme; artan fiyat, azalan fiyat ve değerlendirme sıralaması; Robot süpürgeler'den Oyun konsolları'na SPA geçişinde 2 ürün ve sıfırlanmış filtreler doğrulandı. Geçersiz slug SSR kontrolü 200, fallback mesajı mevcut ve 0 ürün kartı döndürdü. Başlangıçta hydration tamamlanmadan yapılan sentetik DOM testleri marka filtresini doğrulamadı; test gerçek keyboard input ve Vue mount beklemesiyle tekrarlandı. Paket yüklenmedi, eski `src/` değiştirilmedi, commit oluşturulmadı.
+
 ### 2026-12-21 | Hero carousel autoplay süresi
 - **Kullanılan yapay zekâ aracı:** GitHub Copilot.
 - **İstem özeti:** Hero carousel otomatik slayt geçişini yaklaşık yüzde 15 hızlandır; manuel kontrolleri ve animasyonları değiştirme.

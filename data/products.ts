@@ -1,10 +1,4 @@
 import type { Product } from '../types/catalog'
-import robotVacuumImage from '../src/assets/campaigns/robot-vacuum.png'
-import gameConsoleImage from '../src/assets/campaigns/game-console.png'
-import smartwatchImage from '../src/assets/campaigns/smartwatch.png'
-import televisionImage from '../src/assets/campaigns/television.png'
-import coffeeMachineImage from '../src/assets/campaigns/coffee-machine.png'
-import stickVacuumImage from '../src/assets/campaigns/stick-vacuum.png'
 
 export const sampleProducts = [
   {
@@ -18,7 +12,6 @@ export const sampleProducts = [
     rating: 4.8,
     reviewCount: 124,
     badge: 'Öne çıkan',
-    image: robotVacuumImage,
     colorway: 'warm',
   },
   {
@@ -32,7 +25,6 @@ export const sampleProducts = [
     rating: 4.6,
     reviewCount: 86,
     badge: 'Sevilen ürün',
-    image: robotVacuumImage,
     colorway: 'cool',
   },
   {
@@ -46,7 +38,6 @@ export const sampleProducts = [
     rating: 4.9,
     reviewCount: 208,
     badge: 'Fırsat',
-    image: gameConsoleImage,
     colorway: 'cool',
   },
   {
@@ -60,7 +51,6 @@ export const sampleProducts = [
     rating: 4.7,
     reviewCount: 73,
     badge: 'Yeni',
-    image: gameConsoleImage,
     colorway: 'warm',
   },
   {
@@ -74,7 +64,6 @@ export const sampleProducts = [
     rating: 4.7,
     reviewCount: 151,
     badge: 'Öne çıkan',
-    image: smartwatchImage,
     colorway: 'warm',
   },
   {
@@ -88,7 +77,6 @@ export const sampleProducts = [
     rating: 4.5,
     reviewCount: 92,
     badge: 'Sevilen ürün',
-    image: smartwatchImage,
     colorway: 'cool',
   },
   {
@@ -102,7 +90,6 @@ export const sampleProducts = [
     rating: 4.8,
     reviewCount: 167,
     badge: 'Fırsat',
-    image: televisionImage,
     colorway: 'cool',
   },
   {
@@ -116,7 +103,6 @@ export const sampleProducts = [
     rating: 4.6,
     reviewCount: 94,
     badge: 'Yeni',
-    image: televisionImage,
     colorway: 'warm',
   },
   {
@@ -130,7 +116,6 @@ export const sampleProducts = [
     rating: 4.8,
     reviewCount: 116,
     badge: 'Öne çıkan',
-    image: coffeeMachineImage,
     colorway: 'warm',
   },
   {
@@ -144,7 +129,6 @@ export const sampleProducts = [
     rating: 4.5,
     reviewCount: 68,
     badge: 'Sevilen ürün',
-    image: coffeeMachineImage,
     colorway: 'cool',
   },
   {
@@ -158,7 +142,6 @@ export const sampleProducts = [
     rating: 4.7,
     reviewCount: 103,
     badge: 'Fırsat',
-    image: stickVacuumImage,
     colorway: 'warm',
   },
   {
@@ -172,7 +155,6 @@ export const sampleProducts = [
     rating: 4.5,
     reviewCount: 77,
     badge: 'Yeni',
-    image: stickVacuumImage,
     colorway: 'cool',
   },
 ] satisfies Product[]

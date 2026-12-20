@@ -15,6 +15,9 @@ export default defineNuxtConfig({
       },
     },
   },
+  experimental: {
+    appManifest: false,
+  },
   typescript: {
     strict: true,
     typeCheck: true,

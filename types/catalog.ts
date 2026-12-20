@@ -18,6 +18,16 @@ export type CategoryCardTheme =
 
 export type ProductColorway = 'warm' | 'cool'
 
+export type ProductPriceFilter = 'all' | 'under-10000' | '10000-25000' | 'over-25000'
+
+export type ProductSortOrder = 'featured' | 'price-ascending' | 'price-descending' | 'rating'
+
+export interface ProductFilterState {
+  brand: string
+  price: ProductPriceFilter
+  sort: ProductSortOrder
+}
+
 export interface Product {
   id: string
   categorySlug: CategorySlug
@@ -29,7 +39,6 @@ export interface Product {
   rating: number
   reviewCount: number
   badge: string
-  image: string
   colorway: ProductColorway
 }
 
