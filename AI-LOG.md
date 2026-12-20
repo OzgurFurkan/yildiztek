@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Katalog veri ve tip yapısı
+- **Kullanılan yapay zekâ aracı:** GitHub Copilot.
+- **İstem özeti:** Mevcut ürün ve kategori kayıtlarını koruyarak strict TypeScript katalog tipleri ile Nuxt uyumlu merkezi veri modülleri oluştur; eski `src/` uygulamasına ve arayüzlere dokunma.
+- **Çıktı değerlendirmesi:** 12 ürün ve 6 kategori slug'ı korundu. Kategori sayfası açıklamaları ile kampanya kartı açıklamaları farklı olduğundan ikisi `Category` modelinde ayrı tutuldu; `sampleProducts` dışa aktarım adı korundu. Ürün görsel kaynaklarının kullanım hakkı/atıf kaydı depoda bulunmadığından hiçbir PNG Nuxt asset dizinine kopyalanmadı.
+- **Yapılan düzeltmeler:** `types/catalog.ts` içinde `Product`, `Category` ve slug, ikon, tema ve renk varyantı union tipleri eklendi. Ürünler `data/products.ts`, kategori ve kampanya kartı metadata'sı `data/categories.ts` içinde merkezileştirildi. Görsel importları geçiş sırasında mevcut `src/assets/campaigns/` dosyalarını kullanıyor; kullanım hakkı doğrulanınca Nuxt asset yapısına kopyalama ayrı adım olarak yapılmalı. `src/` dosyaları, sayfalar, bileşenler ve bağımlılıklar değiştirilmedi.
+- **Test/doğrulama sonuçları:** `npm.cmd run typecheck` başarılı (`nuxt typecheck --dotenv .env.local`). `npm.cmd run build` exit code `0`. Paket yüklenmedi ve Git commit oluşturulmadı.
+
 ### 2026-12-21 | PrimeVue test sayfası ve lisans doğrulaması
 - **Kullanılan yapay zekâ aracı:** GitHub Copilot.
 - **İstem özeti:** PrimeVue test sayfası ve Nuxt lisans entegrasyonunu doğrula; sayfa davranışı, build ve typecheck sonuçlarını kaydet. Lisans değerini hiçbir çıktıya veya günlüğe ekleme.
