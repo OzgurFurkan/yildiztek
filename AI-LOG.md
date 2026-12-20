@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | PrimeVue test sayfası ve lisans doğrulaması
+- **Kullanılan yapay zekâ aracı:** GitHub Copilot.
+- **İstem özeti:** PrimeVue test sayfası ve Nuxt lisans entegrasyonunu doğrula; sayfa davranışı, build ve typecheck sonuçlarını kaydet. Lisans değerini hiçbir çıktıya veya günlüğe ekleme.
+- **Çıktı değerlendirmesi:** `@primevue/nuxt-module` lisansı `runtimeConfig.public.PRIMEUI_LICENSE` üzerinden PrimeVue'ye aktarıyor. Bu anahtarın Nuxt runtime config'te tanımlı olmaması, `NUXT_PUBLIC_PRIMEUI_LICENSE` env değerinin modül tarafından beklenen alana ulaşmamasına ve tarayıcıda geçersiz lisans uyarısına neden oluyordu. `.env.local` ignore durumu doğrulandı; iki lisans değişkeninin dolu olduğu ve değerlerinin eşleştiği yalnızca booleans ile kontrol edildi. Hiçbir lisans değeri kaydedilmedi.
+- **Yapılan düzeltmeler:** `nuxt.config.ts` içinde `runtimeConfig.public.PRIMEUI_LICENSE` boş varsayılanı tanımlandı; Nuxt'un `NUXT_PUBLIC_PRIMEUI_LICENSE` env override'ı kullanılmaya devam ediyor. PrimeVue test sayfası `pages/primevue-test.vue` olarak oluşturuldu. Bu günlük kaydı yalnızca `AI-LOG.md` dosyasına eklendi.
+- **Test/doğrulama sonuçları:** `npm.cmd run typecheck` başarılı; `npm.cmd run build` exit code `0`. Tarayıcıda input, boş isim uyarısı, kişiye özel selamlama ve temizle akışı test edildi; dört davranışın tamamı geçti. Playwright Chromium bu ortamda kurulu olmadığından test, kurulu headless Edge üzerinden çalıştırıldı. Lisans değerleri test çıktısına dahil edilmedi.
+
 ### 2026-12-19 | Nuxt 3 PrimeVue entegrasyonu
 - **Kullanılan yapay zekâ aracı:** GitHub Copilot.
 - **İstem özeti:** PrimeVue 5.0.6'yı Nuxt 3.21.11'e `@primevue/nuxt-module` üzerinden bağla; Aura temasını, PrimeIcons CSS'ini ve mevcut lisansı güvenli env değişkeniyle kullan. Pinia'yı ve eski Vite uygulamasını koru.
