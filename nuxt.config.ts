@@ -2,7 +2,7 @@ import Aura from '@primeuix/themes/aura'
 
 export default defineNuxtConfig({
   modules: ['@pinia/nuxt', '@primevue/nuxt-module'],
-  css: ['primeicons/primeicons.css'],
+  css: ['~/assets/css/global.css', 'primeicons/primeicons.css'],
   runtimeConfig: {
     public: {
       PRIMEUI_LICENSE: '',

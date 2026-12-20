@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
+definePageMeta({
+  layout: false,
+})
+
 const name = ref('')
 const greeting = ref('')
 

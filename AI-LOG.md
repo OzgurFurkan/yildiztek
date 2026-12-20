@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Global CSS ve uygulama kabuğu
+- **Kullanılan yapay zekâ aracı:** GitHub Copilot.
+- **İstem özeti:** Yıldıztek global renk token'larını, Nuxt default layout'unu ve strict TypeScript Atomic Design Header'ını kur; PrimeVue/Pinia ayarlarını ve test sayfasının bağımsızlığını koru.
+- **Çıktı değerlendirmesi:** Header `components/organisms/AppHeader.vue` altında Nuxt `NuxtLink` ile kullanılıyor; kategori adları ve slug'ları `data/categories.ts` kaynağından alınıyor. Global turuncu, charcoal, yüzey, metin ve kenarlık token'ları ile temel reset `assets/css/global.css` dosyasına eklendi. Eski responsive breakpoint'ler (760px ve 520px) korundu.
+- **Yapılan düzeltmeler:** Global CSS, `nuxt.config.ts` CSS listesine PrimeIcons korunarak eklendi. `layouts/default.vue` Header'ı içeriyor; `app.vue` `NuxtLayout` ve `NuxtPage` kullanıyor. `pages/primevue-test.vue` için `layout: false` tanımlanarak standalone davranış korundu. Eski `src/` ağacına ve paket sürümlerine dokunulmadı.
+- **Test/doğrulama sonuçları:** `npm.cmd run typecheck` başarılı. `npm.cmd run build` exit code `0`. `git diff --check` ve ilgili dosya tanılamaları hatasız. Nuxt'ta şu an `/` ve `/primevue-test` rotaları var; eski `/kategori/:slug` ve `/about` rotaları henüz oluşturulmadı. Header'ın `/kategori/{slug}` bağlantıları kategori sayfası migrasyonunu bekliyor. Paket kurulumu veya Git commit yapılmadı.
+
 ### 2026-12-21 | Katalog veri ve tip yapısı
 - **Kullanılan yapay zekâ aracı:** GitHub Copilot.
 - **İstem özeti:** Mevcut ürün ve kategori kayıtlarını koruyarak strict TypeScript katalog tipleri ile Nuxt uyumlu merkezi veri modülleri oluştur; eski `src/` uygulamasına ve arayüzlere dokunma.

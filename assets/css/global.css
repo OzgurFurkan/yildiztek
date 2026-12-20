@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, 'Segoe UI', sans-serif;
+  color: #252525;
+  background: #faf9f7;
+
+  --yildiztek-orange: #f97316;
+  --yildiztek-orange-hover: #e96308;
+  --yildiztek-orange-deep: #ed6a0a;
+  --yildiztek-orange-light: #ff9a55;
+  --yildiztek-orange-soft: #fff7f1;
+  --yildiztek-charcoal: #292929;
+  --yildiztek-text: #252525;
+  --yildiztek-text-muted: #77716c;
+  --yildiztek-text-on-dark: #f7f7f7;
+  --yildiztek-text-subtle-on-dark: #d7d7d7;
+  --yildiztek-nav-text: #454545;
+  --yildiztek-action-text: #373737;
+  --yildiztek-surface: #fff;
+  --yildiztek-page: #faf9f7;
+  --yildiztek-border: #efefef;
+  --yildiztek-control-border: #dedede;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#__nuxt {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--yildiztek-text);
+  background: var(--yildiztek-page);
+  font-family: Inter, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}

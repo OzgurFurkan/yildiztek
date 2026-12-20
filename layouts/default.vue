@@ -1,0 +1,4 @@
+<template>
+  <OrganismsAppHeader />
+  <slot />
+</template>
