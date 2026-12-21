@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Pinia sepeti ve ürün detayından sepete ekleme
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Ürün detayından sepete eklemeyi ve Header sayacını Pinia ile bağla. Sepet sayfası, kalıcı kayıt, ödeme ve backend kapsam dışında.
+- **Çıktı değerlendirmesi:** Sepette yalnızca ürün ID’leri ve adetler tutuluyor. Toplam tutar güncel katalog fiyatlarından hesaplanıyor. Aynı ürün tekrar eklendiğinde adedi artıyor. Sayfa yenilendiğinde sepet sıfırlanıyor.
+- **Yapılan düzeltmeler:** stores/cart.ts içinde useCartStore oluşturuldu. Ürün ekleme, çıkarma, adet güncelleme ve temizleme işlemleri eklendi. Sıfır adet ürünü çıkarıyor. Geçersiz adetler ve katalog dışı ID’ler yok sayılıyor. ProductDetailTemplate üzerindeki Sepete Ekle butonu ile AppHeader sayacı ve erişilebilir etiketi aynı store’a bağlandı.
+- **Test/doğrulama sonuçları:** npm.cmd run typecheck geçti. Bellekte Vue ve Pinia ile, arayüz bağımlılıkları test bileşenleriyle değiştirilerek tekrarlı ekleme, sayaç ve etiket güncellemesi, 24 ürünün toplam fiyatı, adet değişikliği, geçersiz girdiler, çıkarma, temizleme ve bağımsız Pinia örnekleri doğrulandı. Tarayıcı testi ve lint çalıştırılmadı. İstek gereği build çalıştırılmadı, paket yüklenmedi ve commit oluşturulmadı.
+
 ### 2026-12-21 | Kategori bağlantıları ve örnek ürünler
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Altı ana sayfa kartını kategori sayfalarına bağla. Telefon, bilgisayar ve kulaklık için dörder demo ürün ekle. Tasarımı ve HeroCarousel yönlendirmelerini koru.

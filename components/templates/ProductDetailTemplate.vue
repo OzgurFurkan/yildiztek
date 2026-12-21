@@ -3,6 +3,9 @@ import { computed } from 'vue'
 import CampaignArtwork from '~/components/molecules/CampaignArtwork.vue'
 import { catalogCategories } from '~/data/categories'
 import type { Product } from '~/types/catalog'
+import { useCartStore } from '~/stores/cart'
+
+const cart = useCartStore()
 
 const props = defineProps<{
   product: Product
@@ -63,6 +66,14 @@ function formatPrice(price: number): string {
             <span>{{ formatPrice(product.price) }}</span>
             <del v-if="product.oldPrice">{{ formatPrice(product.oldPrice) }}</del>
           </div>
+
+          <Button
+            class="add-to-cart"
+            type="button"
+            icon="pi pi-shopping-cart"
+            label="Sepete Ekle"
+            @click="cart.addProduct(product.id)"
+          />
 
           <section class="features" aria-labelledby="features-heading">
             <h2 id="features-heading">Ürün özellikleri</h2>
@@ -223,6 +234,13 @@ h1 {
 .product-price del {
   color: #9c948c;
   font-size: 14px;
+}
+
+.add-to-cart {
+  margin-top: 18px;
+  border-color: var(--yildiztek-orange);
+  background: var(--yildiztek-orange);
+  color: #272625;
 }
 
 .features {

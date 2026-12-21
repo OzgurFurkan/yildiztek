@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { categories } from '~/data/categories'
+import { useCartStore } from '~/stores/cart'
 
+const cart = useCartStore()
 const searchQuery = ref('')
 </script>
 
@@ -43,10 +45,10 @@ const searchQuery = ref('')
             <i class="pi pi-user" aria-hidden="true"></i>
             <span class="action-label">Hesabım</span>
           </Button>
-          <Button class="action-button cart-button" text aria-label="Sepetim, 0 ürün">
+          <Button class="action-button cart-button" text :aria-label="`Sepetim, ${cart.totalQuantity} ürün`">
             <span class="cart-icon-wrap">
               <i class="pi pi-shopping-cart" aria-hidden="true"></i>
-              <span class="cart-count">0</span>
+              <span class="cart-count" aria-live="polite">{{ cart.totalQuantity }}</span>
             </span>
             <span class="action-label">Sepetim</span>
           </Button>
@@ -260,11 +262,11 @@ const searchQuery = ref('')
   top: -8px;
   right: -11px;
   display: grid;
-  width: 17px;
+  min-width: 17px;
   height: 17px;
   place-items: center;
   border: 2px solid var(--yildiztek-surface);
-  border-radius: 50%;
+  border-radius: 999px;
   color: var(--yildiztek-surface);
   background: var(--yildiztek-orange);
   font-size: 9px;
