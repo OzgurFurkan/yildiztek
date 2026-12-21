@@ -1,7 +1,13 @@
 <script setup lang="ts">
-import bannerData from '~/server-api/data/banners.json'
+import { computed } from 'vue'
+import type { Banner } from '~/types/catalog'
 
-const banners = bannerData.map((banner) => ({
+const props = defineProps<{ banners: Banner[] }>()
+
+const banners = computed(() => props.banners.filter((banner) =>
+  (banner?.id === 'phones' || banner?.id === 'laptops') &&
+  banner.title && banner.action && /^\/kategori\/[a-z0-9-]+$/.test(banner.href),
+).map((banner) => ({
   ...banner,
   ...(banner.id === 'phones' ? {
     eyebrow: 'AKILLI SEÇİM',
@@ -16,11 +22,11 @@ const banners = bannerData.map((banner) => ({
     visualVariant: 'banner-laptop',
     theme: 'banner-computers',
   } as const),
-}))
+})))
 </script>
 
 <template>
-  <section class="campaign-banners" aria-labelledby="campaign-banners-heading">
+  <section v-if="banners.length" class="campaign-banners" aria-labelledby="campaign-banners-heading">
     <div class="section-heading">
       <div>
         <p class="section-kicker"><span></span> YILDIZTEK FIRSATLARI</p>

@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Ana sayfa Express entegrasyonu, Aşama 5A
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Ana sayfayı mevcut kategori, kampanya ve banner API'lerine bağla. Tasarımı ve Mega Menu sistemini koru.
+- **Çıktı değerlendirmesi:** İlk HTML için üç useApiFetch çağrısı paralel çalışıyor. HomeTemplate verileri ilgili bileşenlere aktarıyor. CatalogCategory isteğe bağlı kampanya kartını destekliyor.
+- **Yapılan düzeltmeler:** Doğrudan veri importları kaldırıldı. Hata ve tekrar deneme bölüm bazında ayrıldı. Boş listeler ve bilinmeyen görsel eşleştirmeleri atlanıyor. Tek slaytta zamanlayıcı çalışmıyor.
+- **Test/doğrulama sonuçları:** TypeScript strict, Oxlint ve üretim derlemesi geçti. SSR içinde dört kampanya, iki banner ve altı kart doğrulandı. Üç paralel istek hydration sırasında tekrarlanmadı. Edge 1280 ve 375 pikselde yerleşim ve otomatik geçiş, ayrıca 12 bağlantı, boş ve hatalı kayıtlar, tek slayt ve her bölüm için kesinti sonrası bağımsız tekrar deneme testleri geçti.
+
 ### 2026-12-21 | Ürün aramasında Express entegrasyonu, Aşama 4
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Aramayı ve önerileri Express API üzerinden çalıştır, URL geçmişini ve SSR davranışını koru.

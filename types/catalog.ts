@@ -64,3 +64,21 @@ export interface Category {
     theme: CategoryCardTheme
   }
 }
+
+export interface CatalogCategory extends Omit<Category, 'campaignCard'> {
+  campaignCard?: Category['campaignCard']
+}
+
+interface Promotion {
+  title: string
+  action: string
+  href: string
+}
+
+export interface Campaign extends Promotion {
+  slug: string
+}
+
+export interface Banner extends Promotion {
+  id: string
+}

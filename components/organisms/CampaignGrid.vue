@@ -1,15 +1,22 @@
 <script setup lang="ts">
-import { categories } from '~/data/categories'
+import { computed } from 'vue'
+import type { CatalogCategory, Category } from '~/types/catalog'
+
+const props = defineProps<{ categories: CatalogCategory[] }>()
+const categories = computed(() => props.categories.filter((category): category is Category =>
+  Boolean(category?.slug && category.name && category.campaignCard?.theme &&
+    category.campaignCard.description && category.campaignCard.detail),
+))
 </script>
 
 <template>
-  <section id="kategoriler" class="campaign-showcase" aria-labelledby="campaign-showcase-title">
+  <section v-if="categories.length" id="kategoriler" class="campaign-showcase" aria-labelledby="campaign-showcase-title">
     <div class="section-heading">
       <div>
         <p class="section-eyebrow"><span></span> YILDIZTEK'TE FIRSATLAR</p>
         <h2 id="campaign-showcase-title">Teknolojide öne çıkanlar</h2>
       </div>
-      <span class="campaign-count">01 <span>/</span> 06</span>
+      <span class="campaign-count">01 <span>/</span> {{ String(categories.length).padStart(2, '0') }}</span>
     </div>
 
     <div class="campaign-grid">

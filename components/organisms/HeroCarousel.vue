@@ -1,22 +1,22 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import CampaignArtwork from '~/components/molecules/CampaignArtwork.vue'
-import campaignData from '~/server-api/data/campaigns.json'
+import type { Campaign } from '~/types/catalog'
 
-interface HeroCampaign {
-  slug: string
-  href: string
+const props = defineProps<{ campaigns: Campaign[] }>()
+
+interface HeroCampaign extends Campaign {
   eyebrow: string
   title: string
   description: string
   offer: string
-  action: string
   icon: string
   visualLabel: string
   artwork: 'hero-phone' | 'hero-laptop' | 'hero-audio'
 }
 
-const campaigns = campaignData.map((campaign): HeroCampaign => {
+function present(campaign: Campaign): HeroCampaign | undefined {
+  if (!campaign?.title || !campaign.action || !/^\/kategori\/[a-z0-9-]+$/.test(campaign.href)) return
   switch (campaign.slug) {
     case 'phones':
       return { ...campaign, eyebrow: 'YENİ NESİL, TAM SENLİK', icon: 'pi-mobile',
@@ -34,16 +34,15 @@ const campaigns = campaignData.map((campaign): HeroCampaign => {
       return { ...campaign, eyebrow: 'EKRANINI SEÇ', icon: 'pi-desktop',
         description: 'Masan için farklı boyut ve çözünürlüklerdeki monitörleri karşılaştır.',
         offer: 'Full HD’den 5K’ya ekranlar', visualLabel: 'Monitör', artwork: 'hero-laptop' }
-    default:
-      throw new Error('Tanımsız kampanya')
   }
-})
+}
 
+const campaigns = computed(() => props.campaigns.map(present).filter((item): item is HeroCampaign => !!item))
 const activeIndex = ref(0)
-let autoplayTimer: ReturnType<typeof setInterval> | undefined
 
 function showSlide(index: number): void {
-  activeIndex.value = (index + campaigns.length) % campaigns.length
+  const count = campaigns.value.length
+  if (count) activeIndex.value = (index + count) % count
 }
 
 function showNext(): void {
@@ -55,16 +54,17 @@ function showPrevious(): void {
 }
 
 onMounted(() => {
-  autoplayTimer = setInterval(showNext, 5100)
-})
-
-onUnmounted(() => {
-  if (autoplayTimer) clearInterval(autoplayTimer)
+  watch(campaigns, (slides, _, onCleanup) => {
+    activeIndex.value = 0
+    if (slides.length < 2) return
+    const timer = setInterval(showNext, 5100)
+    onCleanup(() => clearInterval(timer))
+  }, { immediate: true })
 })
 </script>
 
 <template>
-  <section class="hero-section" aria-label="Yıldıztek kampanyaları">
+  <section v-if="campaigns.length" class="hero-section" aria-label="Yıldıztek kampanyaları">
     <div class="section-heading">
       <div>
         <p class="section-kicker"><span></span> YILDIZTEK'TE ÖNE ÇIKANLAR</p>
@@ -109,7 +109,7 @@ onUnmounted(() => {
           />
         </div>
 
-        <div class="carousel-controls">
+        <div v-if="campaigns.length > 1" class="carousel-controls">
           <Button
             class="carousel-arrow carousel-arrow-prev"
             icon="pi pi-angle-left"
