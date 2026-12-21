@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Kalıcı Pinia sepeti
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Sepeti hydration sonrasında localStorage üzerinden geri yükle. Kayıtları doğrula ve depolama hatalarında sepeti kullanılabilir tut.
+- **Çıktı değerlendirmesi:** yildiztek:cart:v1 anahtarında yalnızca ürün ID’leri ve pozitif güvenli tam sayı adetleri saklanır. Aynı ID için ilk geçerli satır alınır. Katalog dışı ve geçersiz satırlar temizlenir. İlk okuma engellenirse önceki kaydın üzerine yazmamak için sepet o yüklemede bellekte çalışır.
+- **Yapılan düzeltmeler:** plugins/cart.client.ts uygulama bağlandıktan ve hydration tamamlandıktan sonra sepeti geri yükler. Ardından Pinia değişikliklerini izler ve boş sepette kaydı siler. Store, Header ve sepet sayfası korunmuştur.
+- **Test/doğrulama sonuçları:** Nuxt tür denetimi geçti. Geçici Edge profilinde ekleme, yeniden yükleme, adet değiştirme, silme, temizleme, geçersiz kayıtlar ve engellenmiş depolama testleri geçti. Hydration uyuşmazlığı gözlenmedi. Pinia ile ayrıca yükleme sırası ve yazma/silme hataları sınandı. Lint ve build çalıştırılmadı. Paket yüklenmedi ve commit oluşturulmadı.
+
 ### 2026-12-21 | Yıldıztek Fırsatları bağlantıları
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** İki fırsat bağlantısını ilgili kategorilere bağla ve tıklanabilirliği doğrula. Tasarımı ve sepet değişikliklerini koru.
