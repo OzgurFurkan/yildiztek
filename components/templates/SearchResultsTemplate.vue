@@ -5,18 +5,28 @@ import type { Product } from '~/types/catalog'
 defineProps<{
   query: string
   products: Product[]
+  total: number
+  status: 'idle' | 'pending' | 'success' | 'error'
 }>()
+
+defineEmits<{ retry: [] }>()
 </script>
 
 <template>
   <main class="search-results">
     <header aria-live="polite" aria-atomic="true">
       <h1>{{ query ? `“${query}” için arama sonuçları` : 'Ürün ara' }}</h1>
-      <p v-if="query">{{ products.length }} ürün bulundu</p>
+      <p v-if="query && status === 'pending'" role="status">Ürünler aranıyor…</p>
+      <p v-else-if="query && status === 'success'">{{ total }} ürün bulundu</p>
     </header>
 
-    <ProductGrid v-if="products.length" :products="products" />
-    <section v-else class="empty-state">
+    <section v-if="query && status === 'error'" class="empty-state" role="alert">
+      <h2>Arama sonuçları yüklenemedi</h2>
+      <p>Katalog hizmetine şu anda ulaşılamıyor.</p>
+      <Button type="button" label="Tekrar dene" @click="$emit('retry')" />
+    </section>
+    <ProductGrid v-else-if="query && status === 'success' && products.length" :products="products" />
+    <section v-else-if="!query || status === 'success'" class="empty-state">
       <i class="pi pi-search" aria-hidden="true"></i>
       <h2>{{ query ? 'Aramanla eşleşen ürün bulunamadı' : 'Ne arıyorsun?' }}</h2>
       <p>{{ query ? 'Yazımı kontrol et veya farklı bir ürün adı ya da marka dene.' : 'Arama alanına bir ürün adı veya marka yaz.' }}</p>
@@ -58,6 +68,10 @@ p {
   border-radius: 8px;
   background: var(--yildiztek-surface);
   text-align: center;
+}
+
+.empty-state button {
+  margin: 16px auto 0;
 }
 
 .empty-state i {

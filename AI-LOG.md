@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Ürün aramasında Express entegrasyonu, Aşama 4
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Aramayı ve önerileri Express API üzerinden çalıştır, URL geçmişini ve SSR davranışını koru.
+- **Çıktı değerlendirmesi:** İlk HTML için useApiFetch ile /products sorgulanıyor. Ürün adı ve marka eşleştirmesini Express yapıyor. Marka kodu mevcut bağlantılar için marka adına çevriliyor. Header iki karakterden itibaren 250 ms bekleyerek /search/suggestions yanıtını yerleşik datalist ile sunuyor.
+- **Yapılan düzeltmeler:** Boş sorguda istek engellendi. Yeni aramada önceki istek iptal ediliyor. Yükleme, sonuç bulunamaması, 503 ve tekrar deneme durumları ayrıldı.
+- **Test/doğrulama sonuçları:** TypeScript strict, Oxlint ve üretim derlemesi geçti. API 100 ürünün her birini adıyla buldu. Edge 1280 ve 375 pikselde SSR ve hydration istek sayısı, öneri verileri, Türkçe ve karışık harfli terimler, marka, Enter, Ara, URL geçmişi, kart bağlantıları, geciken yanıt, sonuçsuz arama ve kesinti sonrası tekrar deneme doğrulandı.
+
 ### 2026-12-21 | Ürün detayında Express entegrasyonu, Aşama 3
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Ürün detayını Express üzerinden SSR ile yükle, hata durumlarını ve sepet kalıcılığını doğrula.

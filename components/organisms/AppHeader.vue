@@ -2,20 +2,47 @@
 import { ref, watch } from 'vue'
 import CategoryNavigation from '~/components/molecules/CategoryNavigation.vue'
 import { useCartStore } from '~/stores/cart'
+import type { ApiResponse } from '~/types/api'
+import type { Product } from '~/types/catalog'
+
+type Suggestion = Pick<Product, 'id' | 'name' | 'brand'> & { href: string }
 
 const cart = useCartStore()
 const route = useRoute()
 const searchQuery = ref('')
 
+const suggestionTerm = ref('')
+const { data: suggestions, refresh, clear } = useApiFetch<ApiResponse<Suggestion[]>>(
+  '/search/suggestions',
+  {
+    query: { q: suggestionTerm },
+    server: false,
+    immediate: false,
+    watch: false,
+    retry: 0,
+    timeout: 4000,
+  },
+)
+
+watch(suggestionTerm, (term, _, onCleanup) => {
+  clear()
+  if (term.length < 2) return
+
+  const timer = setTimeout(() => void refresh(), 250)
+  onCleanup(() => clearTimeout(timer))
+})
+
 watch(
   () => route.query.q,
   (value) => {
+    suggestionTerm.value = ''
     searchQuery.value = typeof value === 'string' ? value.trim() : ''
   },
   { immediate: true },
 )
 
 function submitSearch() {
+  suggestionTerm.value = ''
   const q = searchQuery.value.trim()
   if (!q) return
 
@@ -48,9 +75,15 @@ function submitSearch() {
           <InputText
             v-model="searchQuery"
             class="search-input"
+            list="product-suggestions"
+            autocomplete="off"
+            @update:model-value="suggestionTerm = $event?.trim() ?? ''"
             aria-label="Ürün ara"
             placeholder="Hangi teknolojiyi arıyorsunuz?"
           />
+          <datalist id="product-suggestions">
+            <option v-for="item in suggestions?.data" :key="item.id" :value="item.name" />
+          </datalist>
           <Button class="search-button" type="submit" aria-label="Ara">
             <i class="pi pi-search" aria-hidden="true"></i>
             <span>Ara</span>

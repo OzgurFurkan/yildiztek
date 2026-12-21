@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import SearchResultsTemplate from '~/components/templates/SearchResultsTemplate.vue'
 import brandData from '~/server-api/data/brands.json'
-import { sampleProducts } from '~/data/products'
+import type { PaginatedResponse } from '~/types/api'
+import type { Product } from '~/types/catalog'
 
 const route = useRoute()
 const query = computed(() => {
@@ -10,24 +11,34 @@ const query = computed(() => {
   return typeof value === 'string' ? value.trim() : ''
 })
 
-function normalize(value: string): string {
-  return value.normalize('NFC').toLocaleLowerCase('tr-TR').replaceAll('ı', 'i')
-}
-
-const results = computed(() => {
-  const term = normalize(query.value)
-  if (!term) return []
-
-  const selectedBrand = brandData.find((brand) => brand.slug === route.query.brand)
-  return sampleProducts.filter(({ name, brand }) =>
-    (!selectedBrand || selectedBrand.name === brand) &&
-    (normalize(name).includes(term) || normalize(brand).includes(term)),
-  )
+const brand = computed(() => brandData.find((item) => item.slug === route.query.brand)?.name)
+const params = computed(() => ({ q: query.value, brand: brand.value, limit: 100 }))
+const { data, status, refresh, clear } = await useApiFetch<PaginatedResponse<Product>>('/products', {
+  query: params,
+  immediate: Boolean(query.value),
+  lazy: true,
+  watch: false,
+  dedupe: 'cancel',
+  retry: 0,
+  timeout: 8000,
 })
+
+watch([query, brand], () => {
+  if (query.value) void refresh()
+  else clear()
+})
+
+if (import.meta.server && status.value === 'error') setResponseStatus(503)
 
 useHead({ title: 'Arama sonuçları | Yıldıztek' })
 </script>
 
 <template>
-  <SearchResultsTemplate :query="query" :products="results" />
+  <SearchResultsTemplate
+    :query="query"
+    :products="data?.data ?? []"
+    :total="data?.pagination.total ?? 0"
+    :status="status"
+    @retry="refresh()"
+  />
 </template>
