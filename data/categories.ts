@@ -68,3 +68,11 @@ export const categories = [
     },
   },
 ] satisfies Category[]
+
+const campaignCategories = [
+  { slug: 'phones', name: 'Telefon', icon: 'pi-mobile', description: 'Yeni nesil akıllı telefonlar.' },
+  { slug: 'laptops', name: 'Bilgisayar', icon: 'pi-desktop', description: 'Dizüstü bilgisayar seçenekleri.' },
+  { slug: 'headphones', name: 'Kulaklık', icon: 'pi-headphones', description: 'Kulaklık seçenekleri.' },
+] satisfies Omit<Category, 'campaignCard'>[]
+
+export const catalogCategories = [...categories, ...campaignCategories]

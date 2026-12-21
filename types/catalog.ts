@@ -5,8 +5,12 @@ export type CategorySlug =
   | 'television'
   | 'coffee-machine'
   | 'stick-vacuum'
+  | 'phones'
+  | 'laptops'
+  | 'headphones'
 
 export type CategoryIcon = 'pi-sparkles' | 'pi-play' | 'pi-stopwatch' | 'pi-video' | 'pi-bolt'
+  | 'pi-mobile' | 'pi-desktop' | 'pi-headphones'
 
 export type CategoryCardTheme =
   | 'campaign-robot'

@@ -13,6 +13,20 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Kategori bağlantıları ve örnek ürünler
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Altı ana sayfa kartını kategori sayfalarına bağla. Telefon, bilgisayar ve kulaklık için dörder demo ürün ekle. Tasarımı ve HeroCarousel yönlendirmelerini koru.
+- **Çıktı değerlendirmesi:** Katalogda 24 benzersiz ürün ve 9 kategori var. Yeni fiyatlar örnek veridir. Ana sayfa ve menü altı kategoriyi göstermeye devam ediyor.
+- **Yapılan düzeltmeler:** CampaignCategoryCard doğrudan /kategori/[slug] yolunu kullanıyor. Üç kampanya kategorisi ortak katalog verisine taşındı. Ürün kartı, kategori ve detay şablonları aynı kategori tanımlarını kullanıyor. Kategori ve simge türleri genişletildi.
+- **Test/doğrulama sonuçları:** npm.cmd run typecheck geçti. Node ile bileşen ve rota mantığı üzerinde 144 filtre/sıralama birleşimi ve 12 yeni ürünün rota doğrulaması ile ürün seçimi başarıyla kontrol edildi. Tarayıcı testi ve lint çalıştırılmadı. İstek gereği build çalıştırılmadı, paket yüklenmedi ve commit oluşturulmadı.
+
+### 2026-12-21 | Dinamik ürün detay sayfası
+- **Kullanılan yapay zekâ aracı:** GitHub Copilot.
+- **İstem özeti:** Merkezi katalog ürün verisini kullanan strict TypeScript Nuxt detay rotası ve Atomic Design template'i ekle; ProductCard bağlantısını kur ve geçersiz ID'leri 404 yap.
+- **Çıktı değerlendirmesi:** `pages/urun/[id].vue` Nuxt route parametresini çözüp mevcut `sampleProducts` kaynağından ürünü seçiyor. `definePageMeta.validate` bilinmeyen ID'leri Nuxt 404 akışına yönlendiriyor. ProductCard ürün görseli ve bilgi alanlarını `NuxtLink` ile detay route'una bağlıyor; favori butonu link içine yerleştirilmedi.
+- **Yapılan düzeltmeler:** `components/templates/ProductDetailTemplate.vue` ürün adı, marka, fiyat/varsa eski fiyat, puan/değerlendirme ve `summary` içindeki özellikleri gösteriyor. Görsel alanında kullanım hakkı doğrulanmış ürün fotoğrafı bulunmadığından mevcut kategori ikon artwork'ü geçici görsel olarak kullanıldı. Merkezi Product verisi tekrar edilmedi; sepet store'u, ürün detay backend'i veya paket eklenmedi.
+- **Test/doğrulama sonuçları:** `npm.cmd run typecheck` başarılı. `npm.cmd run build` exit code `0`. Production preview'da geçerli ürün route'u HTTP 200 ve isim/marka/özellik içerikleriyle doğrulandı; kategori sayfasında ilgili ProductCard detay link'i bulundu. Geçersiz ürün ID'si HTTP 404 döndürdü. Paket güncellenmedi ve Git commit oluşturulmadı.
+
 ### 2026-12-21 | Nuxt dev #app-manifest çözümlemesi
 - **Kullanılan yapay zekâ aracı:** GitHub Copilot.
 - **İstem özeti:** Nuxt 3 dev sunucusundaki `#app-manifest` pre-transform hatasının kaynağını araştır; mevcut değişiklikleri koru, yalnızca gerekirse generated cache'i temizle ve minimal düzeltmeyi uygula.

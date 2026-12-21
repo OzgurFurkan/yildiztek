@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import CampaignArtwork from '~/components/molecules/CampaignArtwork.vue'
-import { categories } from '~/data/categories'
+import { catalogCategories } from '~/data/categories'
 import type { Product } from '~/types/catalog'
 
 const props = defineProps<{
@@ -9,7 +9,7 @@ const props = defineProps<{
 }>()
 
 const categoryIcon = computed(
-  () => categories.find((category) => category.slug === props.product.categorySlug)?.icon ?? 'pi-sparkles',
+  () => catalogCategories.find((category) => category.slug === props.product.categorySlug)?.icon ?? 'pi-sparkles',
 )
 
 function formatPrice(price: number): string {
@@ -24,30 +24,34 @@ function formatPrice(price: number): string {
 <template>
   <article class="product-card">
     <div class="product-visual" :class="`visual-${product.colorway}`">
+      <NuxtLink class="product-visual-link" :to="`/urun/${product.id}`" :aria-label="`${product.name} detaylarını görüntüle`">
+        <CampaignArtwork :icon="categoryIcon" index="" variant="category" />
+      </NuxtLink>
       <span class="product-badge">{{ product.badge }}</span>
-      <CampaignArtwork :icon="categoryIcon" index="" variant="category" />
       <button class="favorite-button" type="button" :aria-label="`${product.name} favorilere ekle`">
         <i class="pi pi-heart" aria-hidden="true"></i>
       </button>
     </div>
 
-    <div class="product-content">
-      <span class="product-brand">{{ product.brand }}</span>
-      <h3>{{ product.name }}</h3>
-      <p class="product-summary">{{ product.summary }}</p>
-      <div
-        class="product-rating"
-        :aria-label="`${product.rating} üzerinden 5 yıldız, ${product.reviewCount} değerlendirme`"
-      >
-        <i class="pi pi-star-fill" aria-hidden="true"></i>
-        <strong>{{ product.rating.toLocaleString('tr-TR') }}</strong>
-        <span>({{ product.reviewCount }})</span>
+    <NuxtLink class="product-content-link" :to="`/urun/${product.id}`">
+      <div class="product-content">
+        <span class="product-brand">{{ product.brand }}</span>
+        <h3>{{ product.name }}</h3>
+        <p class="product-summary">{{ product.summary }}</p>
+        <div
+          class="product-rating"
+          :aria-label="`${product.rating} üzerinden 5 yıldız, ${product.reviewCount} değerlendirme`"
+        >
+          <i class="pi pi-star-fill" aria-hidden="true"></i>
+          <strong>{{ product.rating.toLocaleString('tr-TR') }}</strong>
+          <span>({{ product.reviewCount }})</span>
+        </div>
+        <div class="product-price">
+          <span>{{ formatPrice(product.price) }}</span>
+          <del v-if="product.oldPrice">{{ formatPrice(product.oldPrice) }}</del>
+        </div>
       </div>
-      <div class="product-price">
-        <span>{{ formatPrice(product.price) }}</span>
-        <del v-if="product.oldPrice">{{ formatPrice(product.oldPrice) }}</del>
-      </div>
-    </div>
+    </NuxtLink>
   </article>
 </template>
 
@@ -67,6 +71,12 @@ function formatPrice(price: number): string {
   transform: translateY(-3px);
   border-color: rgb(249 115 22 / 45%);
   box-shadow: 0 12px 25px rgb(48 39 30 / 8%);
+}
+
+.product-visual-link,
+.product-content-link {
+  color: inherit;
+  text-decoration: none;
 }
 
 .product-visual {

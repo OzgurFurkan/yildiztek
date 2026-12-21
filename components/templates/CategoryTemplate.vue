@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import ProductFilterBar from '~/components/organisms/ProductFilterBar.vue'
 import ProductGrid from '~/components/organisms/ProductGrid.vue'
-import { categories } from '~/data/categories'
+import { catalogCategories } from '~/data/categories'
 import { sampleProducts } from '~/data/products'
 import type { ProductFilterState, ProductPriceFilter, ProductSortOrder } from '~/types/catalog'
 
@@ -20,7 +20,9 @@ const filterState = computed<ProductFilterState>(() => ({
   sort: sortOrder.value,
 }))
 
-const category = computed(() => categories.find((item) => item.slug === props.slug))
+const category = computed(() =>
+  catalogCategories.find((item) => item.slug === props.slug),
+)
 
 const categoryProducts = computed(() =>
   sampleProducts.filter((product) => product.categorySlug === category.value?.slug),

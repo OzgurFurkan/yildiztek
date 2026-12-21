@@ -103,7 +103,13 @@ onUnmounted(() => {
             <i class="pi pi-sparkles" aria-hidden="true"></i>
             <span>{{ campaign.offer }}</span>
           </div>
-          <Button class="campaign-action" :label="campaign.action" icon="pi pi-arrow-right" icon-pos="right" />
+          <Button
+            class="campaign-action"
+            :label="campaign.action"
+            icon="pi pi-arrow-right"
+            icon-pos="right"
+            @click="navigateTo(`/kategori/${campaign.id}`)"
+          />
         </div>
 
         <div class="campaign-art">
@@ -116,7 +122,7 @@ onUnmounted(() => {
 
         <div class="carousel-controls">
           <Button
-            class="carousel-arrow"
+            class="carousel-arrow carousel-arrow-prev"
             icon="pi pi-angle-left"
             text
             rounded
@@ -136,7 +142,7 @@ onUnmounted(() => {
             ></button>
           </div>
           <Button
-            class="carousel-arrow"
+            class="carousel-arrow carousel-arrow-next"
             icon="pi pi-angle-right"
             text
             rounded
@@ -305,16 +311,13 @@ onUnmounted(() => {
 .carousel-controls {
   position: absolute;
   z-index: 2;
-  right: 18px;
-  bottom: 17px;
-  left: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  inset: 0;
   pointer-events: none;
 }
 
 .carousel-arrow {
+  position: absolute;
+  top: 50%;
   width: 42px;
   height: 42px;
   border: 1px solid rgb(45 39 34 / 12%);
@@ -322,6 +325,15 @@ onUnmounted(() => {
   background: rgb(255 255 255 / 90%);
   box-shadow: 0 4px 14px rgb(36 30 25 / 12%);
   pointer-events: auto;
+  transform: translateY(-50%);
+}
+
+.carousel-arrow-prev {
+  left: 18px;
+}
+
+.carousel-arrow-next {
+  right: 18px;
 }
 
 .carousel-arrow:hover {
@@ -330,10 +342,14 @@ onUnmounted(() => {
 }
 
 .carousel-indicators {
+  position: absolute;
+  bottom: 17px;
+  left: 50%;
   display: flex;
   align-items: center;
   gap: 7px;
   pointer-events: auto;
+  transform: translateX(-50%);
 }
 
 .carousel-indicator {
@@ -472,6 +488,12 @@ onUnmounted(() => {
     padding: 40px 34px 0;
   }
 
+  .carousel-arrow {
+    top: auto;
+    bottom: calc((300px - 42px) / 2);
+    transform: none;
+  }
+
   .campaign-slide h2 {
     margin-top: 15px;
     font-size: 48px;
@@ -510,6 +532,10 @@ onUnmounted(() => {
 
   .campaign-copy {
     padding: 32px 24px 0;
+  }
+
+  .carousel-arrow {
+    bottom: calc((245px - 42px) / 2);
   }
 
   .campaign-slide h2 {
