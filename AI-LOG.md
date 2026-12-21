@@ -13,6 +13,20 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Yıldıztek Fırsatları bağlantıları
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** İki fırsat bağlantısını ilgili kategorilere bağla ve tıklanabilirliği doğrula. Tasarımı ve sepet değişikliklerini koru.
+- **Çıktı değerlendirmesi:** Yenilenmişleri incele /kategori/phones yolunu, Bilgisayar fırsatlarını gör /kategori/laptops yolunu açıyor.
+- **Yapılan düzeltmeler:** CampaignBannerCard.vue içinde eylem metinleri NuxtLink ile bağlandı. Görsel stil korundu ve yalnızca dekoratif ok erişilebilirlik ağacından gizlendi.
+- **Test/doğrulama sonuçları:** npm.cmd run typecheck geçti. Geçici Nuxt geliştirme sunucusunda Edge ile 1280 ve 390 piksel genişliklerde iki bağlantının tıklama alanları, hedef adresleri ve tıklama sonrası kategori içeriği doğrulandı. Dört test geçti. Lint ve build çalıştırılmadı, commit oluşturulmadı.
+
+### 2026-12-21 | Sepet sayfası
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Mevcut Pinia sepetini mobil uyumlu /sepet sayfasına bağla. Ürün satırlarını, adet işlemlerini, toplamları ve boş sepet bağlantısını ekle.
+- **Çıktı değerlendirmesi:** Nuxt varsayılan SSR ile doğrudan yüklemede boş sepeti sunar. Uygulama içi geçişlerde Pinia durumu korunur. Ürünlerde katalogdaki kategori görselleri kullanılır.
+- **Yapılan düzeltmeler:** pages/sepet.vue, CartTemplate, CartItem ve ortak formatCartPrice yardımcısı eklendi. AppHeader içindeki Sepetim bağlantısı /sepet yoluna yönlendirildi. Satırlar adet ve silme olaylarını şablona iletir. Şablon mevcut store işlemlerini ve toplamlarını kullanır.
+- **Test/doğrulama sonuçları:** npm.cmd run typecheck geçti. Bellekte Vue bileşenleri ve Pinia ile bağlantı hedefleri, sayaç, ara toplam, genel toplam, artırma, azaltma, silme, son adedi kaldırma, temizleme ve boş sepet kontrol edildi. NuxtLink ve PrimeVue bileşenleri test sırasında taklit edildi. Tarayıcı, mobil görünüm ve lint kontrolü yapılmadı. Build çalıştırılmadı, paket yüklenmedi ve commit oluşturulmadı.
+
 ### 2026-12-21 | Pinia sepeti ve ürün detayından sepete ekleme
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Ürün detayından sepete eklemeyi ve Header sayacını Pinia ile bağla. Sepet sayfası, kalıcı kayıt, ödeme ve backend kapsam dışında.

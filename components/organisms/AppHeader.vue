@@ -45,13 +45,13 @@ const searchQuery = ref('')
             <i class="pi pi-user" aria-hidden="true"></i>
             <span class="action-label">Hesabım</span>
           </Button>
-          <Button class="action-button cart-button" text :aria-label="`Sepetim, ${cart.totalQuantity} ürün`">
+          <NuxtLink class="action-button cart-button" to="/sepet" :aria-label="`Sepetim, ${cart.totalQuantity} ürün`">
             <span class="cart-icon-wrap">
               <i class="pi pi-shopping-cart" aria-hidden="true"></i>
               <span class="cart-count" aria-live="polite">{{ cart.totalQuantity }}</span>
             </span>
             <span class="action-label">Sepetim</span>
-          </Button>
+          </NuxtLink>
         </div>
       </div>
     </div>
@@ -250,6 +250,12 @@ const searchQuery = ref('')
 .action-label {
   font-size: 11px;
   font-weight: 600;
+}
+
+.cart-button {
+  align-items: center;
+  border-radius: 6px;
+  text-decoration: none;
 }
 
 .cart-icon-wrap {

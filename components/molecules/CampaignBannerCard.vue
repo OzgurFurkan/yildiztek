@@ -19,10 +19,13 @@ defineProps<{
       <p class="banner-eyebrow"><span></span>{{ eyebrow }}</p>
       <h3>{{ title }}</h3>
       <p class="banner-description">{{ description }}</p>
-      <div class="banner-action" aria-hidden="true">
+      <NuxtLink
+        class="banner-action"
+        :to="theme === 'banner-renewed' ? '/kategori/phones' : '/kategori/laptops'"
+      >
         <span>{{ action }}</span>
-        <i class="pi pi-arrow-right"></i>
-      </div>
+        <i class="pi pi-arrow-right" aria-hidden="true"></i>
+      </NuxtLink>
     </div>
     <div class="banner-art">
       <CampaignArtwork :icon="icon" :index="index" :variant="visualVariant" />
@@ -93,6 +96,7 @@ h3 {
   gap: 10px;
   margin-top: 20px;
   color: #d95f0b;
+  text-decoration: none;
   font-size: 11px;
   font-weight: 750;
 }
