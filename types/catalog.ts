@@ -82,3 +82,9 @@ export interface Campaign extends Promotion {
 export interface Banner extends Promotion {
   id: string
 }
+
+export interface Brand {
+  slug: string
+  name: string
+  href: string
+}

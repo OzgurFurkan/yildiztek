@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-22 | Mega Menu Express entegrasyonu, Aşama 5B
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Menü kategorilerini ana sayfayla paylaş, marka ve ürünleri ilk açılışta Express üzerinden al.
+- **Çıktı değerlendirmesi:** Kategoriler SSR için useCatalogCategories ile yükleniyor. useMenuCatalog ilk detay açılışında 100 ürün ve 16 markayı alıyor. Her iki menü aynı veriyi kullanıyor.
+- **Yapılan düzeltmeler:** Yerel menü verileri kaldırıldı. Eşzamanlı kategori istekleri birleştirildi. Eksik kayıtlar, boş sonuçlar ve bağımsız tekrar deneme ele alındı.
+- **Test/doğrulama sonuçları:** TypeScript strict, Oxlint ve üretim derlemesi geçti. Ana sayfa SSR 3, hydration 0, ilk menü 2, sonraki kategori geçişleri 0 ek istek. Edge 1280 ve 375 pikselde hover, Escape, dokunma, 10 kategori, 16 marka, 30 ürün bağlantısı ve örnek yönlendirmeler doğrulandı. Eşit puanlar farklı değerlendirme sayılarıyla ayrıca sınandı. HTTP 503 ve bağlantı kesintisinde tekrar deneme başına tek istek ölçüldü. Ani soket kesintisinde manuel denemeden önce bir ek ürün isteği gözlendi.
+
 ### 2026-12-21 | Ana sayfa Express entegrasyonu, Aşama 5A
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Ana sayfayı mevcut kategori, kampanya ve banner API'lerine bağla. Tasarımı ve Mega Menu sistemini koru.

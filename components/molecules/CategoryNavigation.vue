@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import CategoryMenuDetails from './CategoryMenuDetails.vue'
-import { catalogCategories } from '~/data/categories'
 import type { CategorySlug } from '~/types/catalog'
 
 const groupNames = {
@@ -26,11 +25,14 @@ const membership: Record<CategorySlug, Group> = {
   'coffee-machine': 'home',
 }
 
-const groups = Object.entries(groupNames).map(([id, name]) => ({
+const { data, status, refresh } = useCatalogCategories()
+const { catalog, load } = useMenuCatalog()
+const categories = computed(() => Array.isArray(data.value?.data) ? data.value.data : [])
+const groups = computed(() => Object.entries(groupNames).map(([id, name]) => ({
   id,
   name,
-  categories: catalogCategories.filter((category) => membership[category.slug] === id),
-}))
+  categories: categories.value.filter((category) => category?.name && membership[category.slug] === id),
+})).filter((group) => group.categories.length))
 
 const route = useRoute()
 const navigation = ref<HTMLElement | null>(null)
@@ -112,6 +114,10 @@ function closeDropdown(event: KeyboardEvent): void {
   activeGroup.value = null
 }
 
+watch([activeGroup, activeCategory], ([group, category]) => {
+  if (group || category) load()
+})
+
 watch(() => route.fullPath, closeMenus)
 
 onMounted(() => {
@@ -131,7 +137,13 @@ onUnmounted(() => {
 <template>
   <nav ref="navigation" class="category-bar" aria-label="Ürün kategorileri" @pointerenter="cancelPending" @pointerleave="leaveMenu">
     <div class="category-content">
+      <span v-if="status === 'pending'" role="status">Kategoriler yükleniyor…</span>
+      <span v-else-if="!groups.length" role="alert">
+        Kategorilere ulaşılamadı.
+        <button type="button" @click="refresh()">Tekrar dene</button>
+      </span>
       <button
+        v-else
         type="button"
         class="all-categories"
         aria-haspopup="dialog"
@@ -160,6 +172,8 @@ onUnmounted(() => {
             :id="`group-${group.id}`"
             class="dropdown"
             :categories="group.categories"
+            :catalog="catalog"
+            @retry="load(true)"
             @pointerenter="cancelPending"
             @select="closeMenus"
           />
@@ -204,6 +218,8 @@ onUnmounted(() => {
                 :id="`details-${category.slug}`"
                 class="panel-detail"
                 :categories="[category]"
+                :catalog="catalog"
+                @retry="load(true)"
                 @pointerenter="cancelPending"
                 @select="closeMenus"
               />

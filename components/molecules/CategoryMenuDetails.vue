@@ -1,17 +1,18 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { catalogCategories } from '~/data/categories'
-import brandData from '~/server-api/data/brands.json'
-import type { CategorySlug, Product } from '~/types/catalog'
-import { sampleProducts } from '~/data/products'
+import type { CatalogCategory, CategorySlug, Product } from '~/types/catalog'
+import type { useMenuCatalog } from '~/composables/useMenuCatalog'
 import { formatCartPrice } from '~/utils/formatCartPrice'
 
-const props = defineProps<{ categories: (typeof catalogCategories)[number][] }>()
-const emit = defineEmits<{ select: [] }>()
+const props = defineProps<{
+  categories: CatalogCategory[]
+  catalog: ReturnType<typeof useMenuCatalog>['catalog']['value']
+}>()
+const emit = defineEmits<{ select: []; retry: [] }>()
 
 const selectedSlug = ref(props.categories[0]?.slug)
 const products = computed(() =>
-  sampleProducts.filter((product) => product.categorySlug === selectedSlug.value),
+  props.catalog.products.filter((product) => product.categorySlug === selectedSlug.value),
 )
 
 function previewCategory(event: PointerEvent, slug: CategorySlug): void {
@@ -34,7 +35,7 @@ const brands = computed(() => {
   }
 
   return Array.from(names, ([key, name]) => {
-    const registered = brandData.find((brand) => brandKey(brand.name) === key)
+    const registered = props.catalog.brands.find((brand) => brandKey(brand.name) === key)
     return {
       key,
       name: registered?.name ?? name,
@@ -45,7 +46,7 @@ const brands = computed(() => {
 
 const featured = computed(() =>
   [...products.value]
-    .sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount)
+    .sort((a, b) => b.rating - a.rating || (b.reviewCount ?? 0) - (a.reviewCount ?? 0))
     .slice(0, 3),
 )
 </script>
@@ -80,7 +81,13 @@ const featured = computed(() =>
         </button>
       </div>
     </section>
-    <section v-if="brands.length" class="brands">
+    <p v-if="catalog.pending" role="status">Menü yükleniyor…</p>
+    <div v-else-if="catalog.failed" role="alert">
+      Menü bilgileri yüklenemedi.
+      <button type="button" @click="emit('retry')">Tekrar dene</button>
+    </div>
+    <p v-else-if="!products.length" role="status">Bu kategoride ürün bulunamadı.</p>
+    <section v-else-if="brands.length" class="brands">
       <h3>Markalar</h3>
       <NuxtLink
         v-for="brand in brands"
@@ -91,7 +98,7 @@ const featured = computed(() =>
         {{ brand.name }}
       </NuxtLink>
     </section>
-    <section v-if="featured.length" class="featured">
+    <section v-if="!catalog.pending && featured.length" class="featured">
       <h3>Öne çıkan ürünler</h3>
       <NuxtLink
         v-for="product in featured"
