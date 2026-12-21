@@ -13,6 +13,20 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Mega menüde kategoriye göre marka ve ürün seçimi
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Üç sütunlu mega menüde ilk kategoriyi seç. Fare, klavye ve dokunma ile marka ve ürün sütunlarını seçilen kategoriye göre güncelle.
+- **Çıktı değerlendirmesi:** Her grupta ilk kategori varsayılan olarak seçilir. Markalar o kategorinin ürünlerinden harf büyüklüğünden bağımsız tekilleştirilir. Kayıtlı marka bağlantıları kullanılır. Öne çıkan üç ürün puan ve ardından değerlendirme sayısına göre sıralanır.
+- **Yapılan düzeltmeler:** CategoryMenuDetails.vue içinde yerel kategori seçimi, bağlantı odağı ve fareyle önizleme eklendi. Mobilde kategori adı sayfaya gider, yanındaki ok önizlemeyi değiştirir. Ürün markası isimde tekrarlanmadan vurgulanır. Katalog, Pinia, API ve arama kodu değişmedi.
+- **Test/doğrulama sonuçları:** Nuxt strict tür denetimi, proje genelinde düzeltmesiz Oxlint ve üretim derlemesi geçti. Üretim çıktısı Edge üzerinde 1280 ve 375 pikselde sınandı. 10 kategorinin her birinde marka bağlantıları, üç ürünün sırası, adları, markaları, fiyatları ve etiketleri katalogla eşleşti. İlk seçim, fare geçişi, klavye odağı, Escape, dışarı tıklama, dokunma, arama, marka, kategori ve ürün sayfaları ile sepetin yeniden yüklenmesi doğrulandı. Büyük/küçük harf farkları ve eşit puandaki değerlendirme sırası geçici bellek verisiyle ayrıca test edildi. ESLint çalıştırılmadı. Paket yüklenmedi ve commit oluşturulmadı.
+
+### 2026-12-21 | Gerçek modellerle 100 ürünlük katalog
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Monitör dahil 10 kategoride 10'ar gerçek model, TL tutarları ve teknik kaynaklar kullan. Express ve frontend kataloğunu eşitle, bağlantıları ve 12 API rotasını doğrula.
+- **Çıktı değerlendirmesi:** 16 marka ve 100 benzersiz ürün kaydı oluşturuldu. Her kayıtta specSource üretici bağlantısı bulunuyor. 21 TL fiyatı için 21 Aralık 2026 tarihinde Apple Türkiye, Dyson Türkiye ve Nespresso Türkiye mağaza sayfalarındaki tutarlar priceSource ve priceCheckedAt ile kaydedildi. Dördü başlangıç fiyatıdır. Diğer 79 tutar ve tüm puanlar demo olarak etiketlendi. Fiyatlar canlı değildir. Bazı modeller uluslararası sürümdür.
+- **Yapılan düzeltmeler:** server-api/data/products.json ana kaynak oldu. data/products.ts aynı kayıtları tip kontrolüyle sunuyor. Monitörler Bilgisayar ve Oyun grubuna ve kampanyalara eklendi. Marka bağlantıları tam marka filtresiyle çalışıyor. Banner hedefleri ve metinleri güncellendi. Teknik kaynaklar ve fiyat türleri arayüze yansıtıldı. Eski hayali ürün ID'leri farklı ürünlere atanmadı. Geçersiz eski sepet satırları mevcut eklenti tarafından temizlenir. API README dosyası ve testler yenilendi.
+- **Test/doğrulama sonuçları:** 12 API test grubu geçti. Tüm GET rotaları, 100 ürün detayı, ilgili ürünler, on kategori, sayfalama, sorgular, marka ve kampanya hedefleri, hata yanıtları ve CORS kontrol edildi. Nuxt ve Express tür denetimleri ile Oxlint geçti. Edge'de monitör kampanyası, mega menü, mobil panel, Türkçe arama, tam marka filtresi, fiyat filtresi, sıralama, detay kaynak bağlantıları, sepete ekleme ve yenileme sonrası adet koruması doğrulandı. Dış kaynakların tamamına otomatik erişim testi yapılmadı. ESLint ve build çalıştırılmadı. Görsel, paket veya commit eklenmedi.
+
 ### 2026-12-21 | Katalog tabanlı mega menü
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Üst gruplara masaüstü hover ve mobil dokunma desteği, kategori paneline sağ detay alanı ve geçerli katalog bağlantıları ekle.

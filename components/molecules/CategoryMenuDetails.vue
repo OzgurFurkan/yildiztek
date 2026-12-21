@@ -1,18 +1,48 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { catalogCategories } from '~/data/categories'
+import { computed, ref } from 'vue'
+import type { catalogCategories } from '~/data/categories'
+import brandData from '~/server-api/data/brands.json'
+import type { CategorySlug, Product } from '~/types/catalog'
 import { sampleProducts } from '~/data/products'
 import { formatCartPrice } from '~/utils/formatCartPrice'
 
 const props = defineProps<{ categories: (typeof catalogCategories)[number][] }>()
 const emit = defineEmits<{ select: [] }>()
 
+const selectedSlug = ref(props.categories[0]?.slug)
 const products = computed(() =>
-  sampleProducts.filter((product) =>
-    props.categories.some((category) => category.slug === product.categorySlug),
-  ),
+  sampleProducts.filter((product) => product.categorySlug === selectedSlug.value),
 )
-const brands = computed(() => [...new Set(products.value.map((product) => product.brand))])
+
+function previewCategory(event: PointerEvent, slug: CategorySlug): void {
+  if (event.pointerType === 'mouse') selectedSlug.value = slug
+}
+
+function modelName({ name, brand }: Product): string {
+  return name.startsWith(brand + ' ') ? name.slice(brand.length + 1) : name
+}
+
+function brandKey(name: string): string {
+  return name.trim().normalize('NFC').toLowerCase()
+}
+
+const brands = computed(() => {
+  const names = new Map<string, string>()
+  for (const { brand } of products.value) {
+    const key = brandKey(brand)
+    if (key && !names.has(key)) names.set(key, brand.trim())
+  }
+
+  return Array.from(names, ([key, name]) => {
+    const registered = brandData.find((brand) => brandKey(brand.name) === key)
+    return {
+      key,
+      name: registered?.name ?? name,
+      to: registered?.href ?? { path: '/arama', query: { q: name } },
+    }
+  }).sort((a, b) => a.name.localeCompare(b.name, 'tr'))
+})
+
 const featured = computed(() =>
   [...products.value]
     .sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount)
@@ -24,25 +54,41 @@ const featured = computed(() =>
   <div class="menu-details">
     <section class="subcategories">
       <h3>{{ categories.length === 1 ? 'Kategori' : 'Kategoriler' }}</h3>
-      <NuxtLink
+      <div
         v-for="category in categories"
         :key="category.slug"
-        :to="`/kategori/${category.slug}`"
-        @click="emit('select')"
+        class="category-option"
+        :class="{ selected: categories.length > 1 && selectedSlug === category.slug }"
+        @pointerenter="previewCategory($event, category.slug)"
       >
-        <i class="pi" :class="category.icon" aria-hidden="true"></i>
-        {{ category.name }}
-      </NuxtLink>
+        <NuxtLink
+          :to="`/kategori/${category.slug}`"
+          @focus="selectedSlug = category.slug"
+          @click="emit('select')"
+        >
+          <i class="pi" :class="category.icon" aria-hidden="true"></i>
+          {{ category.name }}
+        </NuxtLink>
+        <button
+          v-if="categories.length > 1"
+          type="button"
+          :aria-label="`${category.name} markalarını ve ürünlerini göster`"
+          :aria-pressed="selectedSlug === category.slug"
+          @click="selectedSlug = category.slug"
+        >
+          <i class="pi pi-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
     </section>
     <section v-if="brands.length" class="brands">
       <h3>Markalar</h3>
       <NuxtLink
         v-for="brand in brands"
-        :key="brand"
-        :to="{ path: '/arama', query: { q: brand } }"
+        :key="brand.key"
+        :to="brand.to"
         @click="emit('select')"
       >
-        {{ brand }}
+        {{ brand.name }}
       </NuxtLink>
     </section>
     <section v-if="featured.length" class="featured">
@@ -53,8 +99,14 @@ const featured = computed(() =>
         :to="`/urun/${product.id}`"
         @click="emit('select')"
       >
-        <span>{{ product.name }}</span>
-        <strong>{{ formatCartPrice(product.price) }}</strong>
+        <span>
+          <b>{{ product.brand }}</b>
+          {{ modelName(product) }}
+        </span>
+        <strong>
+          {{ formatCartPrice(product.price) }}
+          <small>{{ product.badge }}</small>
+        </strong>
       </NuxtLink>
     </section>
   </div>
@@ -101,6 +153,34 @@ i {
   color: var(--yildiztek-orange-deep);
 }
 
+.category-option {
+  display: flex;
+  border-radius: 7px;
+}
+
+.category-option.selected {
+  background: var(--yildiztek-orange-soft);
+}
+
+.category-option a {
+  flex: 1;
+}
+
+.category-option button {
+  display: none;
+  width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (max-width: 960px), (hover: none), (pointer: coarse) {
+  .category-option button {
+    display: block;
+  }
+}
+
 .featured a {
   justify-content: space-between;
   margin-top: 6px;
@@ -110,6 +190,11 @@ i {
 .featured a:hover,
 .featured a:focus-visible {
   background: var(--yildiztek-orange-soft);
+}
+
+small {
+  display: block;
+  font-weight: 400;
 }
 
 strong {
