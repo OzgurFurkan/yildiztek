@@ -3,6 +3,7 @@ import CampaignArtwork from './CampaignArtwork.vue'
 
 defineProps<{
   action: string
+  href: string
   description: string
   eyebrow: string
   icon: string
@@ -21,7 +22,7 @@ defineProps<{
       <p class="banner-description">{{ description }}</p>
       <NuxtLink
         class="banner-action"
-        :to="theme === 'banner-renewed' ? '/kategori/phones' : '/kategori/laptops'"
+        :to="href"
       >
         <span>{{ action }}</span>
         <i class="pi pi-arrow-right" aria-hidden="true"></i>

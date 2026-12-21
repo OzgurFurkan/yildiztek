@@ -16,5 +16,11 @@
     "title": "Dünyayı kıs, sesi aç.",
     "action": "Kulaklıkları keşfet",
     "href": "/kategori/headphones"
+  },
+  {
+    "slug": "monitors",
+    "title": "Her ayrıntıyı gör.",
+    "action": "Monitörleri keşfet",
+    "href": "/kategori/monitors"
   }
 ]

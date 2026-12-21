@@ -17,6 +17,7 @@ const membership: Record<CategorySlug, Group> = {
   phones: 'mobile',
   smartwatch: 'mobile',
   laptops: 'gaming',
+  monitors: 'gaming',
   'game-console': 'gaming',
   television: 'media',
   headphones: 'media',

@@ -24,7 +24,7 @@ const icon = computed(() =>
       </div>
       <div>
         <strong>{{ product.name }}</strong>
-        <span>Birim fiyatı {{ formatCartPrice(product.price) }}</span>
+        <span>{{ product.badge }} · {{ formatCartPrice(product.price) }} / adet</span>
       </div>
     </NuxtLink>
     <div class="quantity" role="group" :aria-label="`${product.name} adedi`">

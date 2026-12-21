@@ -82,5 +82,11 @@
     "name": "Kulaklık",
     "icon": "pi-headphones",
     "description": "Kulaklık seçenekleri."
+  },
+  {
+    "slug": "monitors",
+    "name": "Monitörler",
+    "icon": "pi-desktop",
+    "description": "Çalışma ve oyun alanına uygun ekran boyutunu ve çözünürlüğü seç."
   }
 ]

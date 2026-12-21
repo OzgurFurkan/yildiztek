@@ -55,11 +55,11 @@ function formatPrice(price: number): string {
 
           <div
             class="product-rating"
-            :aria-label="`${product.rating} üzerinden 5 yıldız, ${product.reviewCount} değerlendirme`"
+            :aria-label="`Demo puan: 5 üzerinden ${product.rating}`"
           >
             <i class="pi pi-star-fill" aria-hidden="true"></i>
             <strong>{{ product.rating.toLocaleString('tr-TR') }}</strong>
-            <span>{{ product.reviewCount }} değerlendirme</span>
+            <span>Demo puan</span>
           </div>
 
           <div class="product-price">
@@ -75,6 +75,11 @@ function formatPrice(price: number): string {
             @click="cart.addProduct(product.id)"
           />
 
+          <p v-if="product.priceSource && product.priceCheckedAt" class="source-note">
+            <a :href="product.priceSource" target="_blank" rel="noopener noreferrer">Fiyat kaynağı</a>
+            · {{ product.priceCheckedAt }} tarihinde kontrol edildi. Satıcı fiyatı değişebilir.
+          </p>
+
           <section class="features" aria-labelledby="features-heading">
             <h2 id="features-heading">Ürün özellikleri</h2>
             <ul>
@@ -83,6 +88,9 @@ function formatPrice(price: number): string {
                 <span>{{ feature }}</span>
               </li>
             </ul>
+            <a class="source-note" :href="product.specSource" target="_blank" rel="noopener noreferrer">
+              Üreticinin teknik bilgileri
+            </a>
           </section>
 
           <p v-if="category" class="category-note">
@@ -241,6 +249,17 @@ h1 {
   border-color: var(--yildiztek-orange);
   background: var(--yildiztek-orange);
   color: #272625;
+}
+
+.source-note {
+  display: block;
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--yildiztek-nav-text);
+}
+
+.source-note a {
+  color: inherit;
 }
 
 .features {

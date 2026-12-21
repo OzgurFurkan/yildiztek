@@ -1,28 +1,22 @@
 <script setup lang="ts">
-import CampaignBannerCard from '~/components/molecules/CampaignBannerCard.vue'
+import bannerData from '~/server-api/data/banners.json'
 
-const banners = [
-  {
-    id: 'renewed-phones',
+const banners = bannerData.map((banner) => ({
+  ...banner,
+  ...(banner.id === 'phones' ? {
     eyebrow: 'AKILLI SEÇİM',
-    title: 'Yenilenmiş telefonlar',
-    description: 'Kontrol edilmiş cihazlar, daha avantajlı bir başlangıç.',
-    action: 'Yenilenmişleri incele',
+    description: 'Apple ve Samsung telefonları ekran ve işlemci özelliklerine göre karşılaştır.',
     icon: 'pi-mobile',
     visualVariant: 'banner-phone',
     theme: 'banner-renewed',
-  },
-  {
-    id: 'laptop-deals',
+  } as const : {
     eyebrow: 'GÜCÜNÜ YÜKSELT',
-    title: 'Bilgisayar fırsatları',
-    description: 'Üretmek, çalışmak ve oynamak için doğru bilgisayarı bul.',
-    action: 'Bilgisayar fırsatlarını gör',
+    description: 'Apple ve ASUS modelleri arasından çalışma düzenine uygun bilgisayarı bul.',
     icon: 'pi-desktop',
     visualVariant: 'banner-laptop',
     theme: 'banner-computers',
-  },
-] as const
+  } as const),
+}))
 </script>
 
 <template>
@@ -39,6 +33,7 @@ const banners = [
         v-for="(banner, index) in banners"
         :key="banner.id"
         :action="banner.action"
+        :href="banner.href"
         :description="banner.description"
         :eyebrow="banner.eyebrow"
         :icon="banner.icon"

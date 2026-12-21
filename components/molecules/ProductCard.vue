@@ -40,11 +40,11 @@ function formatPrice(price: number): string {
         <p class="product-summary">{{ product.summary }}</p>
         <div
           class="product-rating"
-          :aria-label="`${product.rating} üzerinden 5 yıldız, ${product.reviewCount} değerlendirme`"
+          :aria-label="`Demo puan: 5 üzerinden ${product.rating}`"
         >
           <i class="pi pi-star-fill" aria-hidden="true"></i>
           <strong>{{ product.rating.toLocaleString('tr-TR') }}</strong>
-          <span>({{ product.reviewCount }})</span>
+          <span>Demo puan</span>
         </div>
         <div class="product-price">
           <span>{{ formatPrice(product.price) }}</span>

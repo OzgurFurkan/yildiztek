@@ -31,15 +31,29 @@ test('JSON dosyaları kaynak katalogla eşleşir ve ID değerleri benzersizdir',
   const load = createRequire(import.meta.url)
   assert.deepEqual(products, load('../data/products.ts').sampleProducts)
   assert.deepEqual(categories, load('../data/categories.ts').catalogCategories)
-  assert.equal(new Set(products.map((row) => row.id)).size, 24)
+  assert.equal(products.length, 100)
+  assert.equal(new Set(products.map((row) => row.id)).size, products.length)
+  assert.equal(new Set(products.map((row) => row.name)).size, products.length)
+  assert.equal(categories.length, 10)
+  assert(brands.length >= 8)
+  for (const category of categories) {
+    assert.equal(products.filter((row) => row.categorySlug === category.slug).length, 10, category.slug)
+  }
   const slugs = new Set(categories.map((row) => row.slug))
-  assert.equal(slugs.size, 9)
+  assert.equal(slugs.size, 10)
+  assert(slugs.has('monitors'))
   assert(products.every((row) => slugs.has(row.categorySlug)))
 })
 
 test('ürün ve kategori listeleri ile tüm detaylar', async () => {
   await check('/products', {
-    data: products, pagination: { page: 1, limit: 24, total: 24, totalPages: 1 },
+    data: products.slice(0, 24), pagination: { page: 1, limit: 24, total: 100, totalPages: 5 },
+  })
+  await check('/products?page=5', {
+    data: products.slice(96), pagination: { page: 5, limit: 24, total: 100, totalPages: 5 },
+  })
+  await check('/products?limit=100', {
+    data: products, pagination: { page: 1, limit: 100, total: 100, totalPages: 1 },
   })
   await check('/categories', { data: categories })
   for (const row of products) await check('/products/' + row.id, { data: row })
@@ -47,17 +61,17 @@ test('ürün ve kategori listeleri ile tüm detaylar', async () => {
 })
 
 test('Türkçe arama, kategori, marka ve fiyat filtreleri sayfalamadan önce uygulanır', async () => {
-  await check('/products?q=TELEFON&category=phones&brand=pULSe&minPrice=8990&maxPrice=14990&sort=price-descending&page=2&limit=1', {
-    data: products.filter((row) => row.id === 'phones-pulse-m1'),
+  await check('/products?q=TELEFON&category=phones&brand=sAMsUng&minPrice=17499&maxPrice=21999&sort=price-descending&page=2&limit=1', {
+    data: products.filter((row) => row.id === 'samsung-galaxy-a36-5g'),
     pagination: { page: 2, limit: 1, total: 2, totalPages: 2 },
   })
   await check('/products?q=BİLGİSAYAR&sort=price-ascending', {
     data: products.filter((row) => row.categorySlug === 'laptops').sort((a, b) => a.price - b.price),
-    pagination: { page: 1, limit: 24, total: 4, totalPages: 1 },
+    pagination: { page: 1, limit: 24, total: 10, totalPages: 1 },
   })
-  await check('/products?q=ORBIT&sort=rating', {
-    data: products.filter((row) => row.brand === 'Orbit').sort((a, b) => b.rating - a.rating),
-    pagination: { page: 1, limit: 24, total: 5, totalPages: 1 },
+  await check('/products?q=BENQ&sort=rating', {
+    data: products.filter((row) => row.brand === 'BenQ').sort((a, b) => b.rating - a.rating),
+    pagination: { page: 1, limit: 24, total: 4, totalPages: 1 },
   })
   await check('/products?q=zzzz', {
     data: [], pagination: { page: 1, limit: 24, total: 0, totalPages: 0 },
@@ -115,7 +129,7 @@ test('kategori ürünleri genel listeyle aynı filtreleri ve sayfalamayı kullan
       data, pagination: { page: 1, limit: 24, total: data.length, totalPages: 1 },
     })
   }
-  const params = 'q=telefon&brand=Pulse&minPrice=8990&maxPrice=14990&sort=price-descending&page=2&limit=1'
+  const params = 'q=telefon&brand=sAMsUng&minPrice=17499&maxPrice=21999&sort=price-descending&page=2&limit=1'
   const response = await fetch(base + '/products?category=phones&' + params)
   assert.equal(response.status, 200)
   await check('/categories/phones/products?' + params, await response.json())
@@ -127,6 +141,10 @@ test('marka listesi kataloğu kapsar ve her marka slug ile açılır', async () 
   await check('/brands', { data: brands })
   for (const row of brands) {
     assert.match(row.slug, /^[a-z0-9-]+$/)
+    const href = new URL(row.href, 'https://example.test')
+    assert.equal(href.pathname, '/arama')
+    assert.equal(href.searchParams.get('q'), row.name)
+    assert.equal(href.searchParams.get('brand'), row.slug)
     await check('/brands/' + row.slug, { data: row })
   }
 })
@@ -148,8 +166,8 @@ test('kampanya ve banner bağlantıları ürün içeren kategorilere gider', asy
 test('öneriler Türkçe aramayı, limiti ve mevcut ürün yollarını destekler', async () => {
   const suggestions = (rows: typeof products) =>
     rows.map(({ id, name, brand }) => ({ id, name, brand, href: '/urun/' + id }))
-  await check('/search/suggestions?q=Nova', {
-    data: suggestions(products.filter((row) => row.name.includes('Nova')).slice(0, 5)),
+  await check('/search/suggestions?q=Galaxy', {
+    data: suggestions(products.filter((row) => row.name.includes('Galaxy')).slice(0, 5)),
   })
   await check('/search/suggestions?q=BİLGİSAYAR&limit=2', {
     data: suggestions(products.filter((row) => row.categorySlug === 'laptops').slice(0, 2)),
@@ -163,4 +181,31 @@ test('ilgili ürünler aynı kategoridedir ve kaynak ürün hariç tutulur', asy
       data: products.filter((row) => row.categorySlug === product.categorySlug && row.id !== product.id),
     })
   }
+})
+
+test('fiyat türleri, kaynaklar ve model kimlikleri tutarlıdır', () => {
+  for (const row of products) {
+    assert.match(row.id, /^[a-z0-9]+(-[a-z0-9]+)*$/)
+    assert.equal(row.currency, 'TRY')
+    assert(row.price > 0 && Number.isFinite(row.price))
+    assert.equal(new URL(row.specSource).protocol, 'https:')
+    assert.equal(row.ratingType, 'demo')
+    if (row.priceType === 'verified') {
+      assert(row.priceSource && row.priceCheckedAt)
+      assert.equal(new URL(row.priceSource).protocol, 'https:')
+      assert.equal(new Date(row.priceCheckedAt).toISOString().slice(0, 10), row.priceCheckedAt)
+    } else {
+      assert.equal(row.priceType, 'demo')
+      assert.equal(row.badge, 'Demo fiyat')
+      assert.equal(row.priceSource, null)
+      assert.equal(row.priceCheckedAt, null)
+    }
+  }
+})
+
+test('monitörlerde marka, arama, fiyat ve sayfalama birlikte çalışır', async () => {
+  await check('/categories/monitors/products?q=MONİTÖR&brand=dell&sort=price-ascending&limit=2', {
+    data: products.filter((row) => ['dell-p2725h', 'dell-s2722qc'].includes(row.id)),
+    pagination: { page: 1, limit: 2, total: 4, totalPages: 2 },
+  })
 })

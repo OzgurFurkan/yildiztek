@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import SearchResultsTemplate from '~/components/templates/SearchResultsTemplate.vue'
+import brandData from '~/server-api/data/brands.json'
 import { sampleProducts } from '~/data/products'
 
 const route = useRoute()
@@ -17,8 +18,10 @@ const results = computed(() => {
   const term = normalize(query.value)
   if (!term) return []
 
+  const selectedBrand = brandData.find((brand) => brand.slug === route.query.brand)
   return sampleProducts.filter(({ name, brand }) =>
-    normalize(name).includes(term) || normalize(brand).includes(term),
+    (!selectedBrand || selectedBrand.name === brand) &&
+    (normalize(name).includes(term) || normalize(brand).includes(term)),
   )
 })
 

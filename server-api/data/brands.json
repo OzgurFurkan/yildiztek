@@ -1,30 +1,82 @@
 [
   {
-    "slug": "aeroclean",
-    "name": "AeroClean"
+    "slug": "asus",
+    "name": "ASUS",
+    "href": "/arama?q=ASUS&brand=asus"
   },
   {
-    "slug": "novahome",
-    "name": "NovaHome"
+    "slug": "apple",
+    "name": "Apple",
+    "href": "/arama?q=Apple&brand=apple"
   },
   {
-    "slug": "pulse",
-    "name": "Pulse"
+    "slug": "benq",
+    "name": "BenQ",
+    "href": "/arama?q=BenQ&brand=benq"
   },
   {
-    "slug": "orbit",
-    "name": "Orbit"
+    "slug": "delonghi",
+    "name": "De'Longhi",
+    "href": "/arama?q=De%27Longhi&brand=delonghi"
   },
   {
-    "slug": "nova",
-    "name": "Nova"
+    "slug": "dell",
+    "name": "Dell",
+    "href": "/arama?q=Dell&brand=dell"
   },
   {
-    "slug": "vision",
-    "name": "Vision"
+    "slug": "dyson",
+    "name": "Dyson",
+    "href": "/arama?q=Dyson&brand=dyson"
   },
   {
-    "slug": "barista",
-    "name": "Barista"
+    "slug": "jbl",
+    "name": "JBL",
+    "href": "/arama?q=JBL&brand=jbl"
+  },
+  {
+    "slug": "lg",
+    "name": "LG",
+    "href": "/arama?q=LG&brand=lg"
+  },
+  {
+    "slug": "microsoft",
+    "name": "Microsoft",
+    "href": "/arama?q=Microsoft&brand=microsoft"
+  },
+  {
+    "slug": "nespresso",
+    "name": "Nespresso",
+    "href": "/arama?q=Nespresso&brand=nespresso"
+  },
+  {
+    "slug": "nintendo",
+    "name": "Nintendo",
+    "href": "/arama?q=Nintendo&brand=nintendo"
+  },
+  {
+    "slug": "roborock",
+    "name": "Roborock",
+    "href": "/arama?q=Roborock&brand=roborock"
+  },
+  {
+    "slug": "samsung",
+    "name": "Samsung",
+    "href": "/arama?q=Samsung&brand=samsung"
+  },
+  {
+    "slug": "sony",
+    "name": "Sony",
+    "href": "/arama?q=Sony&brand=sony"
+  },
+  {
+    "slug": "valve",
+    "name": "Valve",
+    "href": "/arama?q=Valve&brand=valve"
+  },
+  {
+    "slug": "xiaomi",
+    "name": "Xiaomi",
+    "href": "/arama?q=Xiaomi&brand=xiaomi"
   }
 ]

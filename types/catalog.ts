@@ -8,6 +8,7 @@ export type CategorySlug =
   | 'phones'
   | 'laptops'
   | 'headphones'
+  | 'monitors'
 
 export type CategoryIcon = 'pi-sparkles' | 'pi-play' | 'pi-stopwatch' | 'pi-video' | 'pi-bolt'
   | 'pi-mobile' | 'pi-desktop' | 'pi-headphones'
@@ -40,6 +41,12 @@ export interface Product {
   summary: string
   price: number
   oldPrice: number | null
+  currency: 'TRY'
+  priceType: 'verified' | 'demo'
+  priceSource: string | null
+  priceCheckedAt: string | null
+  specSource: string
+  ratingType: 'demo'
   rating: number
   reviewCount: number
   badge: string

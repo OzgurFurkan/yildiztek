@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import CampaignArtwork from '~/components/molecules/CampaignArtwork.vue'
+import campaignData from '~/server-api/data/campaigns.json'
 
 interface HeroCampaign {
-  id: string
+  slug: string
+  href: string
   eyebrow: string
   title: string
   description: string
@@ -14,41 +16,28 @@ interface HeroCampaign {
   artwork: 'hero-phone' | 'hero-laptop' | 'hero-audio'
 }
 
-const campaigns: HeroCampaign[] = [
-  {
-    id: 'phones',
-    eyebrow: 'YENİ NESİL, TAM SENLİK',
-    title: 'Hayatın hızına\nayak uydur.',
-    description: 'Yeni nesil akıllı telefonlarla her anın en iyi halini yakala.',
-    offer: 'Seçili modellerde lansmana özel fırsatlar',
-    action: 'Telefonları keşfet',
-    icon: 'pi-mobile',
-    visualLabel: 'Akıllı telefon',
-    artwork: 'hero-phone',
-  },
-  {
-    id: 'laptops',
-    eyebrow: 'FİKRİNİ ÖZGÜR BIRAK',
-    title: 'Büyük işler,\nhafif dokunuşlar.',
-    description: 'İş, üretim ve oyun için güçlü dizüstü bilgisayar seçenekleri.',
-    offer: 'Seçili bilgisayarlarda kaçırılmayacak fiyatlar',
-    action: 'Bilgisayarları keşfet',
-    icon: 'pi-desktop',
-    visualLabel: 'Dizüstü bilgisayar',
-    artwork: 'hero-laptop',
-  },
-  {
-    id: 'headphones',
-    eyebrow: 'KENDİ RİTMİNİ BUL',
-    title: 'Dünyayı kıs,\nsesi aç.',
-    description: 'Günün her anına eşlik edecek kulaklıklarla kendi alanını yarat.',
-    offer: 'Favori ses ürünlerinde özel fırsatlar',
-    action: 'Kulaklıkları keşfet',
-    icon: 'pi-headphones',
-    visualLabel: 'Kulaklık',
-    artwork: 'hero-audio',
-  },
-]
+const campaigns = campaignData.map((campaign): HeroCampaign => {
+  switch (campaign.slug) {
+    case 'phones':
+      return { ...campaign, eyebrow: 'YENİ NESİL, TAM SENLİK', icon: 'pi-mobile',
+        description: 'Yeni nesil akıllı telefonlarla her anın en iyi halini yakala.',
+        offer: 'Apple ve Samsung modelleri', visualLabel: 'Akıllı telefon', artwork: 'hero-phone' }
+    case 'laptops':
+      return { ...campaign, eyebrow: 'FİKRİNİ ÖZGÜR BIRAK', icon: 'pi-desktop',
+        description: 'İş, üretim ve oyun için dizüstü bilgisayar seçenekleri.',
+        offer: 'MacBook, Vivobook ve Zenbook serileri', visualLabel: 'Dizüstü bilgisayar', artwork: 'hero-laptop' }
+    case 'headphones':
+      return { ...campaign, eyebrow: 'KENDİ RİTMİNİ BUL', icon: 'pi-headphones',
+        description: 'Günün her anına eşlik edecek kulaklıklarla kendi alanını yarat.',
+        offer: 'Sony, JBL ve Apple kulaklıklar', visualLabel: 'Kulaklık', artwork: 'hero-audio' }
+    case 'monitors':
+      return { ...campaign, eyebrow: 'EKRANINI SEÇ', icon: 'pi-desktop',
+        description: 'Masan için farklı boyut ve çözünürlüklerdeki monitörleri karşılaştır.',
+        offer: 'Full HD’den 5K’ya ekranlar', visualLabel: 'Monitör', artwork: 'hero-laptop' }
+    default:
+      throw new Error('Tanımsız kampanya')
+  }
+})
 
 const activeIndex = ref(0)
 let autoplayTimer: ReturnType<typeof setInterval> | undefined
@@ -88,16 +77,16 @@ onUnmounted(() => {
       <article
         v-for="(campaign, index) in campaigns"
         v-show="activeIndex === index"
-        :key="campaign.id"
+        :key="campaign.slug"
         class="campaign-slide"
         :class="campaign.artwork"
-        :aria-labelledby="`campaign-${campaign.id}`"
+        :aria-labelledby="`campaign-${campaign.slug}`"
         aria-roledescription="slide"
         :aria-label="`${index + 1} / ${campaigns.length}`"
       >
         <div class="campaign-copy">
           <p class="campaign-eyebrow"><span></span>{{ campaign.eyebrow }}</p>
-          <h2 :id="`campaign-${campaign.id}`">{{ campaign.title }}</h2>
+          <h2 :id="`campaign-${campaign.slug}`">{{ campaign.title }}</h2>
           <p class="campaign-description">{{ campaign.description }}</p>
           <div class="campaign-offer">
             <i class="pi pi-sparkles" aria-hidden="true"></i>
@@ -108,7 +97,7 @@ onUnmounted(() => {
             :label="campaign.action"
             icon="pi pi-arrow-right"
             icon-pos="right"
-            @click="navigateTo(`/kategori/${campaign.id}`)"
+            @click="navigateTo(campaign.href)"
           />
         </div>
 
@@ -132,7 +121,7 @@ onUnmounted(() => {
           <div class="carousel-indicators" role="group" aria-label="Kampanya seçimi">
             <button
               v-for="(item, itemIndex) in campaigns"
-              :key="item.id"
+              :key="item.slug"
               type="button"
               class="carousel-indicator"
               :class="{ 'is-active': activeIndex === itemIndex }"
@@ -156,7 +145,7 @@ onUnmounted(() => {
     <nav class="campaign-previews" aria-label="Kampanya önizlemeleri">
       <button
         v-for="(campaign, index) in campaigns"
-        :key="campaign.id"
+        :key="campaign.slug"
         class="campaign-preview"
         :class="{ 'is-active': activeIndex === index }"
         type="button"
@@ -408,7 +397,7 @@ onUnmounted(() => {
 
 .campaign-previews {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-top: 15px;
 }
@@ -500,6 +489,7 @@ onUnmounted(() => {
   }
 
   .campaign-previews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
