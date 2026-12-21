@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { categories } from '~/data/categories'
+import CategoryNavigation from '~/components/molecules/CategoryNavigation.vue'
 import { useCartStore } from '~/stores/cart'
 
 const cart = useCartStore()
@@ -73,23 +73,7 @@ function submitSearch() {
       </div>
     </div>
 
-    <nav class="category-bar" aria-label="Ürün kategorileri">
-      <div class="header-container category-content">
-        <a class="all-categories" href="#kategoriler">
-          <i class="pi pi-bars" aria-hidden="true"></i>
-          <span>Tüm Kategoriler</span>
-        </a>
-        <div class="category-links">
-          <NuxtLink
-            v-for="category in categories"
-            :key="category.slug"
-            :to="`/kategori/${category.slug}`"
-          >
-            {{ category.name }}
-          </NuxtLink>
-        </div>
-      </div>
-    </nav>
+    <CategoryNavigation />
   </header>
 </template>
 
@@ -116,10 +100,7 @@ function submitSearch() {
 .utility-content,
 .utility-links,
 .main-content,
-.user-actions,
-.category-content,
-.all-categories,
-.category-links {
+.user-actions {
   display: flex;
   align-items: center;
 }
@@ -143,9 +124,7 @@ function submitSearch() {
   gap: 25px;
 }
 
-.utility-links a,
-.category-links a,
-.all-categories {
+.utility-links a {
   color: inherit;
   text-decoration: none;
 }
@@ -296,47 +275,6 @@ function submitSearch() {
   font-weight: 700;
 }
 
-.category-bar {
-  border-bottom: 3px solid var(--yildiztek-orange);
-}
-
-.category-content {
-  min-height: 48px;
-  gap: 27px;
-}
-
-.all-categories {
-  flex: 0 0 auto;
-  gap: 9px;
-  color: var(--yildiztek-orange-deep);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.category-links {
-  min-width: 0;
-  gap: 27px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  white-space: nowrap;
-}
-
-.category-links::-webkit-scrollbar {
-  display: none;
-}
-
-.category-links a {
-  padding-block: 15px 13px;
-  color: var(--yildiztek-nav-text);
-  font-size: 13px;
-  font-weight: 550;
-  transition: color 140ms ease;
-}
-
-.category-links a:hover {
-  color: var(--yildiztek-orange);
-}
-
 @media (max-width: 760px) {
   .header-container {
     width: min(100% - 32px, 1240px);
@@ -380,15 +318,6 @@ function submitSearch() {
   .search-button {
     padding-inline: 17px;
   }
-
-  .category-content {
-    min-height: 45px;
-    gap: 20px;
-  }
-
-  .category-links {
-    gap: 20px;
-  }
 }
 
 @media (max-width: 520px) {
@@ -404,20 +333,6 @@ function submitSearch() {
     min-height: 32px;
     display: flex;
     align-items: center;
-  }
-
-  .category-content {
-    width: 100%;
-    padding-inline: 16px;
-  }
-
-  .all-categories span {
-    display: none;
-  }
-
-  .all-categories {
-    width: 22px;
-    justify-content: center;
   }
 }
 </style>

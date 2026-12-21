@@ -13,6 +13,20 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Katalog tabanlı mega menü
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Üst gruplara masaüstü hover ve mobil dokunma desteği, kategori paneline sağ detay alanı ve geçerli katalog bağlantıları ekle.
+- **Çıktı değerlendirmesi:** Dört grup ve dokuz kategori merkezi katalogdan besleniyor. Markalar mevcut arama sayfasına gider. En yüksek puanlı en fazla üç ürün gösterilir. Eşit puanda değerlendirme sayısı önceliklidir.
+- **Yapılan düzeltmeler:** CategoryNavigation güncellendi ve CategoryMenuDetails eklendi. Masaüstünde bitişik detay alanları ve gecikmeli kategori geçişleri kullanıldı. Mobilde ok düğmesi satır içinde detayları açar. Kategori adı doğrudan ilgili sayfaya gider.
+- **Test/doğrulama sonuçları:** Nuxt tür denetimi ve Oxlint geçti. Edge üzerinde 1280 pikselde dört grup, dokuz kategori, sağ panele fare geçişi, bağlantılar, dışarı tıklama ve Escape doğrulandı. 375 pikselde dokunma, kategori ve ürün seçimi, arama, sepete ekleme ve yenileme testi geçti. Yalnızca klavyeyle Tab, Enter, Escape, odak dönüşü ve ok görünürlüğü kontrol edildi. Bu aşamada ESLint ve build çalıştırılmadı. Paket yüklenmedi ve commit oluşturulmadı.
+
+### 2026-12-21 | Header kategori menüsü ve sol panel
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Merkezi katalogdaki tüm kategorilere gruplu üst menü ve soldan açılan kaydırılabilir panel üzerinden erişim sağla. Arama ve sepeti koru.
+- **Çıktı değerlendirmesi:** Dokuz kategori Telefon ve Saat, Bilgisayar ve Oyun, TV ve Ses, Ev ve Yaşam gruplarında yer alıyor. Grup başlıkları alt menü açıyor. Kategori bağlantıları katalog slug değerlerini kullanıyor.
+- **Yapılan düzeltmeler:** AppHeader içine CategoryNavigation bileşeni eklendi. Yerleşik dialog ile ikonlu sol panel, dışarı tıklama, Escape ve kategori seçiminde kapanma sağlandı. Mobilde kapatma düğmesinin genişlik kuralı panelle sınırlandı.
+- **Test/doğrulama sonuçları:** Edge üzerinde 1280 ve 375 pikselde dört grup, dokuz kategori hedefi, panel kapatma ve mobil kaydırma doğrulandı. Arama, detay, sepete ekleme ve yenileme sonrası sepet testi geçti. Nuxt tür denetimi ve Oxlint başarılı. ESLint mevcut yapılandırmayla TypeScript import type ifadesini ayrıştıramadı ve AppHeader içindeki Nuxt otomatik içe aktarımlarını tanımadı. Build çalıştırılmadı. Paket yüklenmedi ve commit oluşturulmadı.
+
 ### 2026-12-21 | Katalog API'sine sekiz yeni GET rotası
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Kategori ürünleri, markalar, kampanyalar, bannerlar, arama önerileri ve ilgili ürünler için sekiz GET rotası ekle. Mevcut API, frontend ve kataloğu koru.
