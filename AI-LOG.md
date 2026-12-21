@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Nuxt ve Express bağlantısı, Aşama 1
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Mevcut veri kaynaklarını ve ekranları koruyarak API adresi, ortak yanıt tipleri ve SSR uyumlu useApiFetch katmanını hazırla.
+- **Çıktı değerlendirmesi:** Varsayılan public.apiBase adresi http://127.0.0.1:3001/api olarak tanımlandı. NUXT_PUBLIC_API_BASE ile geçici olarak 33017 portuna yönlendirme doğrulandı. useApiFetch generic türü tam yanıt gövdesini temsil eder. Express hata gövdesine error.value?.data üzerinden ulaşılır.
+- **Yapılan düzeltmeler:** nuxt.config.ts dosyasına tek ayar eklendi. types/api.ts ve composables/useApiFetch.ts oluşturuldu. Mevcut sayfalar API'ye geçirilmedi. Geçici doğrulama sayfası test sonunda kaldırıldı.
+- **Test/doğrulama sonuçları:** Her iki portta Nuxt SSR /api/categories ve /api/products?limit=1 için birer GET gönderdi. İlk HTML'de 10 kategori, 1 ürün ve toplam 100 ürün doğrulandı. Hydration sırasında ek API isteği gözlenmedi. Tarayıcıdan yenileme ve limit=0 için 400 INVALID_QUERY hata gövdesi doğrulandı. Geçici sayfa kaldırıldıktan sonra Nuxt strict, düzeltmesiz Oxlint ve production build geçti. Üretim çıktısında test rotası 404 döndürdü. Express kapalıyken Edge masaüstü ve mobil menü, arama, marka, kategori, detay ve sepet kontrolleri geçti. Paket kurulmadı ve commit oluşturulmadı.
+
 ### 2026-12-21 | Mega menüde kategoriye göre marka ve ürün seçimi
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Üç sütunlu mega menüde ilk kategoriyi seç. Fare, klavye ve dokunma ile marka ve ürün sütunlarını seçilen kategoriye göre güncelle.

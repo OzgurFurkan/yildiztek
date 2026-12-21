@@ -5,6 +5,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/global.css', 'primeicons/primeicons.css'],
   runtimeConfig: {
     public: {
+      apiBase: 'http://127.0.0.1:3001/api',
       PRIMEUI_LICENSE: '',
     },
   },
