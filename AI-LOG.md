@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Bağımsız Express katalog API'si
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** 24 ürün ve 9 kategoriyi JSON dosyalarından sunan, filtreleme, arama, sıralama ve sayfalama destekli dört GET endpoint'i oluştur. Nuxt paketlerini ve frontend kaynaklarını koru.
+- **Çıktı değerlendirmesi:** Sunucu 127.0.0.1 üzerinde 3001 portunu dinler. CORS yerel Nuxt kaynaklarını destekler. JSON kopyaları otomatik eşitlenmez. Testler katalog farklarını denetler.
+- **Yapılan düzeltmeler:** server-api altında bağımsız paket, kilit dosyası, strict TypeScript yapılandırması, Express uygulaması, JSON verileri, sorgu doğrulaması, ortak hata yanıtları, testler ve kullanım belgesi eklendi. Express, cors ve gerekli tip paketleri yalnızca bu dizine kuruldu. Kök package.json dosyasına api komutu eklendi. Firebase ve frontend veri akışı değişmedi.
+- **Test/doğrulama sonuçları:** Beş test grubu geçti. 33 detay kaydı, listeleme, kaynak eşitliği, sorgular, hata yanıtları ve CORS doğrulandı. npm run api ile 3001 portunda örnek istek başarılı oldu ve test sunucusu kapatıldı. API ile Nuxt tür denetimleri ve Oxlint geçti. Nuxt build ve ESLint çalıştırılmadı. Commit oluşturulmadı.
+
 ### 2026-12-21 | Katalogda ürün arama
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Header üzerinden Ara ve Enter ile ürün adında ve markasında arama yap. Sorguyu URL’de taşı ve sonuçları mevcut ürün kartlarıyla göster.
