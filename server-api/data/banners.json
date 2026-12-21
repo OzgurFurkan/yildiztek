@@ -1,0 +1,14 @@
+[
+  {
+    "id": "renewed-phones",
+    "title": "Yenilenmiş telefonlar",
+    "action": "Yenilenmişleri incele",
+    "href": "/kategori/phones"
+  },
+  {
+    "id": "laptop-deals",
+    "title": "Bilgisayar fırsatları",
+    "action": "Bilgisayar fırsatlarını gör",
+    "href": "/kategori/laptops"
+  }
+]

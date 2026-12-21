@@ -14,6 +14,14 @@ Depo kökünde ilk kurulumda `npm --prefix server-api ci`, ardından `npm run ap
 | `/api/products/phones-nova-s8` | ID ile tek ürün |
 | `/api/categories` | Tüm kategoriler |
 | `/api/categories/phones` | Slug ile tek kategori |
+| `/api/categories/:slug/products` | Kategorideki ürünler ve sayfalama bilgileri |
+| `/api/brands` | Katalogdaki markalar |
+| `/api/brands/:slug` | Marka adı ve slug değeri |
+| `/api/campaigns` | Ana sayfa kampanyaları |
+| `/api/campaigns/:slug` | Tek kampanya |
+| `/api/banners` | Ana sayfa fırsatları |
+| `/api/search/suggestions?q=nova` | Ürün arama önerileri |
+| `/api/products/:id/related` | Aynı kategorinin diğer ürünleri |
 
 Ürün listesinde aşağıdaki isteğe bağlı parametreler birlikte kullanılabilir.
 
@@ -40,6 +48,24 @@ Başarılı yanıtlar `data` alanını içerir. Ürün listesinde ayrıca `pagin
 ```
 
 CORS için izin verilen kaynaklar `http://localhost:3000` ve `http://127.0.0.1:3000` adresleridir.
+
+## Kategori, öneri ve ilgili ürünler
+
+Kategori ürünleri genel ürün listesinin filtrelerini, sıralamasını ve sayfalamasını kullanır. URL'deki kategori sabittir. Farklı bir `category` parametresi 400, bilinmeyen kategori yolu 404 döndürür.
+
+Arama önerileri için `q` zorunludur. Ürün adı ve marka içinde arama yapılır. İsteğe bağlı `limit` 1–100 arasındadır ve varsayılanı 5'tir. Her öneride `id`, `name`, `brand` ve ürün detayına giden `href` bulunur. Eşleşme yoksa `data` boş bir dizidir.
+
+İlgili ürünler katalog sırasındadır. Kaynak ürün dahil edilmez. Bilinmeyen ürün, marka ve kampanya detayları 404 döndürür.
+
+```http
+GET /api/categories/phones/products?brand=Pulse&sort=price-ascending&limit=2
+GET /api/brands/aeroclean
+GET /api/campaigns/laptops
+GET /api/search/suggestions?q=bilgisayar&limit=3
+GET /api/products/phones-nova-s8/related
+```
+
+`data/brands.json` markaları, `data/campaigns.json` kampanyaları ve `data/banners.json` fırsat kartlarını tanımlar. Kampanya ve banner kayıtlarındaki `href` alanı mevcut Nuxt kategori sayfalarını hedefler. Testler her hedef kategorinin en az bir ürünü olduğunu doğrular.
 
 ## Doğrulama
 

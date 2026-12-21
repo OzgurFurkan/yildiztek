@@ -2,8 +2,16 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import cors from 'cors'
 import categories from './data/categories.json' with { type: 'json' }
 import products from './data/products.json' with { type: 'json' }
+import brands from './data/brands.json' with { type: 'json' }
+import campaigns from './data/campaigns.json' with { type: 'json' }
+import banners from './data/banners.json' with { type: 'json' }
 import { listProducts, QueryError, type Product } from '#api-products'
 
+type Brand = (typeof brands)[number]
+type Campaign = (typeof campaigns)[number]
+type Banner = (typeof banners)[number]
+type Suggestion = Pick<Product, 'id' | 'name' | 'brand'> & { href: string }
+type ProductPage = ReturnType<typeof listProducts>
 type Category = (typeof categories)[number]
 type ApiError = { error: { code: string; message: string } }
 
@@ -18,7 +26,7 @@ app.use(cors({
   methods: ['GET', 'HEAD'],
 }))
 
-app.get('/api/products', (req, res: Response<ReturnType<typeof listProducts>>) => {
+app.get('/api/products', (req, res: Response<ProductPage>) => {
   res.json(listProducts(req.query))
 })
 
@@ -36,6 +44,59 @@ app.get('/api/categories/:slug', (req, res: Response<{ data: Category } | ApiErr
   const category = categories.find((item) => item.slug === req.params.slug)
   if (!category) return fail(res, 404, 'CATEGORY_NOT_FOUND', 'Kategori bulunamadı.')
   res.json({ data: category })
+})
+
+app.get('/api/categories/:slug/products', (req, res: Response<ProductPage | ApiError>) => {
+  const { slug } = req.params
+  if (!categories.some((category) => category.slug === slug)) {
+    return fail(res, 404, 'CATEGORY_NOT_FOUND', 'Kategori bulunamadı.')
+  }
+  if ('category' in req.query && req.query.category !== slug) {
+    throw new QueryError('Kategori filtresi adresle eşleşmeli.')
+  }
+  res.json(listProducts({ ...req.query, category: slug }))
+})
+
+app.get('/api/brands', (_req, res: Response<{ data: Brand[] }>) => {
+  res.json({ data: brands })
+})
+
+app.get('/api/brands/:slug', (req, res: Response<{ data: Brand } | ApiError>) => {
+  const brand = brands.find((item) => item.slug === req.params.slug)
+  if (!brand) return fail(res, 404, 'BRAND_NOT_FOUND', 'Marka bulunamadı.')
+  res.json({ data: brand })
+})
+
+app.get('/api/campaigns', (_req, res: Response<{ data: Campaign[] }>) => {
+  res.json({ data: campaigns })
+})
+
+app.get('/api/campaigns/:slug', (req, res: Response<{ data: Campaign } | ApiError>) => {
+  const campaign = campaigns.find((item) => item.slug === req.params.slug)
+  if (!campaign) return fail(res, 404, 'CAMPAIGN_NOT_FOUND', 'Kampanya bulunamadı.')
+  res.json({ data: campaign })
+})
+
+app.get('/api/banners', (_req, res: Response<{ data: Banner[] }>) => {
+  res.json({ data: banners })
+})
+
+app.get('/api/search/suggestions', (req, res: Response<{ data: Suggestion[] }>) => {
+  const query = req.query
+  if (!('q' in query) || Object.keys(query).some((key) => key !== 'q' && key !== 'limit')) {
+    throw new QueryError('Öneriler için q zorunludur. Yalnızca q ve limit kullanılabilir.')
+  }
+  const { data } = listProducts({ limit: '5', ...query })
+  res.json({ data: data.map(({ id, name, brand }) => ({ id, name, brand, href: `/urun/${id}` })) })
+})
+
+app.get('/api/products/:id/related', (req, res: Response<{ data: Product[] } | ApiError>) => {
+  const product = products.find((item) => item.id === req.params.id)
+  if (!product) return fail(res, 404, 'PRODUCT_NOT_FOUND', 'Ürün bulunamadı.')
+  const data = products.filter((item) =>
+    item.categorySlug === product.categorySlug && item.id !== product.id,
+  )
+  res.json({ data })
 })
 
 app.use((_req, res) => fail(res, 404, 'NOT_FOUND', 'Adres bulunamadı.'))

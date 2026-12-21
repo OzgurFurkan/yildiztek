@@ -3,6 +3,9 @@ import { createRequire } from 'node:module'
 import { once } from 'node:events'
 import { after, before, test } from 'node:test'
 import { app } from '#api-app'
+import brands from './data/brands.json' with { type: 'json' }
+import campaigns from './data/campaigns.json' with { type: 'json' }
+import banners from './data/banners.json' with { type: 'json' }
 import categories from './data/categories.json' with { type: 'json' }
 import products from './data/products.json' with { type: 'json' }
 
@@ -65,6 +68,17 @@ test('hatalı sorgular ve eksik kaynaklar aynı hata yapısını kullanır', asy
   const invalid = ['page=0', 'limit=101', 'limit=2.5', 'q=', 'q=a&q=b', 'minPrice=-1',
     'maxPrice=abc', 'minPrice=20&maxPrice=10', 'sort=abc', 'unknown=1']
   const cases: [string, number, string][] = [
+    ['/categories/missing/products', 404, 'CATEGORY_NOT_FOUND'],
+    ['/brands/missing', 404, 'BRAND_NOT_FOUND'],
+    ['/campaigns/missing', 404, 'CAMPAIGN_NOT_FOUND'],
+    ['/products/missing/related', 404, 'PRODUCT_NOT_FOUND'],
+    ['/categories/phones/products?category=laptops', 400, 'INVALID_QUERY'],
+    ['/categories/phones/products?limit=0', 400, 'INVALID_QUERY'],
+    ['/search/suggestions', 400, 'INVALID_QUERY'],
+    ['/search/suggestions?q=%20', 400, 'INVALID_QUERY'],
+    ['/search/suggestions?q=a&q=b', 400, 'INVALID_QUERY'],
+    ['/search/suggestions?q=a&limit=101', 400, 'INVALID_QUERY'],
+    ['/search/suggestions?q=a&sort=rating', 400, 'INVALID_QUERY'],
     ['/products/missing', 404, 'PRODUCT_NOT_FOUND'],
     ['/categories/missing', 404, 'CATEGORY_NOT_FOUND'],
     ['/missing', 404, 'NOT_FOUND'],
@@ -92,4 +106,61 @@ test('CORS yerel Nuxt kaynaklarına izin verir', async () => {
   }
   const other = await fetch(base + '/products', { headers: { origin: 'https://example.org' } })
   assert.equal(other.headers.get('access-control-allow-origin'), null)
+})
+
+test('kategori ürünleri genel listeyle aynı filtreleri ve sayfalamayı kullanır', async () => {
+  for (const { slug } of categories) {
+    const data = products.filter((product) => product.categorySlug === slug)
+    await check('/categories/' + slug + '/products', {
+      data, pagination: { page: 1, limit: 24, total: data.length, totalPages: 1 },
+    })
+  }
+  const params = 'q=telefon&brand=Pulse&minPrice=8990&maxPrice=14990&sort=price-descending&page=2&limit=1'
+  const response = await fetch(base + '/products?category=phones&' + params)
+  assert.equal(response.status, 200)
+  await check('/categories/phones/products?' + params, await response.json())
+})
+
+test('marka listesi kataloğu kapsar ve her marka slug ile açılır', async () => {
+  assert.deepEqual(new Set(brands.map((row) => row.name)), new Set(products.map((row) => row.brand)))
+  assert.equal(new Set(brands.map((row) => row.slug)).size, brands.length)
+  await check('/brands', { data: brands })
+  for (const row of brands) {
+    assert.match(row.slug, /^[a-z0-9-]+$/)
+    await check('/brands/' + row.slug, { data: row })
+  }
+})
+
+test('kampanya ve banner bağlantıları ürün içeren kategorilere gider', async () => {
+  assert(campaigns.length > 0 && banners.length > 0)
+  assert.equal(new Set(campaigns.map((row) => row.slug)).size, campaigns.length)
+  assert.equal(new Set(banners.map((row) => row.id)).size, banners.length)
+  await check('/campaigns', { data: campaigns })
+  await check('/banners', { data: banners })
+  for (const row of campaigns) await check('/campaigns/' + row.slug, { data: row })
+  for (const { href } of [...campaigns, ...banners]) {
+    const category = categories.find((row) => href === '/kategori/' + row.slug)
+    assert(category, href)
+    assert(products.some((row) => row.categorySlug === category.slug))
+  }
+})
+
+test('öneriler Türkçe aramayı, limiti ve mevcut ürün yollarını destekler', async () => {
+  const suggestions = (rows: typeof products) =>
+    rows.map(({ id, name, brand }) => ({ id, name, brand, href: '/urun/' + id }))
+  await check('/search/suggestions?q=Nova', {
+    data: suggestions(products.filter((row) => row.name.includes('Nova')).slice(0, 5)),
+  })
+  await check('/search/suggestions?q=BİLGİSAYAR&limit=2', {
+    data: suggestions(products.filter((row) => row.categorySlug === 'laptops').slice(0, 2)),
+  })
+  await check('/search/suggestions?q=zzzz', { data: [] })
+})
+
+test('ilgili ürünler aynı kategoridedir ve kaynak ürün hariç tutulur', async () => {
+  for (const product of products) {
+    await check('/products/' + product.id + '/related', {
+      data: products.filter((row) => row.categorySlug === product.categorySlug && row.id !== product.id),
+    })
+  }
 })

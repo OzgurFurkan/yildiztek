@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Katalog API'sine sekiz yeni GET rotası
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Kategori ürünleri, markalar, kampanyalar, bannerlar, arama önerileri ve ilgili ürünler için sekiz GET rotası ekle. Mevcut API, frontend ve kataloğu koru.
+- **Çıktı değerlendirmesi:** API toplam 12 GET rotası sunuyor. Yedi marka, üç kampanya ve iki banner ayrı JSON dosyalarından okunuyor. Kampanyalar ve bannerlar mevcut kategorilere, öneriler ürün detaylarına bağlanıyor.
+- **Yapılan düzeltmeler:** Kategori listesi ve öneriler mevcut listProducts işlevini kullanıyor. Kategori yolu çelişen sorgu parametresiyle değiştirilemiyor. İlgili ürünler aynı kategoriden seçiliyor ve kaynak ürün çıkarılıyor. API README dosyası ile HTTP testleri genişletildi.
+- **Test/doğrulama sonuçları:** 10 test grubunun tamamı geçti. Mevcut dört rota, sekiz yeni rota, bağlantılar, sorgu doğrulaması, CORS ve hata yanıtları kontrol edildi. API ve Nuxt tür denetimleri ile Oxlint geçti. ESLint ve build çalıştırılmadı. Paket yüklenmedi ve commit oluşturulmadı.
+
 ### 2026-12-21 | Bağımsız Express katalog API'si
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** 24 ürün ve 9 kategoriyi JSON dosyalarından sunan, filtreleme, arama, sıralama ve sayfalama destekli dört GET endpoint'i oluştur. Nuxt paketlerini ve frontend kaynaklarını koru.

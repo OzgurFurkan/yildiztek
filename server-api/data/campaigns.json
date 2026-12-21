@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "phones",
+    "title": "Hayatın hızına ayak uydur.",
+    "action": "Telefonları keşfet",
+    "href": "/kategori/phones"
+  },
+  {
+    "slug": "laptops",
+    "title": "Büyük işler, hafif dokunuşlar.",
+    "action": "Bilgisayarları keşfet",
+    "href": "/kategori/laptops"
+  },
+  {
+    "slug": "headphones",
+    "title": "Dünyayı kıs, sesi aç.",
+    "action": "Kulaklıkları keşfet",
+    "href": "/kategori/headphones"
+  }
+]
