@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Katalogda ürün arama
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Header üzerinden Ara ve Enter ile ürün adında ve markasında arama yap. Sorguyu URL’de taşı ve sonuçları mevcut ürün kartlarıyla göster.
+- **Çıktı değerlendirmesi:** /arama?q=... adresi doğrudan açılabilir. Yerel katalog sayesinde Nuxt varsayılan SSR ile ilk yanıtta sonuçları sunar. Arama büyük/küçük harf farkını ve i/ı yazımını eşdeğer kabul eder. Boş form gönderilmez. Sorgusuz sayfada arama yönlendirmesi gösterilir.
+- **Yapılan düzeltmeler:** AppHeader formu ve URL senkronizasyonu güncellendi. pages/arama.vue ve SearchResultsTemplate.vue eklendi. ProductGrid ve ProductCard yeniden kullanıldı.
+- **Test/doğrulama sonuçları:** Nuxt tür denetimi geçti. Edge üzerinde Ara, Enter, marka, Türkçe karakterler, özel karakterler, ürün sayıları, sonuçsuz arama, geri gezinme, detay bağlantısı, sepete ekleme ve yenileme sonrası sepet kontrol edildi. Hydration uyuşmazlığı gözlenmedi. Lint ve build çalıştırılmadı. Paket yüklenmedi ve commit oluşturulmadı.
+
 ### 2026-12-21 | Kalıcı Pinia sepeti
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Sepeti hydration sonrasında localStorage üzerinden geri yükle. Kayıtları doğrula ve depolama hatalarında sepeti kullanılabilir tut.

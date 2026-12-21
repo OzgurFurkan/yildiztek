@@ -1,10 +1,27 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { categories } from '~/data/categories'
 import { useCartStore } from '~/stores/cart'
 
 const cart = useCartStore()
+const route = useRoute()
 const searchQuery = ref('')
+
+watch(
+  () => route.query.q,
+  (value) => {
+    searchQuery.value = typeof value === 'string' ? value.trim() : ''
+  },
+  { immediate: true },
+)
+
+function submitSearch() {
+  const q = searchQuery.value.trim()
+  if (!q) return
+
+  searchQuery.value = q
+  return navigateTo({ path: '/arama', query: { q } })
+}
 </script>
 
 <template>
@@ -27,7 +44,7 @@ const searchQuery = ref('')
           <span class="brand-word"><span class="brand-yildiz">yıldız</span><span class="brand-tek">tek</span></span>
         </NuxtLink>
 
-        <form class="search-form" role="search" @submit.prevent>
+        <form class="search-form" role="search" @submit.prevent="submitSearch">
           <InputText
             v-model="searchQuery"
             class="search-input"
