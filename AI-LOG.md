@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Ürün detayında Express entegrasyonu, Aşama 3
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Ürün detayını Express üzerinden SSR ile yükle, hata durumlarını ve sepet kalıcılığını doğrula.
+- **Çıktı değerlendirmesi:** Ürün rotası useApiFetch ile /products/:id yanıtını ilk HTML için sunucuda alıyor. Şablon summary alanını özellikler halinde gösteriyor. Sepet ve kalıcılık kodu korundu.
+- **Yapılan düzeltmeler:** Yerel ürün araması kaldırıldı. Yükleme, 404, 503 ve yeniden deneme görünümleri ile değerlendirme sayısı eklendi.
+- **Test/doğrulama sonuçları:** TypeScript strict, Oxlint ve production build geçti. 100 detay yanıtı katalogla eşleşti. SSR, 404, 503 ve yeniden deneme doğrulandı. Edge 1280 ve 375 pikselde örnek ürün bilgileri, tek istekle hydration, ürün ID'si, adet artışı, sayaç ve yenileme sonrası kalıcılık kontrol edildi. Katalogda eski fiyat bulunmadığından bu görünüm geçici test yanıtıyla doğrulandı.
+
 ### 2026-12-21 | Kategori ve ürün listelerinde Express entegrasyonu, Aşama 2
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Kategori bilgilerini, ürün listesini, filtreleri ve sıralamayı mevcut Express API üzerinden çalıştır.

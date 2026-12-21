@@ -1,27 +1,50 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import ProductDetailTemplate from '~/components/templates/ProductDetailTemplate.vue'
-import { sampleProducts } from '~/data/products'
+import type { ApiResponse } from '~/types/api'
+import type { Product } from '~/types/catalog'
 
-definePageMeta({
-  validate: (route) => {
-    const routeId = route.params.id
-    const id = Array.isArray(routeId) ? routeId[0] : routeId
+definePageMeta({ key: (route) => route.path })
 
-    return typeof id === 'string' && sampleProducts.some((product) => product.id === id)
-  },
-})
+const param = useRoute().params.id
+const id = Array.isArray(param) ? param[0] : param
+const { data, status, error, refresh } = await useApiFetch<ApiResponse<Product>>(
+  '/products/' + encodeURIComponent(id ?? ''),
+  { lazy: true, retry: 0, timeout: 8000 },
+)
 
-const route = useRoute()
-
-const productId = computed(() => {
-  const routeId = route.params.id
-  return Array.isArray(routeId) ? routeId[0] ?? '' : routeId
-})
-
-const product = computed(() => sampleProducts.find((item) => item.id === productId.value))
+const notFound = computed(() => error.value?.statusCode === 404)
+if (import.meta.server && error.value) {
+  setResponseStatus(notFound.value ? 404 : 503)
+}
 </script>
 
 <template>
-  <ProductDetailTemplate v-if="product" :product="product" />
+  <ProductDetailTemplate v-if="data" :product="data.data" />
+  <main v-else class="product-status">
+    <p v-if="status === 'pending' || status === 'idle'" role="status">Ürün yükleniyor…</p>
+    <template v-else-if="notFound">
+      <h1>Ürün bulunamadı</h1>
+      <NuxtLink to="/">Ana sayfaya dön</NuxtLink>
+    </template>
+    <div v-else role="alert">
+      <h1>Ürün bilgileri yüklenemedi</h1>
+      <p>Katalog hizmetine şu anda ulaşılamıyor.</p>
+      <Button type="button" label="Tekrar dene" @click="refresh()" />
+    </div>
+  </main>
 </template>
+
+<style scoped>
+.product-status {
+  min-height: 45vh;
+  padding: 64px 24px;
+  text-align: center;
+  color: #2d2a27;
+}
+
+.product-status a {
+  color: inherit;
+  text-decoration-color: #ff6000;
+}
+</style>
