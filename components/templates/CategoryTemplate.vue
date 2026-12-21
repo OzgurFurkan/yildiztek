@@ -2,138 +2,125 @@
 import { computed, ref, watch } from 'vue'
 import ProductFilterBar from '~/components/organisms/ProductFilterBar.vue'
 import ProductGrid from '~/components/organisms/ProductGrid.vue'
-import { catalogCategories } from '~/data/categories'
-import { sampleProducts } from '~/data/products'
-import type { ProductFilterState, ProductPriceFilter, ProductSortOrder } from '~/types/catalog'
+import type { PaginatedResponse } from '~/types/api'
+import type { Category, Product, ProductFilterState, ProductPriceFilter } from '~/types/catalog'
 
-const props = defineProps<{
-  slug: string
-}>()
+const props = defineProps<{ category: Omit<Category, 'campaignCard'> }>()
 
-const selectedBrand = ref('all')
-const selectedPrice = ref<ProductPriceFilter>('all')
-const sortOrder = ref<ProductSortOrder>('featured')
+const defaults: ProductFilterState = { brand: 'all', price: 'all', sort: 'featured' }
+const filterState = ref<ProductFilterState>(defaults)
+const ranges: Record<ProductPriceFilter, { minPrice?: number; maxPrice?: number }> = {
+  all: {},
+  'under-10000': { maxPrice: 9999.99 },
+  '10000-25000': { minPrice: 10000, maxPrice: 25000 },
+  'over-25000': { minPrice: 25000.01 },
+}
 
-const filterState = computed<ProductFilterState>(() => ({
-  brand: selectedBrand.value,
-  price: selectedPrice.value,
-  sort: sortOrder.value,
-}))
-
-const category = computed(() =>
-  catalogCategories.find((item) => item.slug === props.slug),
-)
-
-const categoryProducts = computed(() =>
-  sampleProducts.filter((product) => product.categorySlug === category.value?.slug),
-)
-
-const availableBrands = computed(() =>
-  [...new Set(categoryProducts.value.map((product) => product.brand))].sort((a, b) =>
-    a.localeCompare(b, 'tr'),
-  ),
-)
-
-const filteredProducts = computed(() => {
-  const filtered = categoryProducts.value.filter((product) => {
-    const matchesBrand = selectedBrand.value === 'all' || product.brand === selectedBrand.value
-    const matchesPrice =
-      selectedPrice.value === 'all' ||
-      (selectedPrice.value === 'under-10000' && product.price < 10000) ||
-      (selectedPrice.value === '10000-25000' && product.price >= 10000 && product.price <= 25000) ||
-      (selectedPrice.value === 'over-25000' && product.price > 25000)
-
-    return matchesBrand && matchesPrice
-  })
-
-  if (sortOrder.value === 'price-ascending') return [...filtered].sort((a, b) => a.price - b.price)
-  if (sortOrder.value === 'price-descending') return [...filtered].sort((a, b) => b.price - a.price)
-  if (sortOrder.value === 'rating') return [...filtered].sort((a, b) => b.rating - a.rating)
-
-  return filtered
+const query = computed(() => {
+  const { brand, price, sort } = filterState.value
+  return {
+    page: 1,
+    limit: 100,
+    ...(brand === 'all' ? {} : { brand }),
+    ...ranges[price],
+    sort,
+  }
 })
 
-function resetFilters(): void {
-  selectedBrand.value = 'all'
-  selectedPrice.value = 'all'
-  sortOrder.value = 'featured'
-}
+// Refresh explicitly under one key per category so a newer filter cancels the previous request.
+const { data: result, status, error, refresh } = await useApiFetch<PaginatedResponse<Product>>(
+  `/categories/${encodeURIComponent(props.category.slug)}/products`,
+  { query, watch: false, dedupe: 'cancel', lazy: true, retry: 0, timeout: 8000 },
+)
+
+if (import.meta.server && error.value) setResponseStatus(503)
+
+const availableBrands = ref<string[]>([])
+watch(
+  result,
+  (response) => {
+    const { brand, price } = filterState.value
+    if (!response || brand !== 'all' || price !== 'all') return
+
+    availableBrands.value = [...new Set(response.data.map((product) => product.brand))]
+      .sort((a, b) => a.localeCompare(b, 'tr'))
+  },
+  { immediate: true },
+)
 
 function applyFilters(filters: ProductFilterState): void {
-  selectedBrand.value = filters.brand
-  selectedPrice.value = filters.price
-  sortOrder.value = filters.sort
+  const { brand, price, sort } = filterState.value
+  if (brand === filters.brand && price === filters.price && sort === filters.sort) return
+
+  filterState.value = filters
+  void refresh()
 }
 
-watch(() => props.slug, resetFilters)
+function resetFilters(): void {
+  applyFilters(defaults)
+}
 </script>
 
 <template>
-  <main class="category-page">
-    <div v-if="category" class="category-container">
-      <nav class="breadcrumbs" aria-label="İçerik yolu">
-        <NuxtLink to="/">Ana Sayfa</NuxtLink>
-        <i class="pi pi-angle-right" aria-hidden="true"></i>
-        <span>Kategoriler</span>
-        <i class="pi pi-angle-right" aria-hidden="true"></i>
-        <span aria-current="page">{{ category.name }}</span>
-      </nav>
+  <div class="category-container">
+    <nav class="breadcrumbs" aria-label="İçerik yolu">
+      <NuxtLink to="/">Ana Sayfa</NuxtLink>
+      <i class="pi pi-angle-right" aria-hidden="true"></i>
+      <span>Kategoriler</span>
+      <i class="pi pi-angle-right" aria-hidden="true"></i>
+      <span aria-current="page">{{ category.name }}</span>
+    </nav>
 
-      <header class="category-heading">
-        <div class="category-icon"><i class="pi" :class="category.icon" aria-hidden="true"></i></div>
+    <header class="category-heading">
+      <div class="category-icon"><i class="pi" :class="category.icon" aria-hidden="true"></i></div>
+      <div>
+        <p class="category-kicker">YILDIZTEK KATEGORİLERİ</p>
+        <h1>{{ category.name }}</h1>
+        <p class="category-description">{{ category.description }}</p>
+      </div>
+    </header>
+
+    <section class="catalog-section" aria-labelledby="catalog-heading" :aria-busy="status === 'pending'">
+      <div class="catalog-heading-row">
         <div>
-          <p class="category-kicker">YILDIZTEK KATEGORİLERİ</p>
-          <h1>{{ category.name }}</h1>
-          <p class="category-description">{{ category.description }}</p>
+          <h2 id="catalog-heading">{{ category.name }} ürünleri</h2>
+          <p aria-live="polite">
+            <template v-if="status === 'pending' || status === 'idle'">Ürünler yükleniyor…</template>
+            <template v-else-if="result">{{ result.pagination.total }} ürün listeleniyor</template>
+          </p>
         </div>
-      </header>
+        <button class="reset-button" type="button" @click="resetFilters">
+          <i class="pi pi-filter-slash" aria-hidden="true"></i>
+          Filtreleri temizle
+        </button>
+      </div>
 
-      <section class="catalog-section" aria-labelledby="catalog-heading">
-        <div class="catalog-heading-row">
-          <div>
-            <h2 id="catalog-heading">{{ category.name }} ürünleri</h2>
-            <p aria-live="polite">{{ filteredProducts.length }} ürün listeleniyor</p>
-          </div>
-          <button class="reset-button" type="button" @click="resetFilters">
-            <i class="pi pi-filter-slash" aria-hidden="true"></i>
-            Filtreleri temizle
-          </button>
-        </div>
+      <ProductFilterBar
+        v-if="availableBrands.length"
+        :filters="filterState"
+        :available-brands="availableBrands"
+        @change="applyFilters"
+      />
 
-        <ProductFilterBar
-          :filters="filterState"
-          :available-brands="availableBrands"
-          @change="applyFilters"
-        />
+      <div v-if="status === 'error'" class="empty-state" role="alert">
+        <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+        <h3>Ürünler yüklenemedi</h3>
+        <p>{{ error?.data ? 'Sunucu isteği tamamlayamadı.' : 'Katalog hizmetine bağlanılamadı.' }}</p>
+        <button type="button" @click="refresh()">Tekrar dene</button>
+      </div>
+      <ProductGrid v-else-if="result?.data.length" :products="result.data" />
 
-        <ProductGrid v-if="filteredProducts.length" :products="filteredProducts" />
-
-        <div v-else class="empty-state" role="status">
-          <i class="pi pi-search" aria-hidden="true"></i>
-          <h3>Bu filtrelerle ürün bulunamadı</h3>
-          <p>Farklı bir marka veya fiyat aralığı seçebilirsin.</p>
-          <button type="button" @click="resetFilters">Filtreleri temizle</button>
-        </div>
-      </section>
-    </div>
-
-    <div v-else class="category-not-found" role="status">
-      <i class="pi pi-map-marker" aria-hidden="true"></i>
-      <h1>Kategori bulunamadı</h1>
-      <p>Aradığın kategori mevcut değil veya bağlantı değişmiş olabilir.</p>
-      <NuxtLink to="/">Ana sayfaya dön</NuxtLink>
-    </div>
-  </main>
+      <div v-else-if="status === 'success'" class="empty-state" role="status">
+        <i class="pi pi-search" aria-hidden="true"></i>
+        <h3>Bu filtrelerle ürün bulunamadı</h3>
+        <p>Farklı bir marka veya fiyat aralığı seçebilirsin.</p>
+        <button type="button" @click="resetFilters">Filtreleri temizle</button>
+      </div>
+    </section>
+  </div>
 </template>
 
 <style scoped>
-.category-page {
-  min-height: calc(100vh - 180px);
-  padding: 27px 24px 70px;
-  color: #2d2a27;
-  background: #faf9f7;
-}
-
 .category-container {
   width: min(100%, 1240px);
   margin-inline: auto;
@@ -256,8 +243,7 @@ watch(() => props.slug, resetFilters)
   color: #e9680d;
 }
 
-.empty-state,
-.category-not-found {
+.empty-state {
   display: flex;
   min-height: 280px;
   flex-direction: column;
@@ -270,28 +256,24 @@ watch(() => props.slug, resetFilters)
   text-align: center;
 }
 
-.empty-state > i,
-.category-not-found > i {
+.empty-state > i {
   color: #f97316;
   font-size: 27px;
 }
 
-.empty-state h3,
-.category-not-found h1 {
+.empty-state h3 {
   margin: 15px 0 5px;
   color: #302d2a;
   font-size: 18px;
 }
 
-.empty-state p,
-.category-not-found p {
+.empty-state p {
   margin: 0;
   color: #817a73;
   font-size: 12px;
 }
 
-.empty-state button,
-.category-not-found a {
+.empty-state button {
   margin-top: 16px;
   padding: 9px 13px;
   border: 0;
@@ -304,17 +286,7 @@ watch(() => props.slug, resetFilters)
   cursor: pointer;
 }
 
-.category-not-found {
-  width: min(100%, 600px);
-  min-height: 360px;
-  margin: 45px auto;
-}
-
 @media (max-width: 600px) {
-  .category-page {
-    padding: 20px 14px 45px;
-  }
-
   .category-heading {
     align-items: flex-start;
     gap: 12px;

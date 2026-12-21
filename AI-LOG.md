@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-21 | Kategori ve ürün listelerinde Express entegrasyonu, Aşama 2
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Kategori bilgilerini, ürün listesini, filtreleri ve sıralamayı mevcut Express API üzerinden çalıştır.
+- **Çıktı değerlendirmesi:** Kategori sayfası ve CategoryTemplate ilk HTML'de güncel ürünleri göstermek için useApiFetch ile SSR kullanıyor. Toplam pagination.total alanından geliyor. Mevcut arayüzde sayfalama olmadığı için ilk sayfada en fazla 100 ürün isteniyor.
+- **Yapılan düzeltmeler:** Marka seçenekleri filtresiz listeden korunuyor. Fiyat sınırları kuruş hassasiyetinde eşlendi. Yeni filtre önceki isteği iptal ediyor. Yükleme, boş sonuç, 404 ve hizmet hataları ayrıldı. Hizmet hatalarında tekrar deneme eklendi.
+- **Test/doğrulama sonuçları:** TypeScript strict, Oxlint ve üretim derlemesi geçti. Üretim HTML'inde 10 kategoride 100 ürün bağlantısı, geçersiz kategori için 404 ve kesintide 503 doğrulandı. Edge 1280 ve 375 pikselde monitör kategorisinde marka, üç fiyat aralığı, üç sıralama, geciken yanıt ve marka seçenekleri doğrulandı. İlk iki isteğin ardından hydration ek istek üretmedi. Geliştirme ortamında boş sonuç, sunucu hatası, tekrar deneme ve sayfa boyutundan bağımsız toplam kontrol edildi.
+
 ### 2026-12-21 | Nuxt ve Express bağlantısı, Aşama 1
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Mevcut veri kaynaklarını ve ekranları koruyarak API adresi, ortak yanıt tipleri ve SSR uyumlu useApiFetch katmanını hazırla.
