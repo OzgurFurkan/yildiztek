@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import Button from 'primevue/button'
+import { navigateTo } from '#imports'
+import { useAuthStore } from '~/stores/auth'
+import { readPendingOrder } from '~/composables/useCheckout'
 import CartItem from '~/components/molecules/CartItem.vue'
 import CartSyncStatus from '~/components/molecules/CartSyncStatus.vue'
 import { sampleProducts } from '~/data/products'
@@ -7,6 +11,13 @@ import { useCartStore } from '~/stores/cart'
 import { formatCartPrice } from '~/utils/formatCartPrice'
 
 const cart = useCartStore()
+const auth = useAuthStore()
+const pending = ref(false)
+onMounted(() => {
+  watch(() => auth.user?.uid, (uid) => {
+    pending.value = !!uid && !!readPendingOrder(uid)
+  }, { immediate: true })
+})
 const products = new Map(sampleProducts.map((product) => [product.id, product]))
 const rows = computed(() =>
   cart.items.flatMap(({ productId, quantity }) => {
@@ -26,6 +37,9 @@ const rows = computed(() =>
     </header>
 
     <CartSyncStatus />
+    <p v-if="pending" role="status">
+      <NuxtLink to="/siparis-tamamla">Sonucu beklenen siparişe dön</NuxtLink>
+    </p>
     <aside v-if="cart.canMerge && !cart.loading && !cart.loadFailed" class="merge">
       <p>Bu cihazda bir misafir sepeti var. Birleştirirseniz ortak ürünlerde yüksek olan adet korunur ve misafir sepeti temizlenir.</p>
       <button type="button" :disabled="cart.disabled" @click="cart.mergeGuestCart()">Hesabımla birleştir</button>
@@ -47,6 +61,14 @@ const rows = computed(() =>
       <div class="summary" aria-live="polite" aria-atomic="true">
         <span>Toplam ({{ cart.totalQuantity }} ürün)</span>
         <strong>{{ formatCartPrice(cart.totalPrice) }}</strong>
+        <Button
+          class="checkout"
+          label="Alışverişi tamamla"
+          icon="pi pi-arrow-right"
+          icon-pos="right"
+          :disabled="cart.disabled || pending"
+          @click="navigateTo(auth.user ? '/siparis-tamamla' : '/giris?devam=sepet')"
+        />
       </div>
     </template>
 
@@ -79,7 +101,7 @@ h1 {
   font-size: 28px;
 }
 
-button {
+button:not(.checkout) {
   padding: 12px 0;
   border: 0;
   color: var(--yildiztek-action-text);
@@ -133,6 +155,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   font-size: 40px;
 }
 
+.checkout,
 .empty a {
   display: inline-block;
   padding: 13px 22px;

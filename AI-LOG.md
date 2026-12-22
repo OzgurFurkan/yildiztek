@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-23 | Sipariş tamamlama arayüzü, Aşama 6B.6.4
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Sepetten mevcut sipariş API’sine geçişi, ürün inceleme ve simülasyon onayını geliştir.
+- **Çıktı değerlendirmesi:** Misafirler giriş veya kayıt sonrasında sepetlerine döner ve birleştirmeye kendileri karar verir. Sipariş sayfası SSR sırasında yalnızca oturum bekleme durumunu gösterir. Firebase oturumu doğrulandıktan sonra ürünler tarayıcıda görüntülenir. Onay ekranında API’nin döndürdüğü sipariş numarası ve toplam kullanılır.
+- **Yapılan düzeltmeler:** Sepet değiştiğinde yeniden inceleme gerekir. Belirsiz sonuçlarda ürün kimlikleri, adetler ve aynı istek anahtarı sekmede hesaba özel saklanır. Token saklanmaz. Sepet yalnızca sunucu işlemi ve mevcut Firestore dinleyicisiyle güncellenir.
+- **Test/doğrulama sonuçları:** Nuxt ve Express typecheck, production build ve 20 API testi geçti. Chrome’da sentetik oturum ve yanıtlarla misafir yönlendirmesi, boş sepet, değişen adet, 360 px genişlik, çift tıklama, ağ hatasından sonra boşalan sepetten aynı isteğe dönüş, HTTP 200 ve yeni anahtarla 201 doğrulandı. Canlı sipariş gönderilmedi. Tarayıcıda bir Firebase uyarısı görüldü, hata görülmedi. ESLint değişen Vue dosyalarında hata bildirmedi, mevcut yapılandırma TypeScript dosyasını kapsamıyor.
+
 ### 2026-12-23 | Canlı sipariş doğrulaması ve test sayfasının kaldırılması, Aşama 6B.6.3
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Kullanıcının canlı sipariş testi sonuçlarını kaydet ve geçici test sayfasını kaldır.

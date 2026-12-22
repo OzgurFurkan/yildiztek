@@ -17,7 +17,7 @@ defineProps({ register: Boolean })
       <AuthForm :register="register" />
       <footer>
         {{ register ? 'Zaten hesabın var mı?' : 'Henüz hesabın yok mu?' }}
-        <NuxtLink :to="register ? '/giris' : '/kayit'">{{
+        <NuxtLink :to="{ path: register ? '/giris' : '/kayit', query: $route.query.devam === 'sepet' ? { devam: 'sepet' } : {} }">{{
           register ? 'Giriş yap' : 'Kayıt ol'
         }}</NuxtLink>
       </footer>

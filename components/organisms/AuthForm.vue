@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, useTemplateRef } from 'vue'
-import { navigateTo, useNuxtApp } from '#imports'
+import { navigateTo, useNuxtApp, useRoute } from '#imports'
 import Button from 'primevue/button'
 import AuthField from '~/components/molecules/AuthField.vue'
 import { useEmailAuth } from '~/composables/useEmailAuth'
@@ -11,6 +11,7 @@ const props = defineProps({ register: Boolean })
 const auth = useAuthStore()
 const { register: registerAccount, login, needsRetry, retryProfile } = useEmailAuth()
 const app = useNuxtApp()
+const route = useRoute()
 const mounted = ref(false)
 onMounted(() => {
   mounted.value = true
@@ -83,7 +84,7 @@ async function submit() {
     }
     password.value = repeat.value = ''
     attempted.value = false
-    await navigateTo('/')
+    await navigateTo(route.query.devam === 'sepet' ? '/sepet' : '/')
   } finally {
     submitting.value = false
   }
