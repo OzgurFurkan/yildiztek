@@ -5,16 +5,18 @@ import Button from 'primevue/button'
 import AuthField from '~/components/molecules/AuthField.vue'
 import { useEmailAuth } from '~/composables/useEmailAuth'
 import { useAuthStore } from '~/stores/auth'
+import { displayNameError } from '~/utils/userProfile'
 
 const props = defineProps({ register: Boolean })
 const auth = useAuthStore()
-const { register: registerAccount, login } = useEmailAuth()
+const { register: registerAccount, login, needsRetry, retryProfile } = useEmailAuth()
 const app = useNuxtApp()
 const mounted = ref(false)
 onMounted(() => {
   mounted.value = true
 })
 
+const displayName = ref('')
 const email = ref('')
 const password = ref('')
 const repeat = ref('')
@@ -31,6 +33,7 @@ const disabled = computed(
 const errors = computed(() => {
   const address = email.value.trim()
   return {
+    displayName: props.register ? displayNameError(displayName.value) : '',
     email: !address
       ? 'E-posta adresinizi girin.'
       : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)
@@ -54,8 +57,8 @@ const errors = computed(() => {
 async function submit() {
   if (disabled.value) return
   failure.value = ''
-  attempted.value = true
-  if (Object.values(errors.value).some(Boolean)) {
+  attempted.value = !needsRetry.value
+  if (attempted.value && Object.values(errors.value).some(Boolean)) {
     await nextTick()
     const invalid = form.value?.querySelector('[aria-invalid="true"]')
     if (invalid instanceof HTMLElement) invalid.focus()
@@ -64,9 +67,16 @@ async function submit() {
 
   submitting.value = true
   try {
-    const ok = props.register
-      ? await registerAccount(email.value, password.value)
-      : await login(email.value, password.value)
+    const ok = needsRetry.value
+      ? await retryProfile()
+      : props.register
+        ? await registerAccount(email.value, password.value, displayName.value)
+        : await login(email.value, password.value)
+    if (needsRetry.value) {
+      password.value = repeat.value = ''
+      attempted.value = false
+      return
+    }
     if (!ok) {
       failure.value = auth.error || 'İşlem tamamlanamadı. Lütfen tekrar deneyin.'
       return
@@ -89,7 +99,15 @@ async function submit() {
     @submit.prevent="submit"
     @input="failure = ''"
   >
-    <fieldset :disabled="submitting">
+    <fieldset v-if="!needsRetry" :disabled="submitting">
+      <AuthField
+        v-if="register"
+        id="auth-name"
+        v-model="displayName"
+        label="Ad Soyad"
+        autocomplete="name"
+        :error="attempted ? errors.displayName : ''"
+      />
       <AuthField
         id="auth-email"
         v-model="email"
@@ -114,7 +132,10 @@ async function submit() {
         :error="attempted ? errors.repeat : ''"
       />
     </fieldset>
-    <p v-if="unavailable || failure" role="alert">
+    <p v-if="needsRetry" role="alert">
+      Oturumunuz açık ancak profiliniz hazırlanamadı. Bağlantınızı kontrol edip tekrar deneyin.
+    </p>
+    <p v-else-if="unavailable || failure" role="alert">
       {{
         unavailable
           ? 'Oturum hizmeti şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.'
@@ -126,7 +147,7 @@ async function submit() {
       class="submit"
       :loading="mounted && busy"
       :disabled="disabled"
-      :label="register ? 'Kayıt ol' : 'Giriş yap'"
+      :label="needsRetry ? 'Profili yeniden dene' : register ? 'Kayıt ol' : 'Giriş yap'"
       icon="pi pi-arrow-right"
       icon-pos="right"
     />

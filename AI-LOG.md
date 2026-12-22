@@ -13,6 +13,20 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-22 | Firestore kullanıcı profili oluşturma, Aşama 6B.3
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Kayıtta Ad Soyad al, kayıt ve giriş sonrasında yalnızca eksik profilleri oluştur. Hatalarda profil adımının yeniden denenmesini sağla.
+- **Çıktı değerlendirmesi:** users/{uid} belgesi transaction içinde okunur. Belge yoksa yalnızca displayName, createdAt ve updatedAt yazılır. İki tarih alanı serverTimestamp() kullanır. Eski hesapta geçerli Auth adı yoksa “Kullanıcı” kullanılır.
+- **Yapılan düzeltmeler:** AuthField ve AuthForm kayıt sırasında kırpılmış 1–80 karakterlik ad kabul eder. useEmailAuth ve utils/userProfile.ts profil oluşturmayı yönetir. Başarısız işlem aynı form açık kaldığı sürece aynı UID ile yeniden denenebilir. Güvenlik kuralları değiştirilmedi.
+- **Test/doğrulama sonuçları:** Typecheck, production build ve değişen dosyalarda ilgili lint kontrolleri geçti. SDK simülasyonunda kayıt, eksik ve mevcut profil, eşzamanlı oluşturma, zaman damgaları, yeniden deneme, çıkış ve Pinia veri sınırları doğrulandı. Chrome'da mobil ad doğrulaması, giriş alanları, katalog, ürün detayı ve sepet geçti. Gerçek hesap veya Firestore verisi kullanılmadı. Emulator ve canlı kural doğrulaması yapılmadı.
+
+### 2026-12-22 | Cloud Firestore profil modeli ve erişim kuralları, Aşama 6B.2
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** users/{uid} belgelerini yalnızca sahibinin okuyabileceği, oluşturabileceği ve güncelleyebileceği şekilde tanımla.
+- **Çıktı değerlendirmesi:** Belgelerde farklı bir profil gereksinimi bulunmadı. UID belge kimliğidir. displayName için 1–80 karakter seçildi. Yalnızca boşluk içeren adlar reddedilir. createdAt ve updatedAt oluşturulurken sunucu zamanına eşit olmalıdır. Güncellemede createdAt korunur ve updatedAt sunucu zamanına eşit olmalıdır.
+- **Yapılan düzeltmeler:** types/userProfile.ts ve firestore.rules oluşturuldu. Listeleme, silme, ek alanlar, başka kullanıcıların belgeleri ve tanımlanmayan yollar kapatıldı.
+- **Test/doğrulama sonuçları:** Nuxt typecheck, model için Oxlint, statik şema ve kural kontrolleri ile git diff --check geçti. Yerel Firebase CLI, Firestore Emulator ve kurallar test paketi bulunmadığından kurallar Firebase motorunda derlenmedi ve erişim senaryoları çalıştırılmadı. Yeni araç kurulmadı. Veri işlemi ve deploy yapılmadı.
+
 ### 2026-12-22 | Cloud Firestore ve Nuxt entegrasyonu, Aşama 6B.1
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Mevcut Firebase 12.19.0 ile Firestore istemcisini veri işlemi yapmadan Nuxt uygulamasına sun.

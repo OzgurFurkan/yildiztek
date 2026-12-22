@@ -20,17 +20,23 @@ const visible = ref(false)
       <InputText
         :id="id"
         v-model="value"
-        :type="autocomplete === 'email' ? 'email' : visible ? 'text' : 'password'"
+        :type="
+          autocomplete === 'email'
+            ? 'email'
+            : autocomplete === 'name' || visible
+              ? 'text'
+              : 'password'
+        "
         :autocomplete="autocomplete"
         :invalid="!!error"
         :aria-invalid="!!error"
         :aria-describedby="error || hint ? id + '-note' : undefined"
         required
         spellcheck="false"
-        autocapitalize="none"
+        :autocapitalize="autocomplete === 'name' ? 'words' : 'none'"
       />
       <button
-        v-if="autocomplete !== 'email'"
+        v-if="autocomplete.endsWith('-password')"
         type="button"
         :aria-label="label + (visible ? ' alanını gizle' : ' alanını göster')"
         :aria-controls="id"
