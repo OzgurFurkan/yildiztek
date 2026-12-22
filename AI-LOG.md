@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-22 | Giriş ve kayıt sayfaları, Aşama 6A.4
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** /giris ve /kayit sayfalarını ortak PrimeVue bileşenleri ve mevcut Pinia oturum işlemleriyle oluştur.
+- **Çıktı değerlendirmesi:** AuthTemplate, AuthForm ve AuthField bileşenleri iki sayfada paylaşılır. Formun ilk görünümü SSR ile sunulur. Gönderim, istemcide oturum durumu hazır olunca açılır. Başarıda ana sayfaya yönlendirilir.
+- **Yapılan düzeltmeler:** Alan doğrulaması, şifre tekrarı, görünürlük düğmeleri, hata odağı, yükleme göstergesi ve çift gönderim koruması eklendi. Mevcut header, store, katalog, sepet ve API değiştirilmedi.
+- **Test/doğrulama sonuçları:** Typecheck, production build, Oxlint ve git diff --check geçti. Beş yeni dosyada ESLint geçti. Üretilen dizinler hariç proje genelinde ESLint mevcut dosyalarda 39 hata bildirdi. Otomatik düzeltme uygulanmadı. Chrome'da masaüstü ve mobil görünüm, bağlantılar, alan hataları, şifre görünürlüğü ve eksik Firebase ayarları kontrol edildi. Geçici üretim testinde sayfa başına bir konsol uyarısı görüldü, hata oluşmadı. Giriş hatası, çift gönderim ve kayıt sonrası yönlendirme taklit edilen store yanıtlarıyla sınandı. Gerçek hesap veya oturum oluşturulmadı.
+
 ### 2026-12-22 | Pinia Authentication Store, Aşama 6A.3
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Oturum durumunu Pinia ile merkezi izle ve Firebase e-posta/şifre işlemlerini ekle.
