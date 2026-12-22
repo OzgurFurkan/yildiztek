@@ -3,7 +3,7 @@ import { getAuth } from 'firebase-admin/auth'
 
 let adminApp: App | undefined
 
-export async function verifyFirebaseUid(idToken: string): Promise<string> {
+export function getAdminApp(): App {
   // Keep public catalog routes independent of ADC. Never accept unsigned emulator tokens.
   if (process.env.FIREBASE_AUTH_EMULATOR_HOST) throw new Error('Auth emulator unsupported')
   if (!adminApp) {
@@ -12,6 +12,10 @@ export async function verifyFirebaseUid(idToken: string): Promise<string> {
     adminApp = initializeApp({ projectId, credential: applicationDefault() }, 'yildiztek-api')
   }
 
-  const decoded = await getAuth(adminApp).verifyIdToken(idToken, true)
+  return adminApp
+}
+
+export async function verifyFirebaseUid(idToken: string): Promise<string> {
+  const decoded = await getAuth(getAdminApp()).verifyIdToken(idToken, true)
   return decoded.uid
 }

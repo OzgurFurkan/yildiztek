@@ -1,0 +1,215 @@
+import express, { type RequestHandler, type Response } from 'express'
+import { getFirestore, Timestamp } from 'firebase-admin/firestore'
+import { getAdminApp } from '#api-admin'
+import type { AuthLocals } from '#api-auth'
+import type { OrderDocument, OrderItem } from '../types/order.ts'
+import products from './data/products.json' with { type: 'json' }
+
+type Order = OrderDocument<Timestamp>
+type Line = Pick<OrderItem, 'productId' | 'quantity'>
+type Result = { order: Order; replay: boolean }
+
+interface OrderTransaction {
+  readOrder(): Promise<Order | undefined>
+  readCart(): Promise<unknown[]>
+  create(order: Order): void
+  remove(productId: string): void
+}
+
+export type RunCheckout = (
+  uid: string,
+  key: string,
+  work: (tx: OrderTransaction) => Promise<Result>,
+) => Promise<Result>
+
+const catalog = new Map(products.map((product) => [product.id, product]))
+const maxLines = 100
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+
+const firestoreCheckout: RunCheckout = (uid, key, work) => {
+  const db = getFirestore(getAdminApp())
+  const user = db.collection('users').doc(uid)
+  const order = user.collection('orders').doc(key)
+  const cart = user.collection('cart')
+  return db.runTransaction((tx) =>
+    work({
+      async readOrder() {
+        return (await tx.get(order)).data() as Order | undefined
+      },
+      async readCart() {
+        // An extra row detects oversized carts instead of silently checking out a subset.
+        const snapshot = await tx.get(cart.limit(maxLines + 1))
+        return snapshot.docs.map((row) => ({ productId: row.id, quantity: row.get('quantity') }))
+      },
+      create(data) {
+        tx.create(order, data)
+      },
+      remove(productId) {
+        tx.delete(cart.doc(productId))
+      },
+    }),
+  )
+}
+
+class CheckoutError extends Error {
+  readonly status: number
+  readonly code: string
+
+  constructor(status: number, code: string, message: string) {
+    super(message)
+    this.status = status
+    this.code = code
+  }
+}
+
+function validatedLines(value: unknown, source: 'request' | 'cart'): Line[] {
+  const invalid = new CheckoutError(
+    source === 'request' ? 400 : 422,
+    'INVALID_ITEMS',
+    'Ürün kimliği veya adet geçersiz.',
+  )
+  if (!Array.isArray(value) || value.length > maxLines) throw invalid
+  if (!value.length && source === 'request')
+    throw new CheckoutError(409, 'EMPTY_CART', 'Sepet boş.')
+  const seen = new Set<string>()
+  const lines: Line[] = []
+  for (const row of value as unknown[]) {
+    if (
+      !row ||
+      typeof row !== 'object' ||
+      !('productId' in row) ||
+      !('quantity' in row) ||
+      Object.keys(row).length !== 2
+    )
+      throw invalid
+    const { productId, quantity } = row
+    if (
+      typeof productId !== 'string' ||
+      !/^[a-zA-Z0-9_-]{1,128}$/.test(productId) ||
+      seen.has(productId) ||
+      typeof quantity !== 'number' ||
+      !Number.isInteger(quantity) ||
+      quantity < 1 ||
+      quantity > 99
+    )
+      throw invalid
+    seen.add(productId)
+    lines.push({ productId, quantity: quantity as Line['quantity'] })
+  }
+  return lines
+}
+
+function sameItems(expected: Line[], actual: readonly Line[]): boolean {
+  const quantities = new Map(actual.map((item) => [item.productId, item.quantity]))
+  return (
+    expected.length === actual.length &&
+    expected.every((item) => quantities.get(item.productId) === item.quantity)
+  )
+}
+
+function pricedItem({ productId, quantity }: Line): OrderItem {
+  const product = catalog.get(productId)
+  if (!product) throw new CheckoutError(422, 'UNKNOWN_PRODUCT', 'Ürün katalogda bulunamadı.')
+  const unitPriceKurus = Math.round(product.price * 100)
+  if (
+    product.currency !== 'TRY' ||
+    !Number.isSafeInteger(unitPriceKurus) ||
+    unitPriceKurus <= 0 ||
+    unitPriceKurus / 100 !== product.price
+  ) {
+    throw new Error('Invalid catalog price')
+  }
+  return { productId, quantity, productName: product.name, unitPriceKurus }
+}
+
+async function checkout(tx: OrderTransaction, expected: Line[]): Promise<Result> {
+  // On retries the original cart may already be gone or contain new purchases.
+  const existing = await tx.readOrder()
+  if (existing) {
+    if (!sameItems(expected, existing.items)) {
+      throw new CheckoutError(409, 'KEY_CONFLICT', 'Bu anahtar başka bir siparişte kullanıldı.')
+    }
+    return { order: existing, replay: true }
+  }
+
+  const cart = validatedLines(await tx.readCart(), 'cart')
+  const [first, ...rest] = cart
+  if (!first) throw new CheckoutError(409, 'EMPTY_CART', 'Sepet boş.')
+  if (!sameItems(expected, cart)) {
+    throw new CheckoutError(
+      409,
+      'CART_CHANGED',
+      'Sepet değişti. Lütfen sepetinizi yeniden kontrol edin.',
+    )
+  }
+  const items: Order['items'] = [pricedItem(first), ...rest.map(pricedItem)]
+  const totalAmountKurus = items.reduce((sum, item) => sum + item.quantity * item.unitPriceKurus, 0)
+  if (!Number.isSafeInteger(totalAmountKurus)) throw new Error('Invalid order total')
+
+  const order: Order = {
+    items,
+    totalAmountKurus,
+    currency: 'TRY',
+    createdAt: Timestamp.now(),
+    status: 'confirmed',
+    paymentMode: 'simulation',
+  }
+  tx.create(order)
+  for (const item of items) tx.remove(item.productId)
+  return { order, replay: false }
+}
+
+export function orderRouter(authenticate: RequestHandler, run: RunCheckout = firestoreCheckout) {
+  const router = express.Router()
+  const json = express.json({ limit: '32kb', inflate: false })
+  router.post(
+    '/',
+    authenticate,
+    (req, res, next) => {
+      json(req, res, (error?: unknown) => {
+        if (!error) return next()
+        res.status(400).json({ error: { code: 'INVALID_JSON', message: 'Geçersiz JSON isteği.' } })
+      })
+    },
+    async (req, res: Response<unknown, AuthLocals>) => {
+      const { uid } = res.locals
+      const key = req.get('Idempotency-Key')
+      if (!uid || uid.includes('/') || uid === '.' || uid === '..') {
+        res.status(401).json({ error: { code: 'UNAUTHORIZED', message: 'Geçersiz oturum.' } })
+        return
+      }
+      try {
+        if (!key || !uuid.test(key)) {
+          throw new CheckoutError(400, 'INVALID_KEY', 'Idempotency-Key için UUID v4 gerekli.')
+        }
+        const body: unknown = req.body
+        if (
+          !body ||
+          typeof body !== 'object' ||
+          !('items' in body) ||
+          Object.keys(body).length !== 1
+        ) {
+          throw new CheckoutError(400, 'INVALID_BODY', 'Yalnızca ürün listesi gönderilmelidir.')
+        }
+        const expected = validatedLines(body.items, 'request')
+        const orderId = key.toLowerCase()
+        const { order, replay } = await run(uid, orderId, (tx) => checkout(tx, expected))
+        res.status(replay ? 200 : 201).json({
+          data: { ...order, orderId, createdAt: order.createdAt.toDate().toISOString() },
+        })
+      } catch (cause) {
+        if (cause instanceof CheckoutError) {
+          res.status(cause.status).json({ error: { code: cause.code, message: cause.message } })
+          return
+        }
+        res.status(503).json({
+          error: {
+            code: 'CHECKOUT_UNAVAILABLE',
+            message: 'Sipariş sonucu doğrulanamadı. Aynı anahtarla tekrar deneyin.',
+          },
+        })
+      }
+    },
+  )
+  return router
+}

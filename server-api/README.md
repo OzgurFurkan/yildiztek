@@ -25,6 +25,32 @@ npm.cmd run api
 
 Proje kimliği web uygulamasının Firebase projesiyle eşleşmelidir. ADC'yi proje dizini dışında tutun. Nuxt public yapılandırmasına eklemeyin. Admin SDK ilk korumalı istekte başlar. Sunucu gerçek ID token doğrulaması için Auth Emulator yapılandırmasını kabul etmez.
 
+## Simülasyon siparişi
+
+`POST /api/orders` için doğrulanmış Firebase oturumu, `Content-Type: application/json` ve `Idempotency-Key` başlığında her yeni sipariş denemesine özgü bir UUID v4 gerekir. Gövde, onay anındaki sepetin tamamını içerir. Aynı ürün kimliği iki kez gönderilemez.
+
+```json
+{
+  "items": [
+    { "productId": "xiaomi-robot-vacuum-x20", "quantity": 2 }
+  ]
+}
+```
+
+UID doğrulanmış oturumdan gelir. Fiyat, ürün adı, kart bilgisi ve durum gönderilmez. Sunucu Firestore sepetinin ürün ve adetlerini istekle karşılaştırır, katalogdaki TRY fiyatlarını kuruşa çevirir. Aynı transaction içinde siparişi oluşturur ve eşleşen sepet satırlarını siler. Ödeme yalnızca simülasyondur. Canlı projeye gönderilen başarılı istek gerçek Firestore verisini değiştirir.
+
+| HTTP | Sonuç |
+| --- | --- |
+| 201 | Sipariş oluşturuldu. Belge kimliği kullanıcıya özel sipariş yolundaki küçük harfli UUID'dir. |
+| 200 | Aynı anahtar ve aynı ürün/adet listesiyle önceki sipariş döndü. Sıra önemsizdir. Yeni sepet korunur. |
+| 400 | Geçersiz anahtar, JSON veya ürün listesi. |
+| 401 | Geçerli oturum gerekli. |
+| 409 | Boş veya değişmiş sepet ya da farklı içerikle tekrar kullanılan anahtar. Sepeti tekrar kontrol edip yeni onay alın. |
+| 422 | Katalogda olmayan ürün veya geçersiz Firestore sepeti. |
+| 503 | Doğrulama ya da işlem sonucu alınamadı. Bağlantı kesilirse de aynı anahtar ve aynı gövdeyle yeniden deneyin. |
+
+Başarı yanıtında `data` altında sipariş kimliği, ürün satırları, kuruş toplamı, para birimi, ISO 8601 oluşturulma zamanı, durum ve ödeme modu bulunur. Otomatik sipariş testleri gerçek Firestore yerine bellek içi işlem kullanır.
+
 ## İstekler
 
 | GET yolu | İçerik |

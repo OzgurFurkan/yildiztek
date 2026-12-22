@@ -13,6 +13,20 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-23 | Canlı sipariş doğrulaması ve test sayfasının kaldırılması, Aşama 6B.6.3
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Kullanıcının canlı sipariş testi sonuçlarını kaydet ve geçici test sayfasını kaldır.
+- **Çıktı değerlendirmesi:** Kullanıcı ilk istekte HTTP 201, aynı isteğin tekrarında HTTP 200 ve aynı sipariş kimliğini doğruladı. Firestore sipariş kaydını ve toplam tutarı kontrol etti.
+- **Yapılan düzeltmeler:** Geçici `pages/siparis-test.vue` dosyası kaldırıldı.
+- **Test/doğrulama sonuçları:** Sayfa kaldırıldıktan sonra Express ve Nuxt typecheck ile production build başarılı oldu. Yeni canlı sipariş gönderilmedi.
+
+### 2026-12-23 | Güvenli sipariş oluşturma API'si, Aşama 6B.6.3
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Doğrulanmış kullanıcı için sunucu sepetinden tek transaction ile simülasyon siparişi oluştur ve yinelenen istekleri güvenli biçimde işle.
+- **Çıktı değerlendirmesi:** POST /api/orders doğrulanmış UID ile çalışır. UUID v4 Idempotency-Key kullanıcıya ait sipariş belge kimliğidir. Aynı anahtar ve ürün/adetler önceki sonucu döndürür. İçerik uyuşmazlığı 409 ile reddedilir. Yeni siparişte onaylanan ürünler ve 1–99 arası adetler Firestore sepetiyle karşılaştırılır. Ad ve kuruş fiyatları sunucu kataloğundan alınır.
+- **Yapılan düzeltmeler:** Admin uygulaması ortak kullanıma açıldı. Sipariş oluşturma ve okunan sepet satırlarını silme tek transaction içinde gerçekleştirildi. Ödeme modu simulation, durum confirmed olarak belirlendi. CORS, test komutu, sunucu belgesi ve paylaşılan tip importları güncellendi. Kart bilgisi alınmadı. Kurallar ve IAM değiştirilmedi.
+- **Test/doğrulama sonuçları:** 20/20 API testi, Express ve Nuxt typecheck, ilgili Oxlint, production build ve git diff --check geçti. Kimliksiz erişim, CORS, sahte fiyat, boş ve değişmiş sepet, geçersiz ürün/adet, tekrar, çakışma ve başarısız commit sınandı. Yetkili sipariş testlerinde doğrulayıcı ve transaction deposu taklit edildi. Canlı Firestore veya emülatör üzerinde sipariş oluşturulmadı.
+
 ### 2026-12-23 | Gerçek ADC doğrulaması, Aşama 6B.6.2
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Gerçek oturum sonucunu kaydet, geçersiz JWT kontrolünü tekrarla ve geçici test sayfasını kaldır.

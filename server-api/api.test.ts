@@ -24,6 +24,22 @@ before(async () => {
 
 after(() => { server.close() })
 
+test('sipariş rotası kimliksiz isteği reddeder ve yerel tarayıcı ön kontrolünü destekler', async () => {
+  const denied = await fetch(base + '/orders', { method: 'POST' })
+  assert.equal(denied.status, 401)
+  const preflight = await fetch(base + '/orders', {
+    method: 'OPTIONS',
+    headers: {
+      Origin: 'http://localhost:3000',
+      'Access-Control-Request-Method': 'POST',
+      'Access-Control-Request-Headers': 'authorization, content-type, idempotency-key',
+    },
+  })
+  assert.equal(preflight.status, 204)
+  assert.match(preflight.headers.get('access-control-allow-methods') ?? '', /POST/)
+  assert.match(preflight.headers.get('access-control-allow-headers') ?? '', /idempotency-key/i)
+})
+
 test('korumalı endpoint eksik veya hatalı Authorization başlığını reddeder', async () => {
   for (const value of ['', 'Basic invalid', 'Bearer', 'Bearer malformed']) {
     const headers = new Headers()

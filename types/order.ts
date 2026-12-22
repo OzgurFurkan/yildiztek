@@ -1,6 +1,6 @@
 import type { Timestamp } from 'firebase/firestore'
-import type { CartQuantity } from './cart'
-import type { Product } from './catalog'
+import type { CartQuantity } from './cart.ts'
+import type { Product } from './catalog.ts'
 
 export type OrderPath = `users/${string}/orders/${string}`
 export type OrderStatus = 'confirmed' | 'preparing' | 'shipped' | 'delivered' | 'cancelled'
