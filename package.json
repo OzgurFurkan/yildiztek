@@ -17,6 +17,7 @@
   "dependencies": {
     "@pinia/nuxt": "0.10.1",
     "@primeuix/themes": "^3.1.1",
+    "firebase": "12.19.0",
     "pinia": "3.0.4",
     "primeicons": "^8.1.0",
     "primevue": "^5.0.6",

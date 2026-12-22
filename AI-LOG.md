@@ -13,6 +13,20 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-22 | Firebase SDK sürümünün Node.js 22 ile uyumlu hâle getirilmesi, Aşama 6A.1
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Firebase 13.5.1 alt bağımlılıklarının Node.js >=24.12.0 gereksinimi nedeniyle SDK sürümünü 12.19.0 olarak sabitle.
+- **Çıktı değerlendirmesi:** Firebase dahil 86 paketin bildirdiği Node.js koşulları projenin `^22.18.0` aralığıyla uyumlu. App, Auth, Firestore ve Util paketleri Node.js >=20.0.0 istiyor.
+- **Yapılan düzeltmeler:** `npm install firebase@12.19.0 --save-exact` ile manifest ve kilit dosyası güncellendi. `engines.node` ve Firebase eklenmeden önceki paket sürümleri korundu. Firebase yapılandırması yapılmadı.
+- **Test/doğrulama sonuçları:** Node.js 26.15.0 üzerinde typecheck ve production build geçti. `git diff --check` başarılı. Node.js 22 uyumluluğu paket bildirimlerinden kontrol edildi, Node.js 22 üzerinde çalıştırılmadı.
+
+### 2026-12-22 | Firebase JavaScript SDK kurulumu, Aşama 6A.1
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Firebase SDK sürümünü sabitle ve mevcut Nuxt 3 uygulamasının tür denetimini ve üretim derlemesini doğrula.
+- **Çıktı değerlendirmesi:** `npm.cmd install --save-exact firebase@13.5.1` ile SDK eklendi. Mevcut paket sürümleri korundu. Node.js 26.15.0, `@firebase/app` paketinin >=24.12.0 koşulunu karşılıyor. Manifestteki Node.js 22 seçeneği bu koşulu karşılamıyor.
+- **Yapılan düzeltmeler:** Yalnızca paket manifesti, kilit dosyası ve günlük güncellendi. Firebase yapılandırması veya uygulama entegrasyonu yapılmadı.
+- **Test/doğrulama sonuçları:** Nuxt 3.21.11 ve TypeScript 5.9.3 ile `npm.cmd run typecheck` geçti. İlk derlemede node-externals EPERM hatası verdi. Sandbox dışında tekrarlanan `npm.cmd run build` başarıyla tamamlandı.
+
 ### 2026-12-22 | Mega Menu Express entegrasyonu, Aşama 5B
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Menü kategorilerini ana sayfayla paylaş, marka ve ürünleri ilk açılışta Express üzerinden al.
