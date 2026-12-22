@@ -1,4 +1,4 @@
-import type { Auth, Unsubscribe } from 'firebase/auth'
+import type { Unsubscribe } from 'firebase/auth'
 import { defineStore } from 'pinia'
 import { computed, onScopeDispose, ref } from 'vue'
 
@@ -9,7 +9,7 @@ interface AuthUser {
 
 const unavailable = 'Oturum hizmeti şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.'
 
-function authMessage(cause: unknown): string {
+export function authMessage(cause: unknown) {
   const code = cause && typeof cause === 'object' && 'code' in cause ? cause.code : null
   switch (code) {
     case 'auth/invalid-email':
@@ -72,43 +72,44 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  async function run(
-    operation: (sdk: typeof import('firebase/auth'), auth: Auth) => Promise<unknown>,
-  ): Promise<boolean> {
+  function beginOperation(): boolean {
     if (isLoading.value) return false
-    const auth = nuxtApp.$firebaseAuth
-    if (!import.meta.client || !auth || !unsubscribe) {
+    if (!import.meta.client || !nuxtApp.$firebaseAuth || !isInitialized.value || !unsubscribe) {
       error.value = unavailable
       return false
     }
     isLoading.value = true
     error.value = null
+    return true
+  }
+
+  function finishOperation(message: ReturnType<typeof authMessage> | null): boolean {
+    error.value = message
+    isLoading.value = false
+    return message === null
+  }
+
+  async function logout(): Promise<boolean> {
+    const auth = nuxtApp.$firebaseAuth
+    if (!auth || !beginOperation()) return false
     try {
-      await operation(await import('firebase/auth'), auth)
-      return true
+      const { signOut } = await import('firebase/auth')
+      await signOut(auth)
+      return finishOperation(null)
     } catch (cause) {
-      error.value = authMessage(cause)
-      return false
-    } finally {
-      isLoading.value = false
+      return finishOperation(authMessage(cause))
     }
   }
 
-  function register(email: string, password: string): Promise<boolean> {
-    return run(({ createUserWithEmailAndPassword }, auth) =>
-      createUserWithEmailAndPassword(auth, email.trim(), password),
-    )
+  return {
+    user,
+    isAuthenticated,
+    isLoading,
+    isInitialized,
+    error,
+    initialize,
+    beginOperation,
+    finishOperation,
+    logout,
   }
-
-  function login(email: string, password: string): Promise<boolean> {
-    return run(({ signInWithEmailAndPassword }, auth) =>
-      signInWithEmailAndPassword(auth, email.trim(), password),
-    )
-  }
-
-  function logout(): Promise<boolean> {
-    return run(({ signOut }, auth) => signOut(auth))
-  }
-
-  return { user, isAuthenticated, isLoading, isInitialized, error, initialize, register, login, logout }
 })

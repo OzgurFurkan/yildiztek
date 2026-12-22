@@ -13,6 +13,21 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-22 | Pinia DevTools oturum işlemleri güvenlik düzeltmesi
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Giriş ve kayıt sırasında şifrelerin Pinia action geçmişine taşınmasını önle.
+- **Çıktı değerlendirmesi:** AuthForm, Firebase giriş ve kayıt çağrılarını useEmailAuth üzerinden yapıyor. SDK sonucu ve ham hata nesnesi Pinia'ya aktarılmıyor. beginOperation parametre almıyor, finishOperation yalnızca null veya önceden tanımlanmış hata mesajı alıyor. İkisi de boolean döndürüyor.
+- **Yapılan düzeltmeler:** Oturum dinleyicisi, kullanıcı durumu, yüklenme, hata yönetimi ve çıkış store'da kaldı. DevTools ayarları ve form görünümü korunarak yalnızca işlem akışı değiştirildi.
+- **Test/doğrulama sonuçları:** Sentetik SDK testi kayıt, giriş, hata, çift gönderim engeli, oturum geri yükleme, çıkış ve eksik yapılandırmayı kapsadı. Action parametreleri, sonuçları, hata olayları, state ve konsol için 103 gözlemde sentetik şifre veya token görülmedi. İzole Chrome profilinde hesap istekleri taklit edildi. İki formda yalnızca beginOperation ve finishOperation gözlendi. Gerçek hesap kullanılmadı. Typecheck, production build, Oxlint, AuthForm ESLint ve git diff --check geçti. Genel ESLint sonucu önceki 39 hata ile aynı kaldı.
+
+### 2026-12-22 | Firebase Authentication final doğrulaması, Aşama 6A.6
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** 6A.1–6A.5 entegrasyonunu, kullanıcı verilerinin işlenmesini ve alışveriş akışını gerçek hesaplara dokunmadan kontrol et.
+- **Çıktı değerlendirmesi:** Firebase 12.19.0, dört public ayar, varsayılan uygulama ve Auth nesnesi tarayıcıda doğrulandı. Git .env.local dosyasını izlemiyor. İncelenen uygulama kodunda sabit parola, token, bunları Pinia state'e yazan veya loglayan bir işlem bulunmadı. Geliştirmede Pinia DevTools action argümanlarını zaman çizelgesine aktarabildiği için login ve register çağrılarında parola görünürlüğü riski var. Gerçek veriyle denenmedi.
+- **Yapılan düzeltmeler:** Yalnızca bu kayıt eklendi. Önceki gerçek kayıt, hatalı e-posta, hatalı şifre ve başarılı giriş sonuçları kullanıcı beyanıdır. Bu aşamada gerçek oturum geri yükleme veya çıkış yapılmadı.
+- **Test/doğrulama sonuçları:** Typecheck, production build, Oxlint ve git diff --check geçti. ESLint 39 hata bildirdi. Git izlemeli dosyalardaki 25 hata 6a207e7 ile dosya, kural ve mesaj bazında aynı. Kalan 14 hata yerel .github modernize aracında. Chrome'da kategori, marka filtresi, arama, ürün detayı, sepete ekleme, yenileme, adet ve silme geçti. İlk filtre beklemesi zaman aşımına uğradı, tekrarında altı ürün seçili markayla eşleşti. Üretimde /, /giris, /kayit ve /sepet HTTP 200 döndürdü. Hydration uyuşmazlığı veya konsol hatası görülmedi. Sayfa başına kaynağı doğrulanamayan bir uyarı vardı.
+- **Simülasyonlar:** Taklit SDK ile tek dinleyici, kayıt, giriş, yeniden oluşturulan store'da oturum geri yükleme, çıkış, eksik ayarlar ve SSR kontrol edildi. Tarayıcıda misafir bağlantıları ve boş form doğrulamaları geçti. Simüle edilen kullanıcıyla uzun kullanıcı adı, e-posta, başarısız çıkış ve başarılı çıkış sonrası ana sayfaya dönüş doğrulandı.
+
 ### 2026-12-22 | Header ve oturum entegrasyonu, Aşama 6A.5
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Hesap menüsünü Pinia oturum durumuna bağla. Kullanıcı önceki aşamada gerçek kayıt, hatalı e-posta, hatalı şifre ve başarılı giriş senaryolarını doğruladığını bildirdi.

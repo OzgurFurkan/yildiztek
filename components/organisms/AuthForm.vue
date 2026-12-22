@@ -3,10 +3,12 @@ import { computed, nextTick, onMounted, ref, useTemplateRef } from 'vue'
 import { navigateTo, useNuxtApp } from '#imports'
 import Button from 'primevue/button'
 import AuthField from '~/components/molecules/AuthField.vue'
+import { useEmailAuth } from '~/composables/useEmailAuth'
 import { useAuthStore } from '~/stores/auth'
 
 const props = defineProps({ register: Boolean })
 const auth = useAuthStore()
+const { register: registerAccount, login } = useEmailAuth()
 const app = useNuxtApp()
 const mounted = ref(false)
 onMounted(() => {
@@ -63,8 +65,8 @@ async function submit() {
   submitting.value = true
   try {
     const ok = props.register
-      ? await auth.register(email.value.trim(), password.value)
-      : await auth.login(email.value.trim(), password.value)
+      ? await registerAccount(email.value, password.value)
+      : await login(email.value, password.value)
     if (!ok) {
       failure.value = auth.error || 'İşlem tamamlanamadı. Lütfen tekrar deneyin.'
       return
