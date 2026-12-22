@@ -8,6 +8,24 @@ export function displayNameError(value: string): string {
   return ''
 }
 
+export async function readProfileName(db: Firestore, uid: string): Promise<string | null> {
+  const { doc, getDoc } = await import('firebase/firestore')
+  const snapshot = await getDoc(doc(db, 'users', uid))
+  if (!snapshot.exists()) return null
+  const name: unknown = snapshot.get('displayName')
+  if (typeof name !== 'string') throw new Error('Invalid profile')
+  return name
+}
+
+export async function updateProfileName(db: Firestore, uid: string, value: string): Promise<void> {
+  if (displayNameError(value)) throw new Error('Invalid display name')
+  const { doc, serverTimestamp, updateDoc } = await import('firebase/firestore')
+  await updateDoc(doc(db, 'users', uid), {
+    displayName: value.trim(),
+    updatedAt: serverTimestamp(),
+  } satisfies WithFieldValue<Pick<UserProfile, 'displayName' | 'updatedAt'>>)
+}
+
 export async function ensureUserProfile(db: Firestore, uid: string, displayName: string) {
   const { doc, runTransaction, serverTimestamp } = await import('firebase/firestore')
   const profile = doc(db, 'users', uid)

@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-22 | Profil görüntüleme ve güncelleme, Aşama 6B.4
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Oturum açmış kullanıcıya ad soyad ve e-posta bilgilerini göster, kendi adını düzenlemesine izin ver.
+- **Çıktı değerlendirmesi:** 6B.3 modeli ve mevcut kurallar korundu. /hesabim sunucuda yalnızca bekleme mesajını gösterir. Firebase oturumu tarayıcıda belirlendikten sonra misafirler /giris sayfasına yönlendirilir. E-posta Auth üzerinden salt okunur gösterilir.
+- **Yapılan düzeltmeler:** AccountMenu bağlantısı, AccountTemplate ve ProfileForm eklendi. Aktif UID ile profil okunur. updateDoc yalnızca displayName ve sunucu zamanlı updatedAt alanlarını değiştirir. Yükleme, hata, yeniden deneme ve başarı durumları eklendi.
+- **Test/doğrulama sonuçları:** Typecheck, production build, ilgili dosyalarda Oxlint ve Vue dosyalarında ESLint geçti. İlk tarayıcı denemesinde görülen şablon ayrıştırma hatası giderildi. İzole mobil Chrome testinde misafir yönlendirmesi, sentetik kullanıcıyla profil görünümü, boş ve 81 karakterli adın reddi, yükleme ve yazma hataları, yeniden deneme, iki alanlı güncelleme ve oturumun sona ermesi doğrulandı. Canlı Firebase verisi kullanılmadı. Güvenlik kuralları değiştirilmedi.
+
 ### 2026-12-22 | Firestore kullanıcı profili oluşturma, Aşama 6B.3
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Kayıtta Ad Soyad al, kayıt ve giriş sonrasında yalnızca eksik profilleri oluştur. Hatalarda profil adımının yeniden denenmesini sağla.

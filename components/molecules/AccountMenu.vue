@@ -62,6 +62,7 @@ async function logout() {
     <div v-if="ready" class="account-options">
       <template v-if="auth.isAuthenticated">
         <bdi v-if="auth.user?.email">{{ auth.user.email }}</bdi>
+        <NuxtLink to="/hesabim" @click="close">Hesabım</NuxtLink>
         <Button
           type="button"
           label="Çıkış Yap"
