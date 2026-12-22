@@ -31,22 +31,26 @@ Proje kimliği web uygulamasının Firebase projesiyle eşleşmelidir. ADC'yi pr
 
 ```json
 {
+  "deliveryAddressId": "aaaaaaaaaaaaaaaaaaaa",
+  "billingAddressId": "bbbbbbbbbbbbbbbbbbbb",
   "items": [
     { "productId": "xiaomi-robot-vacuum-x20", "quantity": 2 }
   ]
 }
 ```
 
+İki örnek kimliği kullanıcının kayıtlı adres kimlikleriyle değiştirin. Aynı adres için iki alan da aynı değeri alır. Sunucu adresleri kendi kullanıcı yolundan transaction içinde okur ve siparişe kopyalar. Tekrarda iki kimlik de eşleşmelidir. Adressiz istek yalnızca eski bir siparişi aynı anahtarla tekrar okuyabilir.
+
 UID doğrulanmış oturumdan gelir. Fiyat, ürün adı, kart bilgisi ve durum gönderilmez. Sunucu Firestore sepetinin ürün ve adetlerini istekle karşılaştırır, katalogdaki TRY fiyatlarını kuruşa çevirir. Aynı transaction içinde siparişi oluşturur ve eşleşen sepet satırlarını siler. Ödeme yalnızca simülasyondur. Canlı projeye gönderilen başarılı istek gerçek Firestore verisini değiştirir.
 
 | HTTP | Sonuç |
 | --- | --- |
 | 201 | Sipariş oluşturuldu. Belge kimliği kullanıcıya özel sipariş yolundaki küçük harfli UUID'dir. |
-| 200 | Aynı anahtar ve aynı ürün/adet listesiyle önceki sipariş döndü. Sıra önemsizdir. Yeni sepet korunur. |
-| 400 | Geçersiz anahtar, JSON veya ürün listesi. |
+| 200 | Aynı anahtar, adres kimlikleri ve ürün/adet listesiyle önceki sipariş döndü. Sıra önemsizdir. Yeni sepet korunur. |
+| 400 | Geçersiz anahtar, JSON, adres kimlikleri veya ürün listesi. |
 | 401 | Geçerli oturum gerekli. |
 | 409 | Boş veya değişmiş sepet ya da farklı içerikle tekrar kullanılan anahtar. Sepeti tekrar kontrol edip yeni onay alın. |
-| 422 | Katalogda olmayan ürün veya geçersiz Firestore sepeti. |
+| 422 | Katalogda olmayan ürün, geçersiz Firestore sepeti veya kullanıcıya ait geçerli adres bulunamadı. |
 | 503 | Doğrulama ya da işlem sonucu alınamadı. Bağlantı kesilirse de aynı anahtar ve aynı gövdeyle yeniden deneyin. |
 
 Başarı yanıtında `data` altında sipariş kimliği, ürün satırları, kuruş toplamı, para birimi, ISO 8601 oluşturulma zamanı, durum ve ödeme modu bulunur. Otomatik sipariş testleri gerçek Firestore yerine bellek içi işlem kullanır.

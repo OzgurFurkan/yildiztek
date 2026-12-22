@@ -1,4 +1,5 @@
 import type { Timestamp } from 'firebase/firestore'
+import type { Address } from './address.ts'
 import type { CartQuantity } from './cart.ts'
 import type { Product } from './catalog.ts'
 
@@ -15,6 +16,9 @@ export interface OrderItem {
 
 /** Firestore document body. The server supplies the timestamp and all monetary values. */
 export interface OrderDocument<TTimestamp = Timestamp> {
+  // Orders placed before address selection have neither snapshot.
+  readonly deliveryAddress?: Readonly<Address>
+  readonly billingAddress?: Readonly<Address>
   readonly items: readonly [OrderItem, ...OrderItem[]]
   readonly currency: 'TRY'
   readonly totalAmountKurus: number

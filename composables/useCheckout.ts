@@ -4,10 +4,13 @@ import { useCartStore } from '~/stores/cart'
 import { sampleProducts } from '~/data/products'
 import { normalizeCartQuantity, type CartItem } from '~/types/cart'
 import type { Order } from '~/types/order'
+import type { Address } from '~/types/address'
 
 interface Attempt {
   key: string
   items: CartItem[]
+  deliveryAddressId?: string
+  billingAddressId?: string
 }
 type Receipt = Pick<Order, 'orderId' | 'totalAmountKurus'>
 const products = new Map(sampleProducts.map((product) => [product.id, product]))
@@ -17,7 +20,13 @@ export function readPendingOrder(uid: string): Attempt | null {
   try {
     const saved = sessionStorage.getItem(storageKey(uid))
     if (!saved) return null
-    const { key, items } = JSON.parse(saved) as Attempt
+    const { key, items, deliveryAddressId, billingAddressId } = JSON.parse(saved) as Attempt
+    const ids = [deliveryAddressId, billingAddressId]
+    if (
+      ids.some((id) => id !== undefined) &&
+      !ids.every((id) => typeof id === 'string' && /^[a-zA-Z0-9]{20}$/.test(id))
+    )
+      return null
     if (
       typeof key !== 'string' ||
       !/^[a-f0-9-]{36}$/.test(key) ||
@@ -32,7 +41,12 @@ export function readPendingOrder(uid: string): Attempt | null {
       )
     )
       return null
-    return { key, items: items.map(({ productId, quantity }) => ({ productId, quantity })) }
+    return {
+      key,
+      deliveryAddressId,
+      billingAddressId,
+      items: items.map(({ productId, quantity }) => ({ productId, quantity })),
+    }
   } catch {
     return null
   }
@@ -48,6 +62,21 @@ export function useCheckout(uid: string) {
   const busy = ref(false)
   const receipt = ref<Receipt | null>(null)
   const error = ref('')
+  const selection = ref<{ delivery: Address; billing: Address } | null>(null)
+  const payment = computed(() => !!pending.value || !!selection.value)
+  function proceed(delivery: Address, billing: Address) {
+    if (
+      pending.value ||
+      busy.value ||
+      cart.disabled ||
+      changed.value ||
+      unavailable.value ||
+      !rows.value.length
+    )
+      return
+    selection.value = { delivery, billing }
+    error.value = ''
+  }
   const current = computed(() =>
     cart.items
       .map(({ productId, quantity }) => ({ productId, quantity }))
@@ -72,6 +101,7 @@ export function useCheckout(uid: string) {
   function refresh() {
     if (busy.value || pending.value || cart.disabled) return
     review.value = current.value
+    selection.value = null
     error.value = ''
   }
   watch(
@@ -89,7 +119,8 @@ export function useCheckout(uid: string) {
 
   async function submit() {
     if (busy.value || receipt.value || !review.value?.length) return
-    if (!pending.value && (cart.disabled || changed.value || unavailable.value)) return
+    if (!pending.value && (!selection.value || cart.disabled || changed.value || unavailable.value))
+      return
     busy.value = true
     error.value = ''
     try {
@@ -101,7 +132,13 @@ export function useCheckout(uid: string) {
       const token = await user.getIdToken()
       if (lifetime.signal.aborted || app.$firebaseAuth?.currentUser?.uid !== uid) return
       if (!pending.value && (changed.value || cart.disabled)) return
-      const attempt = pending.value ?? { key: crypto.randomUUID(), items: review.value }
+      if (!pending.value && !selection.value) return
+      const attempt = pending.value ?? {
+        key: crypto.randomUUID(),
+        items: review.value,
+        deliveryAddressId: selection.value?.delivery.addressId,
+        billingAddressId: selection.value?.billing.addressId,
+      }
       // Save before sending. A successful transaction may empty the cart before the response arrives.
       sessionStorage.setItem(storageKey(uid), JSON.stringify(attempt))
       pending.value = attempt
@@ -115,11 +152,21 @@ export function useCheckout(uid: string) {
           'Content-Type': 'application/json',
           'Idempotency-Key': attempt.key,
         },
-        body: JSON.stringify({ items: attempt.items }),
+        body: JSON.stringify({
+          items: attempt.items,
+          deliveryAddressId: attempt.deliveryAddressId,
+          billingAddressId: attempt.billingAddressId,
+        }),
       })
       if (lifetime.signal.aborted) return
       if ([400, 409, 422].includes(response.status)) {
+        const result = (await response.json()) as { error?: { code?: string } }
         forget(attempt)
+        selection.value = null
+        if (result.error?.code === 'INVALID_ADDRESS' || result.error?.code === 'ADDRESS_REQUIRED') {
+          error.value = 'Adres seçimi geçersiz. Teslimat ve fatura adreslerinizi yeniden seçin.'
+          return
+        }
         error.value =
           response.status === 409
             ? 'Sepet veya sipariş isteği değişti. Sepetinizi yeniden kontrol edin.'
@@ -155,5 +202,19 @@ export function useCheckout(uid: string) {
     }
   }
 
-  return { busy, receipt, pending, error, rows, total, unavailable, changed, refresh, submit }
+  return {
+    busy,
+    receipt,
+    pending,
+    error,
+    rows,
+    total,
+    unavailable,
+    changed,
+    refresh,
+    submit,
+    selection,
+    payment,
+    proceed,
+  }
 }

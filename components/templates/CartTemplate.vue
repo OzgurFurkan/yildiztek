@@ -6,6 +6,7 @@ import { useAuthStore } from '~/stores/auth'
 import { readPendingOrder } from '~/composables/useCheckout'
 import CartItem from '~/components/molecules/CartItem.vue'
 import CartSyncStatus from '~/components/molecules/CartSyncStatus.vue'
+import CheckoutSteps from '~/components/molecules/CheckoutSteps.vue'
 import { sampleProducts } from '~/data/products'
 import { useCartStore } from '~/stores/cart'
 import { formatCartPrice } from '~/utils/formatCartPrice'
@@ -29,6 +30,7 @@ const rows = computed(() =>
 
 <template>
   <main class="cart">
+    <CheckoutSteps :step="1" />
     <header>
       <h1>Sepetim</h1>
       <button v-if="rows.length" type="button" :disabled="cart.disabled" @click="cart.clearCart()">

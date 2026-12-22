@@ -10,6 +10,16 @@ import { orderRouter, type RunCheckout } from '#api-orders'
 import products from './data/products.json' with { type: 'json' }
 
 const first = products[0]!
+const selection = { deliveryAddressId: 'a'.repeat(20), billingAddressId: 'b'.repeat(20) }
+const sample = {
+  title: 'Ev',
+  fullName: 'Kurgu Örnek',
+  city: 'Hayalkent',
+  district: 'Deneme',
+  neighborhood: 'Masal',
+  streetAddress: 'Örnek Sokak 0',
+  phone: '0000000000',
+}
 const second = products[1]!
 const lines = [
   { productId: first.id, quantity: 2 },
@@ -19,6 +29,10 @@ const lines = [
 async function fixture(t: TestContext) {
   const orders = new Map<string, OrderDocument<Timestamp>>()
   const state = {
+    addresses: new Map([
+      [selection.deliveryAddressId, { ...sample }],
+      [selection.billingAddressId, { ...sample, title: 'Ofis' }],
+    ]),
     cart: [...lines],
     failCommit: false,
     changeBeforeRetry: false,
@@ -41,6 +55,9 @@ async function fixture(t: TestContext) {
         let created: OrderDocument<Timestamp> | undefined
         const deleted = new Set<string>()
         const result = await work({
+          async readAddress(id) {
+            return state.addresses.get(id)
+          },
           async readOrder() {
             return orders.get(key)
           },
@@ -84,7 +101,11 @@ async function fixture(t: TestContext) {
   assert(address && typeof address !== 'string')
   const url = `http://127.0.0.1:${address.port}/api/orders?uid=ignored`
   const key = randomUUID()
-  const post = (body: unknown = { items: lines }, id: string = key, authorized = true) => {
+  const post = (
+    body: unknown = { items: lines, ...selection },
+    id: string = key,
+    authorized = true,
+  ) => {
     const headers = new Headers({ 'Content-Type': 'application/json' })
     if (id) headers.set('Idempotency-Key', id)
     if (authorized)
@@ -134,10 +155,10 @@ test('katalog fiyatları, tek atomik sipariş ve sıra bağımsız tekrar', asyn
     unitPriceKurus: Math.round(first.price * 100),
   })
   state.cart = lines.slice(1)
-  const replay = await post({ items: [...lines].reverse() })
+  const replay = await post({ items: [...lines].reverse(), ...selection })
   assert.equal(replay.status, 200)
   assert.deepEqual(await replay.json(), await responses[0]!.json())
-  assert.equal((await post({ items: state.cart })).status, 409)
+  assert.equal((await post({ items: state.cart, ...selection })).status, 409)
   assert.deepEqual(state.cart, lines.slice(1))
 })
 
@@ -157,14 +178,14 @@ test('boş veya değişmiş sepet ve transaction tekrarı siparişi engeller', a
 test('bilinmeyen ürün ve geçersiz Firestore adetleri reddedilir, 99 kabul edilir', async (t) => {
   const { post, state } = await fixture(t)
   state.cart = [{ productId: 'unknown-product', quantity: 1 }]
-  assert.equal((await post({ items: state.cart })).status, 422)
+  assert.equal((await post({ items: state.cart, ...selection })).status, 422)
   for (const quantity of [0, -1, 1.5, 100]) {
     state.cart = [{ productId: first.id, quantity }]
     assert.equal((await post()).status, 422)
   }
   assert.equal(state.writes, 0)
   state.cart = [{ productId: first.id, quantity: 99 }]
-  assert.equal((await post({ items: state.cart })).status, 201)
+  assert.equal((await post({ items: state.cart, ...selection })).status, 201)
 })
 
 test('başarısız commit sepeti korur ve aynı anahtarla yeniden denenebilir', async (t) => {
@@ -178,4 +199,49 @@ test('başarısız commit sepeti korur ve aynı anahtarla yeniden denenebilir', 
   state.failCommit = false
   assert.equal((await post()).status, 201)
   assert.equal(orders.size, 1)
+})
+
+test('eksik, yabancı ve bozuk adreslerde sepet korunur', async (t) => {
+  const { post, state } = await fixture(t)
+  assert.equal((await post({ items: lines })).status, 400)
+  for (const field of Object.keys(selection)) {
+    assert.equal((await post({ items: lines, ...selection, [field]: '../bad' })).status, 400)
+    assert.equal((await post({ items: lines, ...selection, [field]: 'z'.repeat(20) })).status, 422)
+  }
+  state.addresses.get(selection.billingAddressId)!.title = ' '
+  assert.equal((await post()).status, 422)
+  assert.equal(state.writes, 0)
+  assert.deepEqual(state.cart, lines)
+})
+
+test('adres kopyaları korunur ve anahtar iki adresi de bağlar', async (t) => {
+  const { post, state, orders, key } = await fixture(t)
+  assert.equal((await post()).status, 201)
+  state.addresses.get(selection.deliveryAddressId)!.title = 'Yeni'
+  state.addresses.clear()
+  const order = orders.get(key)!
+  assert.deepEqual(order.deliveryAddress, { ...sample, addressId: selection.deliveryAddressId })
+  assert.equal(order.billingAddress?.title, 'Ofis')
+  assert.equal((await post()).status, 200)
+  for (const field of Object.keys(selection)) {
+    assert.equal((await post({ items: lines, ...selection, [field]: 'z'.repeat(20) })).status, 409)
+  }
+  assert.equal((await post({ items: lines })).status, 409)
+  assert.equal(state.writes, 1)
+})
+
+test('tek adres iki amaçla kullanılabilir ve eski adres içermeyen kayıt tekrar okunabilir', async (t) => {
+  const { post, state, orders, key } = await fixture(t)
+  assert.equal(
+    (await post({ items: lines, ...selection, billingAddressId: selection.deliveryAddressId }))
+      .status,
+    201,
+  )
+  const order = orders.get(key)!
+  assert.deepEqual(order.deliveryAddress, order.billingAddress)
+  const { deliveryAddress: _delivery, billingAddress: _billing, ...legacy } = order
+  orders.set(key, legacy)
+  assert.equal((await post({ items: lines })).status, 200)
+  assert.equal((await post()).status, 409)
+  assert.equal(state.writes, 1)
 })

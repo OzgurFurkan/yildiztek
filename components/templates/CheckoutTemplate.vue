@@ -1,13 +1,31 @@
 <script setup lang="ts">
 import Button from 'primevue/button'
+import { useTemplateRef, watch } from 'vue'
 import CartSyncStatus from '~/components/molecules/CartSyncStatus.vue'
+import CheckoutSteps from '~/components/molecules/CheckoutSteps.vue'
+import CheckoutAddresses from '~/components/organisms/CheckoutAddresses.vue'
 import { useCheckout } from '~/composables/useCheckout'
 import { useCartStore } from '~/stores/cart'
 
 const props = defineProps({ uid: { type: String, required: true } })
 const cart = useCartStore()
-const { busy, receipt, pending, error, rows, total, unavailable, changed, refresh, submit } =
-  useCheckout(props.uid)
+const {
+  busy,
+  receipt,
+  pending,
+  error,
+  rows,
+  total,
+  unavailable,
+  changed,
+  refresh,
+  submit,
+  selection,
+  payment,
+  proceed,
+} = useCheckout(props.uid)
+const heading = useTemplateRef('heading')
+watch([payment, receipt], () => heading.value?.focus(), { flush: 'post' })
 const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' })
 </script>
 
@@ -15,7 +33,7 @@ const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: '
   <main class="checkout">
     <section v-if="receipt" class="receipt" role="status">
       <i class="pi pi-check-circle" aria-hidden="true" />
-      <h1>Siparişiniz onaylandı</h1>
+      <h1 ref="heading" tabindex="-1">Siparişiniz onaylandı</h1>
       <p>
         Sipariş numarası <strong>{{ receipt.orderId }}</strong>
       </p>
@@ -26,12 +44,36 @@ const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: '
       <NuxtLink to="/">Alışverişe devam et</NuxtLink>
     </section>
     <template v-else>
+      <CheckoutSteps :step="payment ? 3 : 2" />
       <NuxtLink v-if="!busy" to="/sepet">← Sepetime dön</NuxtLink>
-      <h1>Siparişi tamamla</h1>
+      <h1 ref="heading" tabindex="-1">{{ payment ? 'Ödeme' : 'Adres seçimi' }}</h1>
       <CartSyncStatus />
       <p v-if="error" role="alert">{{ error }}</p>
       <div v-if="rows.length" class="review">
-        <section>
+        <CheckoutAddresses
+          v-if="!pending"
+          v-show="!payment"
+          :uid="uid"
+          :disabled="cart.disabled || changed || unavailable"
+          @proceed="proceed"
+        />
+        <section v-if="payment">
+          <template v-if="selection">
+            <h2>Adresler</h2>
+            <p v-for="(address, kind) in selection" :key="kind">
+              <strong
+                >{{ kind === 'delivery' ? 'Teslimat' : 'Fatura' }} · {{ address.title }}</strong
+              ><br />
+              {{ address.fullName }} · {{ address.neighborhood }}, {{ address.streetAddress }},
+              {{ address.district }} / {{ address.city }}
+            </p>
+            <Button
+              v-if="!pending && !busy"
+              class="back"
+              label="Adres seçimini değiştir"
+              @click="selection = null"
+            />
+          </template>
           <h2>Ürünler</h2>
           <ul>
             <li v-for="row in rows" :key="row.productId">
@@ -70,7 +112,7 @@ const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: '
           </template>
           <p v-else-if="unavailable" role="alert">Sepetteki bazı ürünler artık mevcut değil.</p>
           <Button
-            v-if="pending || !changed"
+            v-if="payment && (pending || !changed)"
             :disabled="busy || (!pending && (cart.disabled || unavailable))"
             :loading="busy"
             :label="pending && !busy ? 'Aynı isteği tekrar dene' : 'Siparişi onayla'"
@@ -163,6 +205,10 @@ button {
 }
 button:enabled:hover {
   background: var(--yildiztek-orange-light);
+}
+.back {
+  background: var(--yildiztek-orange-soft);
+  margin-bottom: 24px;
 }
 [role='alert'] {
   color: #a22b16;

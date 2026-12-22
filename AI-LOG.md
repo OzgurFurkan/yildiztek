@@ -13,6 +13,14 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-23 | Üç aşamalı sipariş akışı, Aşama 6B.6.6
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Sepetim, Adres ve Ödeme aşamalarını, ayrı başarı ekranını ve sipariş anındaki adres kopyalarını oluştur.
+- **Çıktı değerlendirmesi:** Mevcut AddressForm ve useAddresses ile kaydedilen adres başlığı korunur ve adres ilgili seçimde otomatik işaretlenir. Teslimat ve fatura adresleri aynı veya ayrı olabilir. Ödeme eğitim amaçlı simülasyondur.
+- **Yapılan düzeltmeler:** Express yalnızca doğrulanmış UID yolundan okuduğu iki adresi aynı transaction içinde deliveryAddress ve billingAddress olarak siparişe kopyalar. Onay yanıtı adres ayrıntısı içermez. Tekrar gönderim anahtarı iki adres kimliği ve sepetle eşleşir. Adressiz eski siparişler aynı istekle okunabilir. Yeni sipariş için adres zorunludur.
+- **Test/doğrulama sonuçları:** Nuxt ve Express typecheck, production build, değişen kaynaklarda Oxlint, ilgili Vue dosyalarında ESLint ve 26 yerel API testi geçti. Chrome’da kurgusal oturum ve API yanıtlarıyla 360 px görünüm, misafir yönlendirmesi, zorunlu seçim, ortak ve ayrı adres, yeni adresin otomatik seçilmesi ve Adreslerim listesinde görünmesi, çift tıklama, ağ kesintisi sonrası aynı istek ve ayrı başarı ekranı doğrulandı. Bir Firebase uyarısı görüldü, konsol hatası yoktu. Canlı Firestore işlemi yapılmadı.
+- **Bekleyen katalog kontrolü:** Telefon ve Akıllı Saat > Apple seçildiğinde AirPods ürünleri listeleniyor. Bu aşamada katalog değiştirilmedi.
+
 ### 2026-12-23 | Kullanıcı adres yönetimi, Aşama 6B.6.5
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Hesabım üzerinden adres listeleme, ekleme, düzenleme ve onaylı silme işlemlerini geliştir.

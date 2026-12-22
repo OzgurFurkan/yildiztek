@@ -80,6 +80,7 @@ export function useAddresses(uid: string) {
       reset()
       success.value =
         method === 'DELETE' ? 'Adres silindi.' : id ? 'Adres güncellendi.' : 'Adres eklendi.'
+      if (method === 'POST') return addresses.value[0]
     } catch {
       error.value =
         method === 'GET'

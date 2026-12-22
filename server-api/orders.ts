@@ -3,6 +3,7 @@ import { getFirestore, Timestamp } from 'firebase-admin/firestore'
 import { getAdminApp } from '#api-admin'
 import type { AuthLocals } from '#api-auth'
 import type { OrderDocument, OrderItem } from '../types/order.ts'
+import { parseAddress } from '../types/address.ts'
 import products from './data/products.json' with { type: 'json' }
 
 type Order = OrderDocument<Timestamp>
@@ -10,6 +11,7 @@ type Line = Pick<OrderItem, 'productId' | 'quantity'>
 type Result = { order: Order; replay: boolean }
 
 interface OrderTransaction {
+  readAddress(id: string): Promise<unknown>
   readOrder(): Promise<Order | undefined>
   readCart(): Promise<unknown[]>
   create(order: Order): void
@@ -33,6 +35,9 @@ const firestoreCheckout: RunCheckout = (uid, key, work) => {
   const cart = user.collection('cart')
   return db.runTransaction((tx) =>
     work({
+      async readAddress(id) {
+        return (await tx.get(user.collection('addresses').doc(id))).data()
+      },
       async readOrder() {
         return (await tx.get(order)).data() as Order | undefined
       },
@@ -122,16 +127,35 @@ function pricedItem({ productId, quantity }: Line): OrderItem {
   return { productId, quantity, productName: product.name, unitPriceKurus }
 }
 
-async function checkout(tx: OrderTransaction, expected: Line[]): Promise<Result> {
+async function checkout(
+  tx: OrderTransaction,
+  expected: Line[],
+  deliveryId?: string,
+  billingId?: string,
+): Promise<Result> {
   // On retries the original cart may already be gone or contain new purchases.
   const existing = await tx.readOrder()
   if (existing) {
-    if (!sameItems(expected, existing.items)) {
+    if (
+      !sameItems(expected, existing.items) ||
+      existing.deliveryAddress?.addressId !== deliveryId ||
+      existing.billingAddress?.addressId !== billingId
+    ) {
       throw new CheckoutError(409, 'KEY_CONFLICT', 'Bu anahtar başka bir siparişte kullanıldı.')
     }
     return { order: existing, replay: true }
   }
 
+  // An items-only request can replay a legacy order but never create one.
+  if (!deliveryId || !billingId)
+    throw new CheckoutError(400, 'ADDRESS_REQUIRED', 'Teslimat ve fatura adresi gerekli.')
+  async function snapshot(addressId: string) {
+    const data = parseAddress(await tx.readAddress(addressId))
+    if (!data) throw new CheckoutError(422, 'INVALID_ADDRESS', 'Adres seçiminizi yenileyin.')
+    return { addressId, ...data }
+  }
+  const deliveryAddress = await snapshot(deliveryId)
+  const billingAddress = deliveryId === billingId ? deliveryAddress : await snapshot(billingId)
   const cart = validatedLines(await tx.readCart(), 'cart')
   const [first, ...rest] = cart
   if (!first) throw new CheckoutError(409, 'EMPTY_CART', 'Sepet boş.')
@@ -147,6 +171,8 @@ async function checkout(tx: OrderTransaction, expected: Line[]): Promise<Result>
   if (!Number.isSafeInteger(totalAmountKurus)) throw new Error('Invalid order total')
 
   const order: Order = {
+    deliveryAddress,
+    billingAddress,
     items,
     totalAmountKurus,
     currency: 'TRY',
@@ -187,15 +213,33 @@ export function orderRouter(authenticate: RequestHandler, run: RunCheckout = fir
           !body ||
           typeof body !== 'object' ||
           !('items' in body) ||
-          Object.keys(body).length !== 1
+          Object.keys(body).some(
+            (field) => !['items', 'deliveryAddressId', 'billingAddressId'].includes(field),
+          )
         ) {
-          throw new CheckoutError(400, 'INVALID_BODY', 'Yalnızca ürün listesi gönderilmelidir.')
+          throw new CheckoutError(400, 'INVALID_BODY', 'Geçersiz sipariş alanları.')
         }
         const expected = validatedLines(body.items, 'request')
+        const delivery = 'deliveryAddressId' in body ? body.deliveryAddressId : undefined
+        const billing = 'billingAddressId' in body ? body.billingAddressId : undefined
+        const validId = (id: unknown): id is string =>
+          typeof id === 'string' && /^[a-zA-Z0-9]{20}$/.test(id)
+        if (Object.keys(body).length !== 1 && (!validId(delivery) || !validId(billing))) {
+          throw new CheckoutError(400, 'INVALID_ADDRESS', 'Geçersiz adres seçimi.')
+        }
         const orderId = key.toLowerCase()
-        const { order, replay } = await run(uid, orderId, (tx) => checkout(tx, expected))
+        const { order, replay } = await run(uid, orderId, (tx) =>
+          checkout(
+            tx,
+            expected,
+            validId(delivery) ? delivery : undefined,
+            validId(billing) ? billing : undefined,
+          ),
+        )
+        // The confirmation response does not need private address snapshots.
+        const { deliveryAddress: _delivery, billingAddress: _billing, ...summary } = order
         res.status(replay ? 200 : 201).json({
-          data: { ...order, orderId, createdAt: order.createdAt.toDate().toISOString() },
+          data: { ...summary, orderId, createdAt: order.createdAt.toDate().toISOString() },
         })
       } catch (cause) {
         if (cause instanceof CheckoutError) {
