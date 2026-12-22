@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-22 | Pinia Authentication Store, Aşama 6A.3
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Oturum durumunu Pinia ile merkezi izle ve Firebase e-posta/şifre işlemlerini ekle.
+- **Çıktı değerlendirmesi:** `stores/auth.ts` kullanıcı için yalnızca uid ve email saklar. Kayıt, giriş ve çıkış işlemleri başarı durumunu boolean olarak döndürür. Hatalar güvenli Türkçe mesajlara çevrilir.
+- **Yapılan düzeltmeler:** `plugins/auth.client.ts` Nuxt eklentileri tamamlandıktan sonra app:created ile dinleyiciyi başlatır. Store yinelenen başlatmaları engeller ve kapatıldığında aboneliği sonlandırır. Eksik Firebase yapılandırmasında uygulama çalışmaya devam eder.
+- **Test/doğrulama sonuçları:** Typecheck, production build ve git diff --check geçti. Chrome'da oturumsuz başlangıç, katalog, ürün detayı, sepete ekleme, kalıcılık, adet ve silme kontrolleri geçti. Konsol hatası görülmedi. SDK taklidiyle tek abonelik, abonelikten çıkma, kayıt, çıkış, hatalı giriş, eksik yapılandırma ve SSR kontrol edildi. Gerçek hesap oluşturulmadı. ESLint yapılandırması yeni TypeScript dosyalarını kapsamıyor.
+
 ### 2026-12-22 | Firebase Web ve Nuxt Auth entegrasyonu, Aşama 6A.2
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Firebase Web ayarlarını Nuxt public runtime config üzerinden al ve Auth nesnesini istemcide tür güvenli şekilde sun.
