@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-22 | Header ve oturum entegrasyonu, Aşama 6A.5
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Hesap menüsünü Pinia oturum durumuna bağla. Kullanıcı önceki aşamada gerçek kayıt, hatalı e-posta, hatalı şifre ve başarılı giriş senaryolarını doğruladığını bildirdi.
+- **Çıktı değerlendirmesi:** AppHeader içinde PrimeVue tabanlı AccountMenu kullanıldı. SSR ve ilk istemci görünümünde hesap düğmesi pasiftir. Bileşen mount edildikten ve mevcut Firebase dinleyicisi isInitialized durumunu güncelledikten sonra misafir bağlantıları veya kullanıcı adı gösterilir. Yenilemede aynı dinleyici Firebase oturumunu geri yükler.
+- **Yapılan düzeltmeler:** Uzun kullanıcı adları üç noktayla kısaltıldı. Menüde tam e-posta ve Çıkış Yap yer alır. Başarılı logout ana sayfaya yönlendirir, başarısız işlemde hata menüde kalır.
+- **Test/doğrulama sonuçları:** Typecheck, production build, Oxlint, AccountMenu ESLint ve git diff --check geçti. Genel ESLint kontrolünde mevcut 39 hata sürdü. AppHeader içindeki import type ayrıştırma hatası değişiklik öncesi sürümde de doğrulandı. Chrome'da misafir bağlantıları, yeniden yükleme, simüle edilen bekleme ve kullanıcı durumu, uzun ad, tam e-posta, başarısız ve başarılı çıkış kontrol edildi. 320, 375 ve 1280 pikselde menü ekrana sığdı. Gerçek oturum geri yükleme ve çıkış testleri kullanıcıya bırakıldı.
+
 ### 2026-12-22 | Giriş ve kayıt sayfaları, Aşama 6A.4
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** /giris ve /kayit sayfalarını ortak PrimeVue bileşenleri ve mevcut Pinia oturum işlemleriyle oluştur.

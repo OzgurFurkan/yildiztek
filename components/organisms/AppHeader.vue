@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import AccountMenu from '~/components/molecules/AccountMenu.vue'
 import CategoryNavigation from '~/components/molecules/CategoryNavigation.vue'
 import { useCartStore } from '~/stores/cart'
 import type { ApiResponse } from '~/types/api'
@@ -91,10 +92,7 @@ function submitSearch() {
         </form>
 
         <div class="user-actions">
-          <Button class="action-button account-button" text aria-label="Hesabım">
-            <i class="pi pi-user" aria-hidden="true"></i>
-            <span class="action-label">Hesabım</span>
-          </Button>
+          <AccountMenu />
           <NuxtLink class="action-button cart-button" to="/sepet" :aria-label="`Sepetim, ${cart.totalQuantity} ürün`">
             <span class="cart-icon-wrap">
               <i class="pi pi-shopping-cart" aria-hidden="true"></i>
