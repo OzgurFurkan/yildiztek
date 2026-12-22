@@ -3,11 +3,13 @@ import { computed } from 'vue'
 import CampaignArtwork from './CampaignArtwork.vue'
 import { catalogCategories } from '~/data/categories'
 import type { Product } from '~/types/catalog'
+import { MAX_CART_QUANTITY } from '~/types/cart'
 import { formatCartPrice } from '~/utils/formatCartPrice'
 
-const props = defineProps<{ product: Product; quantity: number }>()
+const props = defineProps<{ product: Product; quantity: number; disabled: boolean }>()
 const emit = defineEmits<{
-  changeQuantity: [quantity: number]
+  increase: []
+  decrease: []
   remove: []
 }>()
 
@@ -28,11 +30,16 @@ const icon = computed(() =>
       </div>
     </NuxtLink>
     <div class="quantity" role="group" :aria-label="`${product.name} adedi`">
-      <button type="button" aria-label="Adedi azalt" @click="emit('changeQuantity', quantity - 1)">
+      <button type="button" aria-label="Adedi azalt" :disabled="disabled" @click="emit('decrease')">
         <i class="pi pi-minus" aria-hidden="true"></i>
       </button>
       <span>{{ quantity }}</span>
-      <button type="button" aria-label="Adedi artır" @click="emit('changeQuantity', quantity + 1)">
+      <button
+        type="button"
+        aria-label="Adedi artır"
+        :disabled="disabled || quantity >= MAX_CART_QUANTITY"
+        @click="emit('increase')"
+      >
         <i class="pi pi-plus" aria-hidden="true"></i>
       </button>
     </div>
@@ -40,9 +47,12 @@ const icon = computed(() =>
       <span>Ara toplam</span>
       <strong>{{ formatCartPrice(product.price * quantity) }}</strong>
     </div>
-    <button class="remove" type="button" :aria-label="`${product.name} ürününü sil`" @click="emit('remove')">
+    <button class="remove" type="button" :disabled="disabled" :aria-label="`${product.name} ürününü sil`" @click="emit('remove')">
       <i class="pi pi-trash" aria-hidden="true"></i>
     </button>
+    <small v-if="quantity >= MAX_CART_QUANTITY" role="status">
+      Bu ürün için {{ MAX_CART_QUANTITY }} adet sınırına ulaştınız.
+    </small>
   </li>
 </template>
 
@@ -121,7 +131,17 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+small {
+  grid-column: 1 / -1;
+  color: #a44100;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button:enabled:hover {
   background: var(--yildiztek-orange-soft);
 }
 

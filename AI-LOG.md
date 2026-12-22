@@ -13,6 +13,27 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-22 | Pinia ve Firestore sepet senkronizasyonu, Aşama 6B.5.2
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Misafir ve hesap sepetlerini ayır, üye sepetini canlı dinle ve ürün bazlı işlemleri güvenli biçimde eşitle.
+- **Çıktı değerlendirmesi:** Oturum belirlenince misafir için yildiztek:cart:guest:v2, üye için users/{uid}/cart/{productId} kullanılır. Eski ortak v1 anahtarı okunmaz ve silinmez. Üye sepeti sunucu onaylı onSnapshot sonuçlarından güncellenir. Transaction içinde adet değişiklikleri son değer üzerinden hesaplanır. Kullanıcı onaylı birleştirmede aynı ürünün yüksek adedi korunur. Başarısız birleştirmede misafir verisi korunur.
+- **Yapılan düzeltmeler:** Pinia sepeti, istemci eklentisi, cartSync yardımcıları, sepet satırı, sepet ve ürün detay şablonları ile CartSyncStatus bileşeni güncellendi veya eklendi. UID değişiminde dinleyici kapatılır, durum sıfırlanır ve eski işlemlerin sonuçları yok sayılır. Fiyat hesabı katalogda kaldı. Kurallar değiştirilmedi.
+- **Test/doğrulama sonuçları:** Typecheck, production build ve ilgili Oxlint kontrolleri geçti. Genel ESLint sonucu önceki 39 hatayla aynı. İzole Pinia ve Chrome testlerinde misafir kalıcılığı, 99 sınırı, fiyatlar, eski anahtar izolasyonu, açık onay, tekrar birleştirme, yazma hataları, uzak değişiklikler, eşzamanlı transaction tekrarı, hesap değişimi, çıkış ve sepet temizleme kontrol edildi. Üye testleri sentetik Firestore ve oturum verileriyle yapıldı. Canlı Firestore ve emülatör kullanılmadı.
+
+### 2026-12-22 | Ürün başına 99 adet sınırı, Aşama 6B.5.1
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Firestore kuralını, sepet modelini, Pinia işlemlerini ve yerel sepet yüklemesini ürün başına 99 adetle sınırla.
+- **Çıktı değerlendirmesi:** Firestore yalnızca 1–99 arası tam sayı kabul eder. İstemci 99 üzerindeki güvenli tam sayıları 99'a indirir. Geçersiz adetleri atlar. Doğrudan sıfır güncellemesi ürünü siler.
+- **Yapılan düzeltmeler:** Ortak CartQuantity tipi ve normalizeCartQuantity işlevi eklendi. Ürün detayı ve sepet satırı sınırda mesaj gösterir ve artırmayı engeller. Fiyat hesabı korunur. Senkronizasyon ve deploy yapılmadı.
+- **Test/doğrulama sonuçları:** Typecheck, production build, ilgili dosyalarda Oxlint ve git diff --check geçti. Chrome'da 98–99 geçişi, azaltma, doğrudan güncelleme, sıfırla silme, yerel kayıt düzeltmesi, farklı ürünlerle toplam 100 adet ve fiyat hesabı doğrulandı. İlk denemedeki hydration uyarısı sayfa hazırken tekrarlanmadı. Firestore sınırı statik olarak kontrol edildi.
+
+### 2026-12-22 | Firestore sepet modeli ve kuralları, Aşama 6B.5.1
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Pinia davranışını ve arayüzü değiştirmeden kullanıcıya özel sepet modelini ve erişim kurallarını tanımla.
+- **Çıktı değerlendirmesi:** users/{uid}/cart/{productId} yolunda her ürün ayrı belgedir. Tek alan quantity pozitif ve JavaScript güvenli tam sayı aralığında olmalıdır. Sıfır adet belge silme anlamına gelir. Kimlik biçimi doğrulanır, katalogda varlık kontrolü ve fiyat hesabı katalog katmanına aittir.
+- **Yapılan düzeltmeler:** types/cart.ts ve firestore.rules ile belge ve Pinia satırı tipleri ve yalnızca ilgili UID'ye açık sepet kuralları eklendi. Profil kuralları değişmedi. Senkronizasyon uygulanmadı. Misafir verisini ayırma, kullanıcı onaylı birleştirme, UID geçişinde dinleyici ve bellek temizliği, eşzamanlı değişikliklerde ürün bazlı transaction önerildi.
+- **Test/doğrulama sonuçları:** Typecheck, production build, tip dosyası Oxlint ve git diff --check geçti. Statik kontrolde 100 katalog kimliği biçime uydu, profil ve varsayılan ret kuralları Git sürümüyle eşleşti. Yerel Firestore Emulator bulunmadığından kurallar Firebase motorunda sınanmadı. Kurulum veya yayın yapılmadı.
+
 ### 2026-12-22 | Profil görüntüleme ve güncelleme, Aşama 6B.4
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Oturum açmış kullanıcıya ad soyad ve e-posta bilgilerini göster, kendi adını düzenlemesine izin ver.

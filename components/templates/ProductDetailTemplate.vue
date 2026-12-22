@@ -1,15 +1,21 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import CampaignArtwork from '~/components/molecules/CampaignArtwork.vue'
+import CartSyncStatus from '~/components/molecules/CartSyncStatus.vue'
 import { catalogCategories } from '~/data/categories'
 import type { Product } from '~/types/catalog'
 import { useCartStore } from '~/stores/cart'
+import { MAX_CART_QUANTITY } from '~/types/cart'
 
 const cart = useCartStore()
 
 const props = defineProps<{
   product: Product
 }>()
+
+const atLimit = computed(() =>
+  cart.items.some((item) => item.productId === props.product.id && item.quantity >= MAX_CART_QUANTITY),
+)
 
 const category = computed(() =>
   catalogCategories.find((item) => item.slug === props.product.categorySlug),
@@ -72,8 +78,13 @@ function formatPrice(price: number): string {
             type="button"
             icon="pi pi-shopping-cart"
             label="Sepete Ekle"
+            :disabled="atLimit || cart.disabled"
             @click="cart.addProduct(product.id)"
           />
+          <CartSyncStatus />
+          <p v-if="atLimit" role="status">
+            Bu ürün için {{ MAX_CART_QUANTITY }} adet sınırına ulaştınız.
+          </p>
 
           <p v-if="product.priceSource && product.priceCheckedAt" class="source-note">
             <a :href="product.priceSource" target="_blank" rel="noopener noreferrer">Fiyat kaynağı</a>

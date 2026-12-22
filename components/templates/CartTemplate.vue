@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import CartItem from '~/components/molecules/CartItem.vue'
+import CartSyncStatus from '~/components/molecules/CartSyncStatus.vue'
 import { sampleProducts } from '~/data/products'
 import { useCartStore } from '~/stores/cart'
 import { formatCartPrice } from '~/utils/formatCartPrice'
@@ -19,11 +20,17 @@ const rows = computed(() =>
   <main class="cart">
     <header>
       <h1>Sepetim</h1>
-      <button v-if="rows.length" type="button" @click="cart.clearCart()">
+      <button v-if="rows.length" type="button" :disabled="cart.disabled" @click="cart.clearCart()">
         Sepeti temizle
       </button>
     </header>
 
+    <CartSyncStatus />
+    <aside v-if="cart.canMerge && !cart.loading && !cart.loadFailed" class="merge">
+      <p>Bu cihazda bir misafir sepeti var. Birleştirirseniz ortak ürünlerde yüksek olan adet korunur ve misafir sepeti temizlenir.</p>
+      <button type="button" :disabled="cart.disabled" @click="cart.mergeGuestCart()">Hesabımla birleştir</button>
+      <button type="button" :disabled="cart.disabled" @click="cart.canMerge = false">Ayrı tut</button>
+    </aside>
     <template v-if="rows.length">
       <ul aria-label="Sepetteki ürünler">
         <CartItem
@@ -31,7 +38,9 @@ const rows = computed(() =>
           :key="product.id"
           :product="product"
           :quantity="quantity"
-          @change-quantity="cart.updateQuantity(product.id, $event)"
+          :disabled="cart.disabled"
+          @increase="cart.addProduct(product.id)"
+          @decrease="cart.decreaseQuantity(product.id)"
           @remove="cart.removeProduct(product.id)"
         />
       </ul>
@@ -41,7 +50,7 @@ const rows = computed(() =>
       </div>
     </template>
 
-    <section v-else class="empty">
+    <section v-else-if="!cart.loading && !cart.loadFailed" class="empty">
       <i class="pi pi-shopping-cart" aria-hidden="true"></i>
       <h2>Sepetin boş</h2>
       <NuxtLink to="/">Alışverişe devam et</NuxtLink>
@@ -99,6 +108,16 @@ ul {
   background: var(--yildiztek-orange-soft);
   font-weight: 600;
 }
+
+.merge {
+  margin-top: 18px;
+  padding: 16px 20px;
+  background: var(--yildiztek-orange-soft);
+  border-radius: 12px;
+}
+.merge p { margin: 0; line-height: 1.5; }
+.merge button { margin-right: 20px; font-weight: 600; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .summary strong {
   font-size: 22px;

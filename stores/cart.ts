@@ -1,55 +1,218 @@
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
+import { computed, onScopeDispose, ref } from 'vue'
 import { sampleProducts } from '../data/products'
-import type { Product } from '../types/catalog'
-
-interface CartItem {
-  productId: Product['id']
-  quantity: number
-}
+import { normalizeCartQuantity, type CartItem } from '../types/cart'
+import {
+  nextQuantity,
+  openAccountCart,
+  guestCartKey,
+  parseGuestCart,
+  saveGuestCart,
+  type CartChange,
+} from '../utils/cartSync'
+import { useAuthStore } from './auth'
 
 const prices = new Map(sampleProducts.map(({ id, price }) => [id, price]))
 
 export const useCartStore = defineStore('cart', () => {
+  const app = useNuxtApp()
+  const auth = useAuthStore()
   const items = ref<CartItem[]>([])
-
-  const totalQuantity = computed(() =>
-    items.value.reduce((sum, item) => sum + item.quantity, 0),
-  )
-
+  const loading = ref(true)
+  const saving = ref(false)
+  const error = ref('')
+  const loadFailed = ref(false)
+  const canMerge = ref(false)
+  const disabled = computed(() => loading.value || saving.value || loadFailed.value)
+  const totalQuantity = computed(() => items.value.reduce((sum, item) => sum + item.quantity, 0))
   const totalPrice = computed(() =>
     items.value.reduce((sum, item) => sum + (prices.get(item.productId) ?? 0) * item.quantity, 0),
   )
 
-  function addProduct(productId: Product['id']): void {
-    if (!prices.has(productId)) return
+  let account: Awaited<ReturnType<typeof openAccountCart>>
+  let generation = 0
+  let timeout: ReturnType<typeof setTimeout> | undefined
 
-    const item = items.value.find((entry) => entry.productId === productId)
-    if (item) {
-      item.quantity += 1
-    } else {
-      items.value.push({ productId, quantity: 1 })
+  function disconnect() {
+    generation++
+    clearTimeout(timeout)
+    account?.stop()
+    account = undefined
+    items.value = []
+    canMerge.value = false
+    loading.value = true
+    saving.value = false
+    loadFailed.value = false
+    error.value = ''
+  }
+  onScopeDispose(disconnect)
+
+  function isCurrent(version: number, uid: string | undefined) {
+    return (
+      version === generation &&
+      auth.isInitialized &&
+      auth.user?.uid === uid &&
+      app.$firebaseAuth?.currentUser?.uid === uid
+    )
+  }
+
+  async function connect() {
+    disconnect()
+    const version = generation
+    const uid = auth.user?.uid
+    if (!import.meta.client || !auth.isInitialized) return
+    const active = () => isCurrent(version, uid)
+    function failLoad() {
+      if (version !== generation) return
+      clearTimeout(timeout)
+      loading.value = false
+      loadFailed.value = true
+      error.value = 'Sepet yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.'
     }
-  }
+    if (!active()) return failLoad()
 
-  function removeProduct(productId: Product['id']): void {
-    items.value = items.value.filter((item) => item.productId !== productId)
-  }
-
-  function updateQuantity(productId: Product['id'], quantity: number): void {
-    if (!Number.isSafeInteger(quantity) || quantity < 0) return
-    if (quantity === 0) {
-      removeProduct(productId)
+    try {
+      const raw = localStorage.getItem(guestCartKey)
+      const local = parseGuestCart(raw)
+      if (!uid) {
+        items.value = local
+        if (raw !== null && JSON.stringify(local) !== raw) saveGuestCart(local)
+      } else {
+        canMerge.value = local.length > 0
+      }
+    } catch {
+      if (!uid) error.value = 'Misafir sepeti bu tarayıcıdan okunamadı.'
+    }
+    if (!uid) {
+      loading.value = false
       return
     }
-
-    const item = items.value.find((entry) => entry.productId === productId)
-    if (item) item.quantity = quantity
+    if (!app.$firestore) return failLoad()
+    timeout = setTimeout(failLoad, 12000)
+    try {
+      const connection = await openAccountCart(
+        app.$firestore,
+        uid,
+        active,
+        (rows) => {
+          if (!active()) return
+          clearTimeout(timeout)
+          items.value = rows
+          loading.value = false
+          if (loadFailed.value) error.value = ''
+          loadFailed.value = false
+        },
+        failLoad,
+      )
+      if (active()) account = connection
+      else connection?.stop()
+    } catch {
+      failLoad()
+    }
   }
 
-  function clearCart(): void {
-    items.value = []
+  async function apply(change: CartChange) {
+    const version = generation
+    const uid = auth.user?.uid
+    if (disabled.value || !isCurrent(version, uid)) return false
+    error.value = ''
+    if (!uid) {
+      if (change.kind === 'merge') return false
+      if (change.kind === 'clear') items.value = []
+      else {
+        const { productId } = change
+        const row = items.value.find((item) => item.productId === productId)
+        const quantity = nextQuantity(change, productId, row?.quantity ?? 0)
+        if (!quantity) items.value = items.value.filter((item) => item.productId !== productId)
+        else if (row) row.quantity = quantity
+        else items.value.push({ productId, quantity })
+      }
+      try {
+        saveGuestCart(items.value)
+        return true
+      } catch {
+        error.value = 'Sepet yalnızca bu sekmede güncellendi. Tarayıcıya kaydedilemedi.'
+        return false
+      }
+    }
+    if (!account) return false
+    saving.value = true
+    try {
+      await account.write(change)
+      if (!isCurrent(version, uid)) return false
+      if (change.kind === 'merge') {
+        canMerge.value = false
+        try {
+          // Do not erase a guest cart modified in another tab during the transaction.
+          if (
+            JSON.stringify(parseGuestCart(localStorage.getItem(guestCartKey))) ===
+            JSON.stringify(change.items)
+          )
+            saveGuestCart([])
+        } catch {
+          error.value = 'Birleştirme tamamlandı ancak misafir sepeti temizlenemedi.'
+        }
+      }
+      return true
+    } catch {
+      if (isCurrent(version, uid) && !loadFailed.value)
+        error.value = 'Sepet değişikliği kaydedilemedi. Lütfen işlemi tekrar deneyin.'
+      return false
+    } finally {
+      if (version === generation) saving.value = false
+    }
   }
 
-  return { items, totalQuantity, totalPrice, addProduct, removeProduct, updateQuantity, clearCart }
+  function addProduct(productId: string) {
+    if (prices.has(productId)) return apply({ kind: 'add', productId })
+  }
+
+  function removeProduct(productId: string) {
+    if (prices.has(productId)) return apply({ kind: 'remove', productId })
+  }
+
+  function updateQuantity(productId: string, quantity: number) {
+    if (quantity === 0) return removeProduct(productId)
+    const next = normalizeCartQuantity(quantity)
+    if (next && prices.has(productId)) return apply({ kind: 'set', productId, quantity: next })
+  }
+
+  function decreaseQuantity(productId: string) {
+    if (prices.has(productId)) return apply({ kind: 'decrease', productId })
+  }
+
+  function mergeGuestCart() {
+    if (!canMerge.value || disabled.value || !auth.user) return
+    try {
+      const guest = parseGuestCart(localStorage.getItem(guestCartKey))
+      if (guest.length) return apply({ kind: 'merge', items: guest })
+      canMerge.value = false
+    } catch {
+      error.value = 'Misafir sepeti okunamadı. Birleştirme yapılmadı.'
+    }
+  }
+
+  function clearCart() {
+    return apply({ kind: 'clear', ids: items.value.map((item) => item.productId) })
+  }
+
+  return {
+    items,
+    totalQuantity,
+    totalPrice,
+    loading,
+    saving,
+    disabled,
+    error,
+    loadFailed,
+    canMerge,
+    connect,
+    disconnect,
+    mergeGuestCart,
+    addProduct,
+    removeProduct,
+    updateQuantity,
+    decreaseQuantity,
+    clearCart,
+  }
 })

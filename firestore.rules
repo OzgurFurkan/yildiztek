@@ -26,6 +26,21 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       allow update: if isOwner() && validProfile()
         && request.resource.data.createdAt == resource.data.createdAt;
+
+      match /cart/{productId} {
+        function validCartItem() {
+          let data = request.resource.data;
+          return productId.matches('^[a-zA-Z0-9_-]{1,128}$')
+            && data.keys().hasAll(['quantity'])
+            && data.keys().hasOnly(['quantity'])
+            && data.quantity is int
+            && data.quantity > 0
+            && data.quantity <= 99;
+        }
+
+        allow get, list, delete: if isOwner();
+        allow create, update: if isOwner() && validCartItem();
+      }
     }
 
     match /{document=**} {
