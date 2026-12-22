@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-23 | Kullanıcı adres yönetimi, Aşama 6B.6.5
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Hesabım üzerinden adres listeleme, ekleme, düzenleme ve onaylı silme işlemlerini geliştir.
+- **Çıktı değerlendirmesi:** Express, Firebase middleware tarafından doğrulanan UID ile `users/{uid}/addresses/{addressId}` yoluna Admin SDK üzerinden erişir. GET ve POST koleksiyonda, PATCH ve DELETE tek belge üzerinde çalışır. Adres başlığı, ad soyad, il, ilçe, mahalle, açık adres ve telefon zorunludur. Posta kodu isteğe bağlıdır. Adresler yalnızca tarayıcı oturumu doğrulandıktan sonra yüklenir, hesap değişiminde sayfa durumu yenilenir.
+- **Yapılan düzeltmeler:** İstemci ve sunucu aynı alan doğrulamasını kullanır. TypeScript yapılandırmalarında ortak .ts dosyasının içe aktarımı ve Express CORS ayarlarında PATCH ile DELETE etkinleştirildi. Düzenleme ve silme transaction içinde yapılır. Adres bilgileri loglanmaz. Sipariş ekranı, Firestore kuralları ve IAM değişmedi.
+- **Test/doğrulama sonuçları:** Nuxt ve Express typecheck, production build, değişen kaynaklarda Oxlint ve değişen Vue dosyalarında ESLint geçti. Yerel API testlerinin 23’ü de geçti. Yeni testler bellek içi adres deposu kullanır. Chrome’da kurgusal oturum ve API yanıtlarıyla misafir yönlendirmesi, yeniden deneme, boş liste, 360 px görünüm, doğrulama, ekleme, düzenleme, silme onayı ve iptali geçti. Bir Firebase uyarısı görüldü, konsol hatası yoktu. Canlı Firestore testi yapılmadı.
+
 ### 2026-12-23 | Sipariş tamamlama arayüzü, Aşama 6B.6.4
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Sepetten mevcut sipariş API’sine geçişi, ürün inceleme ve simülasyon onayını geliştir.

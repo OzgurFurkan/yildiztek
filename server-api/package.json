@@ -7,7 +7,7 @@
   },
   "scripts": {
     "start": "node index.ts",
-    "test": "node --test api.test.ts orders.test.ts",
+    "test": "node --test api.test.ts orders.test.ts addresses.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -28,6 +28,7 @@
   },
   "imports": {
     "#api-app": "./app.ts",
+    "#api-addresses": "./addresses.ts",
     "#api-auth": "./auth.ts",
     "#api-admin": "./firebaseAdmin.ts",
     "#api-orders": "./orders.ts",
