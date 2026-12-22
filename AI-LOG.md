@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-22 | Firebase Web ve Nuxt Auth entegrasyonu, Aşama 6A.2
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Firebase Web ayarlarını Nuxt public runtime config üzerinden al ve Auth nesnesini istemcide tür güvenli şekilde sun.
+- **Çıktı değerlendirmesi:** `plugins/firebase.client.ts` yalnızca dört alan da doluysa modüler SDK'yı yükler. Varsayılan uygulamayı yeniden kullanır. SSR sırasında, eksik ayarlarda veya başlatma hatasında `$firebaseAuth` tanımsız kalır.
+- **Yapılan düzeltmeler:** `nuxt.config.ts` içinde `public.firebase` tanımlandı. `.env.example` dosyasına dört boş değişken eklendi. Git gerçek ortam dosyalarını izlemiyor. Store, ekran, Express, Firestore ve Analytics kapsam dışında kaldı.
+- **Test/doğrulama sonuçları:** Typecheck, production build ve `git diff --check` geçti. İzole testte eksik ve boş alanlar ile tekrar başlatmada aynı Auth nesnesinin kullanımı doğrulandı. Yerel üretim sunucusunda /, /sepet ve /arama SSR istekleri HTTP 200 döndürdü. Gerçek Firebase hesabıyla oturum testi yapılmadı.
+
 ### 2026-12-22 | Firebase SDK sürümünün Node.js 22 ile uyumlu hâle getirilmesi, Aşama 6A.1
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Firebase 13.5.1 alt bağımlılıklarının Node.js >=24.12.0 gereksinimi nedeniyle SDK sürümünü 12.19.0 olarak sabitle.
