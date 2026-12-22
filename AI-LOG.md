@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-22 | Cloud Firestore ve Nuxt entegrasyonu, Aşama 6B.1
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Mevcut Firebase 12.19.0 ile Firestore istemcisini veri işlemi yapmadan Nuxt uygulamasına sun.
+- **Çıktı değerlendirmesi:** Auth ve getFirestore aynı varsayılan Firebase App nesnesini kullanıyor. İstemci eklentisi Firestore nesnesini isteğe bağlı, tipli `$firestore` alanı üzerinden sunuyor. SSR sırasında veya eksik yapılandırmada alan tanımsız kalıyor.
+- **Yapılan düzeltmeler:** İki hizmetin başlatma hataları ayrı ele alındı. Paketler, store'lar, Express API, katalog ve güvenlik kuralları değiştirilmedi.
+- **Test/doğrulama sonuçları:** Typecheck, production build, git diff --check ve 17 eksik yapılandırma senaryosu geçti. Chrome'da / ve /giris üzerinde Firestore nesnesi, Auth ile aynı uygulamayı kullandığı ve oturum kontrolünün tamamlandığı doğrulandı. Firestore ağ isteği gözlenmedi. Veritabanı erişimi sınanmadı, koleksiyon oluşturulmadı ve deploy yapılmadı.
+
 ### 2026-12-22 | Pinia DevTools oturum işlemleri güvenlik düzeltmesi
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Giriş ve kayıt sırasında şifrelerin Pinia action geçmişine taşınmasını önle.
