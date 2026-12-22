@@ -27,6 +27,11 @@ service cloud.firestore {
       allow update: if isOwner() && validProfile()
         && request.resource.data.createdAt == resource.data.createdAt;
 
+      match /orders/{orderId} {
+        allow get, list: if isOwner();
+        allow create, update, delete: if false;
+      }
+
       match /cart/{productId} {
         function validCartItem() {
           let data = request.resource.data;

@@ -11,16 +11,25 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "cors": "^2.8.5",
     "express": "^5.1.0",
-    "cors": "^2.8.5"
+    "firebase-admin": "14.7.0"
+  },
+  "overrides": {
+    "firebase-admin": {
+      "@firebase/database-compat": "2.1.7",
+      "@firebase/database-types": "1.0.22"
+    }
   },
   "devDependencies": {
-    "@types/express": "^5.0.0",
     "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
     "@types/node": "^22.18.0"
   },
   "imports": {
     "#api-app": "./app.ts",
+    "#api-auth": "./auth.ts",
+    "#api-admin": "./firebaseAdmin.ts",
     "#api-products": "./products.ts"
   }
 }

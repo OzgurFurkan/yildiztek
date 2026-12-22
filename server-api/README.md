@@ -6,6 +6,25 @@ Sunucu yalnızca yerel makinede http://127.0.0.1:3001 adresini dinler. Projenin 
 
 Depo kökünde ilk kurulumda `npm --prefix server-api ci`, ardından `npm run api` çalıştırın. Sunucuyu durdurmak için Ctrl+C kullanın.
 
+## Firebase kimlik doğrulaması
+
+Katalog herkese açıktır. `GET /api/auth/me` isteği `Authorization: Bearer <Firebase ID token>` bekler ve yalnızca doğrulanmış UID'yi `data.uid` alanında döndürür. Eksik, geçersiz, süresi dolmuş veya iptal edilmiş oturumlarda 401, doğrulama hizmeti kullanılamadığında 503 döner. Tokenları URL'ye, dosyalara veya loglara yazmayın.
+
+### Yerel ADC kurulumu
+
+Google Cloud CLI ile yetkili bir geliştirme hizmet hesabı üzerinden [yerel ADC](https://cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) kullanabilirsiniz. Geliştiricinin ilgili hesapta Service Account Token Creator yetkisine, hizmet hesabının iptal kontrolü için Firebase Auth kullanıcılarını okuma iznine ihtiyacı vardır. IAM Service Account Credentials API etkin olmalıdır.
+
+PowerShell'de aşağıdaki yer tutucuları değiştirin. Önceden çalışan API'yi durdurup proje kökünden aynı terminalde yeniden başlatın.
+
+```powershell
+gcloud auth login
+gcloud auth application-default login --impersonate-service-account="HIZMET_HESABI_EPOSTASI"
+$env:GOOGLE_CLOUD_PROJECT = "FIREBASE_PROJE_KIMLIGI"
+npm.cmd run api
+```
+
+Proje kimliği web uygulamasının Firebase projesiyle eşleşmelidir. ADC'yi proje dizini dışında tutun. Nuxt public yapılandırmasına eklemeyin. Admin SDK ilk korumalı istekte başlar. Sunucu gerçek ID token doğrulaması için Auth Emulator yapılandırmasını kabul etmez.
+
 ## İstekler
 
 | GET yolu | İçerik |

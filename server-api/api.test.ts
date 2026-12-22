@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
+import express from 'express'
+import { createAuthMiddleware } from '#api-auth'
 import { createRequire } from 'node:module'
 import { once } from 'node:events'
 import { after, before, test } from 'node:test'
@@ -20,6 +23,55 @@ before(async () => {
 })
 
 after(() => { server.close() })
+
+test('korumalı endpoint eksik veya hatalı Authorization başlığını reddeder', async () => {
+  for (const value of ['', 'Basic invalid', 'Bearer', 'Bearer malformed']) {
+    const headers = new Headers()
+    if (value) headers.set('Authorization', value)
+    const response = await fetch(base + '/auth/me?uid=untrusted', { headers })
+    assert.equal(response.status, 401)
+    assert.equal(response.headers.get('www-authenticate'), 'Bearer')
+    assert.equal(response.headers.get('cache-control'), 'no-store')
+    assert.deepEqual(await response.json(), {
+      error: { code: 'UNAUTHORIZED', message: 'Geçerli bir oturum gerekiyor.' },
+    })
+  }
+})
+
+test('middleware yalnızca doğrulanmış UID kullanır ve SDK ayrıntılarını gizler', async (t) => {
+  const fixture = express()
+  const sample = Array.from({ length: 3 }, () => randomUUID()).join('.')
+  let failure = ''
+  const authenticate = createAuthMiddleware(async (value) => {
+    if (value !== sample) throw new Error('Unexpected input')
+    if (failure) throw { code: failure, message: sample }
+    return 'verified-user'
+  })
+  fixture.get('/protected', authenticate, (_req, res) => {
+    res.json({ uid: res.locals.uid })
+  })
+  const listener = fixture.listen(0, '127.0.0.1')
+  t.after(() => { listener.close() })
+  if (!listener.listening) await once(listener, 'listening')
+  const address = listener.address()
+  assert(address && typeof address !== 'string')
+  const request = () => fetch(`http://127.0.0.1:${address.port}/protected?uid=untrusted`, {
+    headers: { Authorization: `Bearer ${sample}`, 'X-User-Id': 'untrusted' },
+  })
+  const ok = await request()
+  assert.equal(ok.status, 200)
+  assert.deepEqual(await ok.json(), { uid: 'verified-user' })
+  for (const code of [
+    'auth/invalid-id-token', 'auth/argument-error', 'auth/id-token-expired',
+    'auth/id-token-revoked', 'auth/user-disabled', 'auth/user-not-found', 'app/invalid-credential',
+  ]) {
+    failure = code
+    const denied = await request()
+    assert.equal(denied.status, code === 'app/invalid-credential' ? 503 : 401)
+    const body = await denied.text()
+    assert(!body.includes(sample) && !body.includes('verified-user') && !body.includes(code))
+  }
+})
 
 async function check(path: string, expected: unknown): Promise<void> {
   const response = await fetch(base + path)

@@ -13,6 +13,28 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-23 | Gerçek ADC doğrulaması, Aşama 6B.6.2
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Gerçek oturum sonucunu kaydet, geçersiz JWT kontrolünü tekrarla ve geçici test sayfasını kaldır.
+- **Çıktı değerlendirmesi:** Kullanıcı, yeniden başlatılan Express API ile gerçek Firebase oturumunda GET /api/auth/me için HTTP 200 ve “Kimlik doğrulandı” sonucunu gördüğünü bildirdi.
+- **Yapılan düzeltmeler:** Başarılı API kontrollerinin ardından geçici pages/adc-test.vue kaldırıldı.
+- **Test/doğrulama sonuçları:** Yeni Express sürecinde geçersiz JWT ve eksik token ayrı ayrı 401, GET /api/products 200 döndürdü. Önceki 503 tekrarlanmadı. 14/14 API testi, Express ve Nuxt typecheck ile production build geçti.
+
+### 2026-12-22 | Express ve Firebase Admin SDK kimlik doğrulaması, Aşama 6B.6.2
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Express için sunucuya özel ADC başlatma, tekrar kullanılabilir ID token doğrulaması ve korumalı test rotası ekle.
+- **Çıktı değerlendirmesi:** Yalnızca server-api içinde firebase-admin 14.7.0 kuruldu. Express 5.3.0 korundu. Node.js 22 desteği için Admin SDK'nın izin verdiği database-compat 2.1.7 ve database-types 1.0.22 sürümleri sabitlendi.
+- **Yapılan düzeltmeler:** İlk korumalı istekte Admin SDK başlatılır. Token ve iptal durumu doğrulandıktan sonra yalnızca UID res.locals üzerinden aktarılır. GET /api/auth/me ve yerel ADC yönergeleri eklendi. Gerçek anahtar veya hesap kullanılmadı. Sipariş API'si eklenmedi.
+- **Test/doğrulama sonuçları:** Express ve Nuxt typecheck, production build, ilgili Oxlint ve git diff --check geçti. Sandbox'ın localhost engeli nedeniyle sunucu testleri ek izinle çalıştırıldı. 14/14 geçti. Middleware testleri geçerli, geçersiz, süresi dolmuş, iptal edilmiş ve devre dışı kullanıcı senaryolarında doğrulayıcı taklidi kullandı. Yerel API'de kimliksiz /api/auth/me 401, /api/products 200 döndürdü. Canlı ADC ve gerçek kullanıcı doğrulaması yapılmadı.
+
+### 2026-12-22 | Sipariş modeli ve güvenlik altyapısı, Aşama 6B.6.1
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Kullanıcıya özel, istemciden salt okunur sipariş modeli oluştur ve sunucu entegrasyonunu planla.
+- **Çıktı değerlendirmesi:** users/{uid}/orders/{orderId} yolunda sipariş kimliği belge adıdır. En az bir ürün satırı, sipariş anındaki ürün adı ve kuruş cinsinden birim fiyat, 1–99 adet, TRY toplamı, sunucu zamanı, durum ve yalnızca simülasyon ödeme modu tanımlandı.
+- **Yapılan düzeltmeler:** types/order.ts eklendi. firestore.rules içinde siparişleri yalnızca sahibi okuyup listeleyebilir. İstemci yazmaları kapatıldı. Profil ve sepet kurallarına dokunulmadı.
+- **Sonraki entegrasyon planı:** Express tarafında firebase-admin ile ID token doğrulanıp UID çıkarılacak. POST /api/orders isteği için her sipariş denemesine özgü sabit bir UUID kullanılacak. Transaction önce aynı UID ve UUID altında mevcut siparişi kontrol edecek. Aynı ürün ve adetler için mevcut sonucu döndürecek, farklı içerikte 409 verecek. Yeni istekte sunucu sepeti doğrulayacak, adları ve fiyatları katalogdan alacak, kuruş toplamını hesaplayacak. Simülasyon başarılıysa sipariş oluşturma ve doğrulanan sepet satırlarının silinmesi tek transaction içinde gerçekleşecek.
+- **Test/doğrulama sonuçları:** Typecheck, production build, sipariş tipi Oxlint ve git diff --check geçti. Statik karşılaştırmada önceki kuralların tamamı korundu. Katalogdaki 100 fiyat kuruşa kayıpsız çevrildi. Emulator bulunmadığı için erişim senaryoları Firebase motorunda sınanmadı. Paket kurulmadı, arayüz veya sunucu işlemi eklenmedi, kart bilgisi toplanmadı ve deploy yapılmadı.
+
 ### 2026-12-22 | Pinia ve Firestore sepet senkronizasyonu, Aşama 6B.5.2
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Misafir ve hesap sepetlerini ayır, üye sepetini canlı dinle ve ürün bazlı işlemleri güvenli biçimde eşitle.

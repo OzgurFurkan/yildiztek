@@ -1,5 +1,6 @@
 import express, { type NextFunction, type Request, type Response } from 'express'
 import cors from 'cors'
+import { requireAuth, type AuthLocals } from '#api-auth'
 import categories from './data/categories.json' with { type: 'json' }
 import products from './data/products.json' with { type: 'json' }
 import brands from './data/brands.json' with { type: 'json' }
@@ -25,6 +26,10 @@ app.use(cors({
   origin: ['http://localhost:3000', 'http://127.0.0.1:3000'],
   methods: ['GET', 'HEAD'],
 }))
+
+app.get('/api/auth/me', requireAuth, (_req, res: Response<{ data: AuthLocals }, AuthLocals>) => {
+  res.json({ data: { uid: res.locals.uid } })
+})
 
 app.get('/api/products', (req, res: Response<ProductPage>) => {
   res.json(listProducts(req.query))
