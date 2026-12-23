@@ -1,8 +1,9 @@
 import type { RequestHandler, Response } from 'express'
-import { verifyFirebaseUid } from '#api-admin'
+import { hasCurrentAdminClaim, verifyFirebaseIdentity } from '#api-admin'
 
 export interface AuthLocals {
   uid: string
+  admin?: boolean
 }
 
 const rejectedCodes = new Set([
@@ -22,7 +23,7 @@ function unauthorized(res: Response): void {
 }
 
 export function createAuthMiddleware(
-  verify: (token: string) => Promise<string>,
+  verify: (token: string) => Promise<string | AuthLocals>,
 ): RequestHandler {
   return async (req, res, next) => {
     res.set('Cache-Control', 'no-store')
@@ -33,9 +34,11 @@ export function createAuthMiddleware(
     if (!token) return unauthorized(res)
 
     try {
-      const uid = await verify(token)
+      const identity = await verify(token)
+      const uid = typeof identity === 'string' ? identity : identity.uid
       if (!uid) return unauthorized(res)
       res.locals.uid = uid
+      res.locals.admin = typeof identity !== 'string' && identity.admin === true
     } catch (cause) {
       // Firebase errors may contain credential details. Expose only fixed responses.
       const code = cause && typeof cause === 'object' && 'code' in cause ? cause.code : null
@@ -49,4 +52,26 @@ export function createAuthMiddleware(
   }
 }
 
-export const requireAuth = createAuthMiddleware(verifyFirebaseUid)
+export const requireAuth = createAuthMiddleware(verifyFirebaseIdentity)
+
+export function createAdminMiddleware(check: (uid: string) => Promise<boolean>): RequestHandler {
+  return async (_req, res, next) => {
+    const { uid, admin }: Partial<AuthLocals> = res.locals
+    if (!uid) return unauthorized(res)
+    try {
+      // A previously issued token can still carry a removed role.
+      if (admin !== true || !(await check(uid))) {
+        res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Yönetici yetkisi gerekli.' } })
+        return
+      }
+    } catch {
+      res.status(503).json({
+        error: { code: 'AUTH_UNAVAILABLE', message: 'Yetki doğrulanamadı.' },
+      })
+      return
+    }
+    next()
+  }
+}
+
+export const requireAdmin = createAdminMiddleware(hasCurrentAdminClaim)

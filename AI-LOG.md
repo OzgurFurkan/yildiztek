@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-23 | Yönetici yetkilendirmesi ve panel, Aşama 7.1–7.2
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Firebase custom claims ile yönetici erişimini koru, yerel rol scripti ve responsive genel bakış ekranı oluştur.
+- **Çıktı değerlendirmesi:** Express /api/admin altında doğrulanmış token ve güncel Firebase hesap kaydında admin alanının true olmasını şart koşuyor. /admin için SSR yalnızca kontrol ekranını sunuyor. Pinia, istemci oturumunda sunucu onayından sonra paneli ve menü bağlantısını gösteriyor.
+- **Yapılan düzeltmeler:** Yetki kaldırıldığında eski token tek başına erişim sağlamıyor. Yerel adminRole.ts açık proje seçimi ve etkileşimli onay istiyor, diğer claim alanlarını koruyor. Script çalıştırılmadı ve hiçbir hesap değiştirilmedi. Ürün, stok ve sipariş modülleri kapalı.
+- **Test/doğrulama sonuçları:** Express ve Nuxt typecheck, 28/28 API testi, değişen kaynaklarda Oxlint, Vue ESLint ve production build geçti. Nuxt kilidi nedeniyle geçici kaynak kopyası kullanıldı. Edge 375 ve 1280 pikselde kurgusal oturum ve API ile misafir, normal kullanıcı, eski yetki, hata sonrası tekrar deneme, admin bağlantısı, yerleşim ve çıkış sınandı. Canlı rol atama ve Firebase deploy yapılmadı.
+
 ### 2026-12-23 | Firebase ve sipariş entegrasyonu kapanışı, Aşama 6B.6.8
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** 66e9fd3 üzerinde oturum, profil, adres, kalıcı sepet, checkout ve sipariş geçmişini kontrol et. 503 düzeltmesini ve canlı doğrulamayı kaydet.

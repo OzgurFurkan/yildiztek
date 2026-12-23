@@ -42,9 +42,56 @@ export const useAuthStore = defineStore('auth', () => {
   const isLoading = ref(false)
   const isInitialized = ref(false)
   const error = ref<string | null>(null)
+  const adminStatus = ref<'checking' | 'allowed' | 'denied' | 'error'>('denied')
+  const adminEndpoint = useRuntimeConfig().public.apiBase.replace(/\/$/, '') + '/admin/me'
+  let adminCheck: AbortController | undefined
+
+  async function checkAdmin() {
+    adminCheck?.abort()
+    const current = nuxtApp.$firebaseAuth?.currentUser
+    if (!current || current.uid !== user.value?.uid) {
+      adminStatus.value = 'denied'
+      return
+    }
+    const controller = new AbortController()
+    adminCheck = controller
+    adminStatus.value = 'checking'
+    try {
+      const result = await current.getIdTokenResult()
+      if (controller.signal.aborted) return
+      if (result.claims.admin !== true) {
+        adminStatus.value = 'denied'
+        return
+      }
+      const response = await fetch(adminEndpoint, {
+        headers: { Authorization: 'Bearer ' + result.token },
+        cache: 'no-store',
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]),
+      })
+      const body: unknown = response.ok ? await response.json() : null
+      if (controller.signal.aborted || current.uid !== user.value?.uid) return
+      if (response.status === 401 || response.status === 403) {
+        adminStatus.value = 'denied'
+      } else if (
+        body && typeof body === 'object' && 'data' in body && body.data &&
+        typeof body.data === 'object' && 'uid' in body.data && body.data.uid === current.uid &&
+        'admin' in body.data && body.data.admin === true
+      ) {
+        adminStatus.value = 'allowed'
+      } else {
+        adminStatus.value = 'error'
+      }
+    } catch {
+      if (!controller.signal.aborted) adminStatus.value = 'error'
+    }
+  }
+
   let unsubscribe: Unsubscribe | undefined
 
-  onScopeDispose(() => unsubscribe?.())
+  onScopeDispose(() => {
+    unsubscribe?.()
+    adminCheck?.abort()
+  })
 
   async function initialize(): Promise<void> {
     if (!import.meta.client || isInitialized.value || isLoading.value || unsubscribe) return
@@ -57,9 +104,10 @@ export const useAuthStore = defineStore('auth', () => {
 
     isLoading.value = true
     try {
-      const { onAuthStateChanged } = await import('firebase/auth')
-      unsubscribe = onAuthStateChanged(auth, (current) => {
+      const { onIdTokenChanged } = await import('firebase/auth')
+      unsubscribe = onIdTokenChanged(auth, (current) => {
         user.value = current ? { uid: current.uid, email: current.email } : null
+        void checkAdmin()
         if (!isInitialized.value) {
           isInitialized.value = true
           isLoading.value = false
@@ -104,6 +152,8 @@ export const useAuthStore = defineStore('auth', () => {
   return {
     user,
     isAuthenticated,
+    adminStatus,
+    checkAdmin,
     isLoading,
     isInitialized,
     error,

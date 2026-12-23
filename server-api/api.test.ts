@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import express from 'express'
-import { createAuthMiddleware } from '#api-auth'
+import { createAdminMiddleware, createAuthMiddleware } from '#api-auth'
 import { createRequire } from 'node:module'
 import { once } from 'node:events'
 import { after, before, test } from 'node:test'
@@ -276,4 +276,44 @@ test('monitörlerde marka, arama, fiyat ve sayfalama birlikte çalışır', asyn
     data: products.filter((row) => ['dell-p2725h', 'dell-s2722qc'].includes(row.id)),
     pagination: { page: 1, limit: 2, total: 4, totalPages: 2 },
   })
+})
+
+test('admin erişimi doğrulanmış token ve güncel hesap yetkisini birlikte gerektirir', async (t) => {
+  assert.equal((await fetch(base + '/admin/me?admin=true')).status, 401)
+  assert.equal((await fetch(base + '/admin/other', { method: 'POST' })).status, 401)
+  const fixture = express()
+  let claim: unknown
+  let active = false
+  let unavailable = false
+  let checks = 0
+  const session = createAuthMiddleware(async () => ({ uid: 'owner', admin: claim === true }))
+  const guard = createAdminMiddleware(async (uid) => {
+    checks++
+    assert.equal(uid, 'owner')
+    if (unavailable) throw new Error('private')
+    return active
+  })
+  fixture.use('/admin', session, guard)
+  fixture.get('/admin/me', (_req, res) => res.json({ uid: res.locals.uid }))
+  const listener = fixture.listen(0, '127.0.0.1')
+  t.after(() => { listener.close() })
+  if (!listener.listening) await once(listener, 'listening')
+  const address = listener.address()
+  assert(address && typeof address !== 'string')
+  const request = () => fetch('http://127.0.0.1:' + address.port + '/admin/me?admin=true', {
+    headers: { Authorization: 'Bearer test.local.fixture', 'X-Admin': 'true', 'X-User-Id': 'fake' },
+  })
+  for (claim of [undefined, false, 'true', 1]) assert.equal((await request()).status, 403)
+  assert.equal(checks, 0)
+  claim = true
+  assert.equal((await request()).status, 403)
+  active = true
+  const allowed = await request()
+  assert.equal(allowed.status, 200)
+  assert.equal(allowed.headers.get('cache-control'), 'no-store')
+  assert.deepEqual(await allowed.json(), { uid: 'owner' })
+  unavailable = true
+  const failure = await request()
+  assert.equal(failure.status, 503)
+  assert(!(await failure.text()).includes('private'))
 })

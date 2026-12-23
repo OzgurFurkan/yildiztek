@@ -18,7 +18,12 @@ export function getAdminApp(): App {
   return adminApp
 }
 
-export async function verifyFirebaseUid(idToken: string): Promise<string> {
+export async function verifyFirebaseIdentity(idToken: string) {
   const decoded = await getAuth(getAdminApp()).verifyIdToken(idToken, true)
-  return decoded.uid
+  return { uid: decoded.uid, admin: decoded.admin === true }
+}
+
+export async function hasCurrentAdminClaim(uid: string): Promise<boolean> {
+  const account = await getAuth(getAdminApp()).getUser(uid)
+  return !account.disabled && account.customClaims?.admin === true
 }
