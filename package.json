@@ -7,6 +7,7 @@
     "api": "node server-api/index.ts",
     "dev": "nuxt dev --dotenv .env.local",
     "build": "nuxt build --dotenv .env.local",
+    "generate": "nuxt generate --dotenv .env.local",
     "preview": "nuxt preview --dotenv .env.local",
     "typecheck": "nuxt typecheck --dotenv .env.local",
     "lint": "run-s \"lint:*\"",

@@ -13,6 +13,14 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-23 | 9.2 Akademik mimari ve rota gereksinimleri
+
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Mevcut parçaları atomlara ayır, bilgi ve katalog sayfaları, rota korumaları, rendering kuralları, SEO, sayfalama ve hata ekranlarını tamamla.
+- **Çıktı değerlendirmesi:** a44f7a1 bazında test ekranı hariç sayfa 12 → 22, atom 0 → 15, molekül 12 → 13, organizma 12 → 13, template 11 → 14, composable 11 → 13, middleware 0 → 3, dinamik rota 3 → 5. Pinia store sayısı 2 olarak kaldı. Her atomun kullanım yeri doğrulandı.
+- **Yapılan düzeltmeler:** 6 bilgi sayfası, footer, API tabanlı marka ve kampanya listeleri ve detayları, auth/guest/admin denetimleri, sayfalama, SEO ve ortak hata ekranı eklendi. Güncel içerik ve giriş/kayıt için 10 SSR, bilgi içerikleri için 6 SSG, oturum veya cihaz durumuna bağlı 6 CSR sayfası tanımlandı. Tam uygulama Nuxt sunucusu ile çalışır. Kategori markalarını korumak için filtresiz sonuçlar 100 ürünlük mevcut API sınırı içinde yerelde sayfalanır. Filtreli, arama, marka ve kampanya sonuçları API üzerinden sayfalanır.
+- **Test/doğrulama sonuçları:** Yalıtılmış kopyada Nuxt ve API typecheck, 34/34 API testi, Oxlint ve production build geçti. İlk generate çalışmasında yığın taşması görüldü. Önceki build çıktısı gizli geçici dizine alındıktan sonra generate geçti. Altı statik içerik, SEO, 200 ve 404 yedek dosyaları doğrulandı. Özel sayfalara ait statik HTML yok. Geçici ortamda PrimeUI lisansı tanımsızdı ve build sırasında cache-driver çözümleme uyarısı görüldü. SSR 16 marka ve 4 kampanya, 404/503, Edge 375/1280 px sayfalama, filtreler, footer, kurgusal oturumla rol denetimi ve sipariş yönetimi, stok eşikleri, misafir checkout yönlendirmesi, parola görünürlüğü ve sepet kalıcılığı doğrulandı. Canlı Firebase veya gerçek sipariş işlemi yapılmadı.
+
 ### 2026-12-23 | 7.5 kapanışı ve 8. bölüm katalog ve arayüz düzeltmeleri
 
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.

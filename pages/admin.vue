@@ -5,13 +5,13 @@ import Button from 'primevue/button'
 import AdminTemplate from '~/components/templates/AdminTemplate.vue'
 import { useAuthStore } from '~/stores/auth'
 
+definePageMeta({ middleware: 'admin' })
 defineOptions({ name: 'AdminPage' })
 useHead({ title: 'Yönetim Paneli | Yıldıztek', meta: [{ name: 'robots', content: 'noindex' }] })
 const auth = useAuthStore()
 const mounted = ref(false)
 
 onMounted(() => {
-  if (auth.user && auth.adminStatus !== 'checking') void auth.checkAdmin()
   mounted.value = true
   watch(
     () => auth.isInitialized && !auth.user,

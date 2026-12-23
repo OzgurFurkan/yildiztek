@@ -5,12 +5,6 @@ import { orderLabels } from '~/types/order'
 import OrderProgress from '~/components/molecules/OrderProgress.vue'
 
 const { filtered, detail, search, status, actions, busy, error, load } = useAdminOrders()
-const money = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' })
-const date = new Intl.DateTimeFormat('tr-TR', {
-  dateStyle: 'medium',
-  timeStyle: 'medium',
-  timeZone: 'Europe/Istanbul',
-})
 const addresses = { deliveryAddress: 'Teslimat adresi', billingAddress: 'Fatura adresi' }
 function confirmCancel() {
   return window.confirm('Sipariş iptal edilsin mi? Bu işlem geri alınamaz.')
@@ -37,8 +31,8 @@ function confirmCancel() {
         @click="load(detail ?? undefined)"
       />
     </header>
-    <p v-if="error" role="alert">{{ error }}</p>
-    <p v-if="busy" role="status">Sipariş bilgileri güncelleniyor…</p>
+    <AtomsErrorMessage v-if="error">{{ error }}</AtomsErrorMessage>
+    <AtomsStatusMessage v-if="busy">Sipariş bilgileri güncelleniyor…</AtomsStatusMessage>
     <template v-if="!detail">
       <div class="filters">
         <input
@@ -61,8 +55,8 @@ function confirmCancel() {
       :key="order.customerUid + '/' + order.orderId"
     >
       <header>
-        <time :datetime="order.createdAt">{{ date.format(new Date(order.createdAt)) }}</time>
-        <strong>{{ money.format(order.totalAmountKurus / 100) }}</strong>
+        <AtomsOrderTime :value="order.createdAt" precise />
+        <strong><AtomsOrderAmount :kurus="order.totalAmountKurus" /></strong>
       </header>
       <h3>Sipariş no · {{ order.orderId }}</h3>
       <p>Müşteri · {{ order.customerName || order.customerUid }}</p>
@@ -71,7 +65,7 @@ function confirmCancel() {
       <ul>
         <li v-for="item in order.items" :key="item.productId">
           {{ item.productName }} · {{ item.quantity }} adet ×
-          {{ money.format(item.unitPriceKurus / 100) }}
+          <AtomsOrderAmount :kurus="item.unitPriceKurus" />
         </li>
       </ul>
       <Button
@@ -113,7 +107,7 @@ function confirmCancel() {
         <h3>Durum geçmişi</h3>
         <p v-if="!order.history?.length">Henüz durum değişikliği yok.</p>
         <p v-for="event in order.history" :key="event.to">
-          {{ date.format(new Date(event.at)) }} · {{ orderLabels[event.from] }} →
+          <AtomsOrderTime precise :value="event.at" /> · {{ orderLabels[event.from] }} →
           {{ orderLabels[event.to] }}
           <small>Yönetici · {{ event.adminUid }}</small>
         </p>

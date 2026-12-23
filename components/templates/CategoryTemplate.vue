@@ -16,11 +16,15 @@ const ranges: Record<ProductPriceFilter, { minPrice?: number; maxPrice?: number 
   'over-25000': { minPrice: 25000.01 },
 }
 
+// The unfiltered catalog also supplies every brand. Reuse that response for local pages.
+const page = ref(1)
+const pageSize = 8
+const unfiltered = computed(() => filterState.value.brand === 'all' && filterState.value.price === 'all')
 const query = computed(() => {
   const { brand, price, sort } = filterState.value
   return {
-    page: 1,
-    limit: 100,
+    page: unfiltered.value ? 1 : page.value,
+    limit: unfiltered.value ? 100 : pageSize,
     ...(brand === 'all' ? {} : { brand }),
     ...ranges[price],
     sort,
@@ -34,6 +38,16 @@ const { data: result, status, error, refresh } = await useApiFetch<PaginatedResp
 )
 
 if (import.meta.server && error.value) setResponseStatus(503)
+
+const visibleProducts = computed(() => {
+  const rows = result.value?.data ?? []
+  const start = (page.value - 1) * pageSize
+  return unfiltered.value ? rows.slice(start, start + pageSize) : rows
+})
+function selectPage(next: number) {
+  page.value = next
+  if (!unfiltered.value) void refresh()
+}
 
 const availableBrands = ref<string[]>([])
 watch(
@@ -52,11 +66,13 @@ function applyFilters(filters: ProductFilterState): void {
   const { brand, price, sort } = filterState.value
   if (brand === filters.brand && price === filters.price && sort === filters.sort) return
 
+  page.value = 1
   filterState.value = filters
   void refresh()
 }
 
 function resetFilters(): void {
+  page.value = 1
   applyFilters(defaults)
 }
 </script>
@@ -65,9 +81,9 @@ function resetFilters(): void {
   <div class="category-container">
     <nav class="breadcrumbs" aria-label="İçerik yolu">
       <NuxtLink to="/">Ana Sayfa</NuxtLink>
-      <i class="pi pi-angle-right" aria-hidden="true"></i>
+      <AtomsBreadcrumbSeparator />
       <span>Kategoriler</span>
-      <i class="pi pi-angle-right" aria-hidden="true"></i>
+      <AtomsBreadcrumbSeparator />
       <span aria-current="page">{{ category.name }}</span>
     </nav>
 
@@ -108,7 +124,11 @@ function resetFilters(): void {
         <p>{{ error?.data ? 'Sunucu isteği tamamlayamadı.' : 'Katalog hizmetine bağlanılamadı.' }}</p>
         <button type="button" @click="refresh()">Tekrar dene</button>
       </div>
-      <ProductGrid v-else-if="result?.data.length" :products="result.data" />
+      <template v-else-if="result?.data.length">
+        <ProductGrid :products="visibleProducts" />
+        <MoleculesCatalogPagination v-if="status === 'success'" :page="page"
+          :pages="Math.ceil(result.pagination.total / pageSize)" @select="selectPage" />
+      </template>
 
       <div v-else-if="status === 'success'" class="empty-state" role="status">
         <i class="pi pi-search" aria-hidden="true"></i>

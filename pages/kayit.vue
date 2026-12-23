@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import AuthTemplate from '~/components/templates/AuthTemplate.vue'
 
+definePageMeta({ middleware: 'guest' })
 defineOptions({ name: 'RegisterPage' })
-useHead({ title: 'Kayıt Ol | Yıldıztek' })
+usePageSeo('Kayıt Ol', 'Yıldıztek hesabı oluştur, sepetini kaydet ve siparişlerini takip et.')
 </script>
 
 <template>

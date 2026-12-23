@@ -20,6 +20,7 @@ function clearGreeting(): void {
   name.value = ''
   greeting.value = ''
 }
+useSeoMeta({ title: 'Bileşen testi | Yıldıztek', robots: 'noindex' })
 </script>
 
 <template>

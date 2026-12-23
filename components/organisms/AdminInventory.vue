@@ -47,7 +47,7 @@ const {
         <option>Tanımsız</option>
       </select>
     </div>
-    <p v-if="error" role="alert">{{ error }}</p>
+    <AtomsErrorMessage v-if="error">{{ error }}</AtomsErrorMessage>
     <p role="status">{{ busy ? 'İşlem sürüyor…' : message || filtered.length + ' ürün' }}</p>
     <article v-for="p in filtered" :key="p.id">
       <div class="art">

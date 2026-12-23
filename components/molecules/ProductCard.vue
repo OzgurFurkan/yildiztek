@@ -13,13 +13,6 @@ const categoryIcon = computed(
   () => catalogCategories.find((category) => category.slug === props.product.categorySlug)?.icon ?? 'pi-sparkles',
 )
 
-function formatPrice(price: number): string {
-  return new Intl.NumberFormat('tr-TR', {
-    style: 'currency',
-    currency: 'TRY',
-    maximumFractionDigits: 0,
-  }).format(price)
-}
 </script>
 
 <template>
@@ -28,7 +21,7 @@ function formatPrice(price: number): string {
       <NuxtLink class="product-visual-link" :to="`/urun/${product.id}`" :aria-label="`${product.name} detaylarını görüntüle`">
         <CampaignArtwork :icon="categoryIcon" index="" variant="category" />
       </NuxtLink>
-      <span class="product-badge">{{ product.badge }}</span>
+      <AtomsProductBadge :label="product.badge" />
       <button class="favorite-button" type="button" :aria-label="`${product.name} favorilere ekle`">
         <i class="pi pi-heart" aria-hidden="true"></i>
       </button>
@@ -37,20 +30,13 @@ function formatPrice(price: number): string {
     <NuxtLink class="product-content-link" :to="`/urun/${product.id}`">
       <div class="product-content">
         <span class="product-brand">{{ product.brand }}</span>
-        <small>{{ stockLabel }}</small>
+        <AtomsStockLabel compact :label="stockLabel" />
         <h3>{{ product.name }}</h3>
         <p class="product-summary">{{ product.summary }}</p>
-        <div
-          class="product-rating"
-          :aria-label="`Demo puan: 5 üzerinden ${product.rating}`"
-        >
-          <i class="pi pi-star-fill" aria-hidden="true"></i>
-          <strong>{{ product.rating.toLocaleString('tr-TR') }}</strong>
-          <span>Demo puan</span>
-        </div>
+        <AtomsRatingScore class="compact" :score="product.rating" />
         <div class="product-price">
-          <span>{{ formatPrice(product.price) }}</span>
-          <del v-if="product.oldPrice">{{ formatPrice(product.oldPrice) }}</del>
+          <AtomsPriceTag :amount="product.price" />
+          <AtomsPriceTag v-if="product.oldPrice" previous :amount="product.oldPrice" />
         </div>
       </div>
     </NuxtLink>
@@ -167,20 +153,6 @@ h3 {
   margin-top: auto;
   color: #766e66;
   font-size: 10px;
-}
-
-.product-rating i {
-  color: #f39b27;
-  font-size: 10px;
-}
-
-.product-rating strong {
-  color: #403b36;
-  font-weight: 700;
-}
-
-.product-rating span {
-  color: #938b83;
 }
 
 .product-price {

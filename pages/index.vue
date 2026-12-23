@@ -13,6 +13,7 @@ function section<T>(response: ApiResponse<T[]> | undefined | null, status: strin
   if (status === 'pending' || status === 'idle') return undefined
   return status === 'success' && Array.isArray(response?.data) ? response.data : null
 }
+usePageSeo('Teknoloji mağazası', 'Telefon, bilgisayar ve ev teknolojilerini keşfet. Yıldıztek eğitim kataloğundaki modelleri karşılaştır.')
 </script>
 
 <template>

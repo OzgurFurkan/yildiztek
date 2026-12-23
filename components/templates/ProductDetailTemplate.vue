@@ -30,13 +30,6 @@ const features = computed(() =>
     .filter(Boolean),
 )
 
-function formatPrice(price: number): string {
-  return new Intl.NumberFormat('tr-TR', {
-    style: 'currency',
-    currency: 'TRY',
-    maximumFractionDigits: 0,
-  }).format(price)
-}
 </script>
 
 <template>
@@ -44,16 +37,16 @@ function formatPrice(price: number): string {
     <div class="product-detail-container">
       <nav class="breadcrumbs" aria-label="İçerik yolu">
         <NuxtLink to="/">Ana Sayfa</NuxtLink>
-        <i class="pi pi-angle-right" aria-hidden="true"></i>
+        <AtomsBreadcrumbSeparator />
         <NuxtLink v-if="category" :to="`/kategori/${category.slug}`">{{ category.name }}</NuxtLink>
         <span v-else>Kategoriler</span>
-        <i class="pi pi-angle-right" aria-hidden="true"></i>
+        <AtomsBreadcrumbSeparator />
         <span aria-current="page">{{ product.name }}</span>
       </nav>
 
       <section class="product-detail" :aria-labelledby="`product-${product.id}`">
         <div class="product-visual" :class="`visual-${product.colorway}`">
-          <span class="product-badge">{{ product.badge }}</span>
+          <AtomsProductBadge :label="product.badge" />
           <CampaignArtwork :icon="category?.icon ?? 'pi-sparkles'" index="ÜRÜN" variant="category" />
         </div>
 
@@ -61,21 +54,14 @@ function formatPrice(price: number): string {
           <p class="product-brand">{{ product.brand }}</p>
           <h1 :id="`product-${product.id}`">{{ product.name }}</h1>
 
-          <div
-            class="product-rating"
-            :aria-label="`Demo puan: 5 üzerinden ${product.rating}, ${product.reviewCount} değerlendirme`"
-          >
-            <i class="pi pi-star-fill" aria-hidden="true"></i>
-            <strong>{{ product.rating.toLocaleString('tr-TR') }}</strong>
-            <span>Demo puan · {{ product.reviewCount }} değerlendirme</span>
-          </div>
+          <AtomsRatingScore :score="product.rating" :count="product.reviewCount" />
 
           <div class="product-price">
-            <span>{{ formatPrice(product.price) }}</span>
-            <del v-if="product.oldPrice">{{ formatPrice(product.oldPrice) }}</del>
+            <AtomsPriceTag :amount="product.price" />
+            <AtomsPriceTag v-if="product.oldPrice" previous :amount="product.oldPrice" />
           </div>
 
-          <p role="status">{{ label(product.id) }}</p>
+          <AtomsStockLabel :label="label(product.id)" />
           <button v-if="failed" type="button" @click="retry">Stoku tekrar kontrol et</button>
           <Button
             class="add-to-cart"
@@ -224,18 +210,6 @@ h1 {
   margin-top: 17px;
   color: #766e66;
   font-size: 12px;
-}
-
-.product-rating i {
-  color: #f39b27;
-}
-
-.product-rating strong {
-  color: #403b36;
-}
-
-.product-rating span {
-  color: #938b83;
 }
 
 .product-price {

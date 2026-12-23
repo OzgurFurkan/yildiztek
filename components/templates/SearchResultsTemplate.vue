@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import ProductGrid from '~/components/organisms/ProductGrid.vue'
+import type { Pagination } from '~/types/api'
 import type { Product } from '~/types/catalog'
 
 defineProps<{
   query: string
   products: Product[]
   total: number
+  pagination?: Pagination
   status: 'idle' | 'pending' | 'success' | 'error'
 }>()
 
-defineEmits<{ retry: [] }>()
+defineEmits<{ retry: []; select: [page: number] }>()
 </script>
 
 <template>
@@ -23,7 +25,7 @@ defineEmits<{ retry: [] }>()
     <section v-if="query && status === 'error'" class="empty-state" role="alert">
       <h2>Arama sonuçları yüklenemedi</h2>
       <p>Katalog hizmetine şu anda ulaşılamıyor.</p>
-      <Button type="button" label="Tekrar dene" @click="$emit('retry')" />
+      <AtomsRetryButton @click="$emit('retry')" />
     </section>
     <ProductGrid v-else-if="query && status === 'success' && products.length" :products="products" />
     <section v-else-if="!query || status === 'success'" class="empty-state">
@@ -31,6 +33,10 @@ defineEmits<{ retry: [] }>()
       <h2>{{ query ? 'Aramanla eşleşen ürün bulunamadı' : 'Ne arıyorsun?' }}</h2>
       <p>{{ query ? 'Yazımı kontrol et veya farklı bir ürün adı ya da marka dene.' : 'Arama alanına bir ürün adı veya marka yaz.' }}</p>
     </section>
+    <MoleculesCatalogPagination
+      v-if="query && status === 'success' && pagination"
+      :page="pagination.page" :pages="pagination.totalPages" @select="$emit('select', $event)"
+    />
   </main>
 </template>
 

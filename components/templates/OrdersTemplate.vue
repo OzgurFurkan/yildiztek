@@ -8,12 +8,6 @@ const props = defineProps({
   orderId: { type: String, required: true },
 })
 const { orders, pending, error, load } = useOrders(props.uid, props.orderId)
-const money = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' })
-const date = new Intl.DateTimeFormat('tr-TR', {
-  dateStyle: 'long',
-  timeStyle: 'short',
-  timeZone: 'Europe/Istanbul',
-})
 const addresses = { deliveryAddress: 'Teslimat adresi', billingAddress: 'Fatura adresi' }
 </script>
 
@@ -23,10 +17,10 @@ const addresses = { deliveryAddress: 'Teslimat adresi', billingAddress: 'Fatura 
     <NuxtLink v-else to="/hesabim">← Hesabım</NuxtLink>
     <h1>{{ orderId ? 'Sipariş detayı' : 'Siparişlerim' }}</h1>
     <Button v-if="!error" label="Yenile" icon="pi pi-refresh" text :disabled="pending" @click="load" />
-    <p v-if="pending" role="status">Sipariş bilgileri yükleniyor…</p>
+    <AtomsStatusMessage v-if="pending">Sipariş bilgileri yükleniyor…</AtomsStatusMessage>
     <section v-else-if="error" role="alert">
       <p>{{ error }}</p>
-      <Button label="Tekrar dene" @click="load" />
+      <AtomsRetryButton @click="load" />
     </section>
     <section v-else-if="!orders.length">
       <h2>Henüz siparişiniz yok</h2>
@@ -36,7 +30,7 @@ const addresses = { deliveryAddress: 'Teslimat adresi', billingAddress: 'Fatura 
       <header>
         <div>
           <h2>Sipariş no · {{ order.orderId }}</h2>
-          <time :datetime="order.createdAt">{{ date.format(new Date(order.createdAt)) }}</time>
+          <AtomsOrderTime :value="order.createdAt" />
         </div>
         <NuxtLink v-if="!orderId" :to="'/hesabim/siparislerim/' + order.orderId"
           >Sipariş detayı →</NuxtLink
@@ -47,9 +41,9 @@ const addresses = { deliveryAddress: 'Teslimat adresi', billingAddress: 'Fatura 
         <li v-for="item in order.items" :key="item.productId">
           <div>
             {{ item.productName }}<br />
-            <small>{{ item.quantity }} adet × {{ money.format(item.unitPriceKurus / 100) }}</small>
+            <small>{{ item.quantity }} adet × <AtomsOrderAmount :kurus="item.unitPriceKurus" /></small>
           </div>
-          <b>{{ money.format((item.quantity * item.unitPriceKurus) / 100) }}</b>
+          <b><AtomsOrderAmount :kurus="(item.quantity * item.unitPriceKurus)" /></b>
         </li>
       </ul>
       <template v-if="orderId">
@@ -71,7 +65,7 @@ const addresses = { deliveryAddress: 'Teslimat adresi', billingAddress: 'Fatura 
         <p v-if="order.paymentMode === 'simulation'">Simülasyon · Gerçek ödeme alınmadı.</p>
       </template>
       <footer>
-        Toplam <strong>{{ money.format(order.totalAmountKurus / 100) }}</strong>
+        Toplam <strong><AtomsOrderAmount :kurus="order.totalAmountKurus" /></strong>
       </footer>
     </article>
   </main>

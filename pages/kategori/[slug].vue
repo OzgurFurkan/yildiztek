@@ -18,6 +18,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
 if (import.meta.server && error.value) {
   setResponseStatus(notFound.value ? 404 : 503)
 }
+usePageSeo(() => data.value?.data.name ?? 'Kategori', () => data.value?.data.description ?? 'Kategori ürünlerini incele.')
 </script>
 
 <template>

@@ -35,19 +35,9 @@ const visible = ref(false)
         spellcheck="false"
         :autocapitalize="autocomplete === 'name' ? 'words' : 'none'"
       />
-      <button
-        v-if="autocomplete.endsWith('-password')"
-        type="button"
-        :aria-label="label + (visible ? ' alanını gizle' : ' alanını göster')"
-        :aria-controls="id"
-        @click="visible = !visible"
-      >
-        <i :class="visible ? 'pi pi-eye-slash' : 'pi pi-eye'" aria-hidden="true" />
-      </button>
+      <AtomsPasswordToggle v-if="autocomplete.endsWith('-password')" v-model="visible" :id="id" :label="label" />
     </div>
-    <small v-if="error || hint" :id="id + '-note'" :class="{ invalid: error }">{{
-      error || hint
-    }}</small>
+    <AtomsFieldNote :id="id" :error="error" :hint="hint" />
   </div>
 </template>
 
@@ -81,22 +71,5 @@ button:focus-visible {
 }
 .control input:focus {
   border-color: var(--yildiztek-orange);
-}
-button {
-  position: absolute;
-  right: 2px;
-  top: 2px;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: transparent;
-  color: var(--yildiztek-nav-text);
-  cursor: pointer;
-}
-small {
-  color: #625b55;
-}
-.invalid {
-  color: #ae2525;
 }
 </style>

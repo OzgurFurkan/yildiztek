@@ -16,11 +16,13 @@ const category = computed(() => {
   const value = route.query.category
   return typeof value === 'string' ? value.trim() || undefined : undefined
 })
+const page = ref(1)
 const params = computed(() => ({
   q: query.value,
   brand: brand.value,
   category: category.value,
-  limit: 100,
+  limit: 12,
+  page: page.value,
 }))
 const { data, status, refresh, clear } = await useApiFetch<PaginatedResponse<Product>>('/products', {
   query: params,
@@ -33,13 +35,19 @@ const { data, status, refresh, clear } = await useApiFetch<PaginatedResponse<Pro
 })
 
 watch([query, brand, category], () => {
+  page.value = 1
   if (query.value) void refresh()
   else clear()
 })
 
+function selectPage(next: number) {
+  page.value = next
+  void refresh()
+}
+
 if (import.meta.server && status.value === 'error') setResponseStatus(503)
 
-useHead({ title: 'Arama sonuçları | Yıldıztek' })
+usePageSeo(() => query.value ? query.value + ' arama sonuçları' : 'Ürün ara', 'Yıldıztek kataloğunda marka ve ürün adına göre ara.')
 </script>
 
 <template>
@@ -48,6 +56,8 @@ useHead({ title: 'Arama sonuçları | Yıldıztek' })
     :products="data?.data ?? []"
     :total="data?.pagination.total ?? 0"
     :status="status"
+    :pagination="data?.pagination"
+    @select="selectPage"
     @retry="refresh()"
   />
 </template>

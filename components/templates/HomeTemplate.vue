@@ -16,21 +16,21 @@ defineEmits<{ retryCategories: []; retryCampaigns: []; retryBanners: [] }>()
     <OrganismsHeroCarousel v-if="campaigns" :campaigns="campaigns" />
     <p v-else-if="campaigns === null" role="alert">
       Kampanyalar yüklenemedi.
-      <Button label="Tekrar dene" @click="$emit('retryCampaigns')" />
+      <AtomsRetryButton @click="$emit('retryCampaigns')" />
     </p>
     <p v-else role="status">Kampanyalar yükleniyor…</p>
 
     <OrganismsCampaignBanners v-if="banners" :banners="banners" />
     <p v-else-if="banners === null" role="alert">
       Fırsatlar yüklenemedi.
-      <Button label="Tekrar dene" @click="$emit('retryBanners')" />
+      <AtomsRetryButton @click="$emit('retryBanners')" />
     </p>
     <p v-else role="status">Fırsatlar yükleniyor…</p>
 
     <OrganismsCampaignGrid v-if="categories" :categories="categories" />
     <p v-else-if="categories === null" role="alert">
       Kategoriler yüklenemedi.
-      <Button label="Tekrar dene" @click="$emit('retryCategories')" />
+      <AtomsRetryButton @click="$emit('retryCategories')" />
     </p>
     <p v-else role="status">Kategoriler yükleniyor…</p>
   </main>

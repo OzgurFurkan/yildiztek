@@ -17,6 +17,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
 if (import.meta.server && error.value) {
   setResponseStatus(notFound.value ? 404 : 503)
 }
+usePageSeo(() => data.value?.data.name ?? 'Ürün', () => data.value?.data.summary ?? 'Ürün özelliklerini incele.')
 </script>
 
 <template>
@@ -30,7 +31,7 @@ if (import.meta.server && error.value) {
     <div v-else role="alert">
       <h1>Ürün bilgileri yüklenemedi</h1>
       <p>Katalog hizmetine şu anda ulaşılamıyor.</p>
-      <Button type="button" label="Tekrar dene" @click="refresh()" />
+      <AtomsRetryButton @click="refresh()" />
     </div>
   </main>
 </template>

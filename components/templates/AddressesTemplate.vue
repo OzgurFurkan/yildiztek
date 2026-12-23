@@ -31,7 +31,7 @@ const {
         @click="edit(null)"
       />
     </header>
-    <p v-if="busy" role="status">{{ ready ? 'İşleminiz sürüyor…' : 'Adresler yükleniyor…' }}</p>
+    <AtomsStatusMessage v-if="busy">{{ ready ? 'İşleminiz sürüyor…' : 'Adresler yükleniyor…' }}</AtomsStatusMessage>
     <p v-else-if="success" role="status">{{ success }}</p>
     <div v-if="error" role="alert">
       {{ error }} <Button label="Listeyi yenile" severity="secondary" @click="load" />
