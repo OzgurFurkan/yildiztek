@@ -13,6 +13,14 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-23 | 7.5 kapanışı ve 8. bölüm katalog ve arayüz düzeltmeleri
+
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Yönetim ve stok akışlarını doğrula, kategoriye özel marka sonuçlarını ve sipariş göstergesini düzelt.
+- **Çıktı değerlendirmesi:** 7. bölümün yerel kapanış kontrolleri geçti. Önceki canlı test kayıtları korundu. Bu turda canlı Firebase verisi değiştirilmedi.
+- **Yapılan düzeltmeler:** Mega Menü seçili kategoriyi marka bağlantısına taşıyor. Arama kategori değişiminde sorguyu yeniliyor. İlk ve güncel aşama dahil ulaşılan adımlar yeşil tikli, bekleyenler gri, iptal kırmızı. Sipariş geçişleri değişmedi.
+- **Test/doğrulama sonuçları:** 34/34 API testi, API ve Nuxt tür kontrolleri, değişen kodda Oxlint ve izole üretim derlemesi geçti. Yerel Firestore taklidinde eşzamanlı iptal, tek stok iadesi ve geri alma doğrulandı. Edge 375 ve 1280 px testlerinde yerel test verileriyle yönetici erişimi, sipariş işlemleri, müşteri göstergeleri, stok eşikleri, sıfır stokta satın alma engeli, ürün bağlantısı ve kategori seçimi kontrol edildi. Apple sonuçları telefon 5, saat 4, kulaklık 2, genel 21. Kontrol edilen ekranlarda yatay taşma görülmedi.
+
 ### 2026-12-23 | Sipariş iptalinden sonra stok görünümünü yenileme, Aşama 7.4
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Firestore üzerinde 19'dan 20'ye dönen stok miktarının yönetim panelinde eski kalmasını gider.

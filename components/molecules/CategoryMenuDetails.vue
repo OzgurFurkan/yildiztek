@@ -39,7 +39,10 @@ const brands = computed(() => {
     return {
       key,
       name: registered?.name ?? name,
-      to: registered?.href ?? { path: '/arama', query: { q: name } },
+      to: {
+        path: '/arama',
+        query: { q: registered?.name ?? name, brand: registered?.slug, category: selectedSlug.value },
+      },
     }
   }).sort((a, b) => a.name.localeCompare(b.name, 'tr'))
 })

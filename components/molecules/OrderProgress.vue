@@ -13,8 +13,11 @@ const steps = ['confirmed', 'preparing', 'shipped', 'delivered']
   <strong
     v-if="!detailed || status === 'cancelled' || !steps.includes(status)"
     :class="{ cancelled: status === 'cancelled' }"
-    >{{ labels.get(status) ?? 'Durum bilinmiyor' }}</strong
   >
+    <i v-if="status === 'cancelled'" class="pi pi-times-circle" aria-hidden="true" />
+    <i v-else-if="steps.includes(status)" class="pi pi-check-circle" aria-hidden="true" />
+    {{ labels.get(status) ?? 'Durum bilinmiyor' }}
+  </strong>
   <ol v-else aria-label="Sipariş durumu">
     <li
       v-for="(step, index) in steps"
@@ -23,7 +26,7 @@ const steps = ['confirmed', 'preparing', 'shipped', 'delivered']
       :class="{ reached: index <= steps.indexOf(status) }"
     >
       <i
-        :class="index < steps.indexOf(status) ? 'pi pi-check-circle' : 'pi pi-circle'"
+        :class="index <= steps.indexOf(status) ? 'pi pi-check-circle' : 'pi pi-circle'"
         aria-hidden="true"
       />
       {{ labels.get(step) }}
@@ -33,7 +36,10 @@ const steps = ['confirmed', 'preparing', 'shipped', 'delivered']
 
 <style scoped>
 strong {
-  color: #935000;
+  color: #665f59;
+}
+.pi-check-circle {
+  color: #187442;
 }
 .cancelled {
   color: #a62525;
@@ -50,12 +56,12 @@ li {
   color: #665f59;
 }
 .reached {
-  border-color: var(--yildiztek-orange);
+  border-color: #187442;
   color: var(--yildiztek-charcoal);
 }
 [aria-current] {
   font-weight: 750;
-  background: var(--yildiztek-orange-soft);
+  background: #edf8f1;
 }
 @media (max-width: 660px) {
   ol {

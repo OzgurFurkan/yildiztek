@@ -439,3 +439,20 @@ test('yönetici sipariş geçişleri, işlem kaydı ve eşzamanlı iptal', async
   assert.equal((await patch('confirmed','cancelled')).status, 200)
   assert.equal(stock, 5)
 })
+
+test('Apple marka sonuçları seçilen kategoriyle sınırlanır, genel aramada AirPods korunur', async () => {
+  for (const category of ['phones', 'smartwatch', 'headphones', '']) {
+    const query = new URLSearchParams({ q: 'Apple', limit: '100' })
+    if (category) {
+      query.set('brand', 'Apple')
+      query.set('category', category)
+    }
+    const response = await fetch(base + '/products?' + query)
+    assert.equal(response.status, 200)
+    const { data }: { data: { id: string; name: string }[] } = await response.json()
+    const expected = products.filter(p => p.brand === 'Apple' && (!category || p.categorySlug === category))
+    assert.ok(expected.length)
+    assert.deepEqual(data.map(p => p.id).sort(), expected.map(p => p.id).sort())
+    assert.equal(data.some(p => p.name.includes('AirPods')), !category || category === 'headphones')
+  }
+})

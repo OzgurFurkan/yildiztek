@@ -12,7 +12,16 @@ const query = computed(() => {
 })
 
 const brand = computed(() => brandData.find((item) => item.slug === route.query.brand)?.name)
-const params = computed(() => ({ q: query.value, brand: brand.value, limit: 100 }))
+const category = computed(() => {
+  const value = route.query.category
+  return typeof value === 'string' ? value.trim() || undefined : undefined
+})
+const params = computed(() => ({
+  q: query.value,
+  brand: brand.value,
+  category: category.value,
+  limit: 100,
+}))
 const { data, status, refresh, clear } = await useApiFetch<PaginatedResponse<Product>>('/products', {
   query: params,
   immediate: Boolean(query.value),
@@ -23,7 +32,7 @@ const { data, status, refresh, clear } = await useApiFetch<PaginatedResponse<Pro
   timeout: 8000,
 })
 
-watch([query, brand], () => {
+watch([query, brand, category], () => {
   if (query.value) void refresh()
   else clear()
 })
