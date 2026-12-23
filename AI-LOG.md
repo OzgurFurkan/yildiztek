@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-23 | Firebase ve sipariş entegrasyonu kapanışı, Aşama 6B.6.8
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** 66e9fd3 üzerinde oturum, profil, adres, kalıcı sepet, checkout ve sipariş geçmişini kontrol et. 503 düzeltmesini ve canlı doğrulamayı kaydet.
+- **Çıktı değerlendirmesi:** Kullanıcı 6B.6.7 canlı Firebase testlerinin başarılı olduğunu bildirdi. Express siparişleri doğrulanmış UID altında okuyor. Firestore kuralları istemcinin sipariş yazmasını engelliyor. 6. bölüm mevcut simülasyon kapsamıyla kapatıldı. Yönetici yetkileri, durum değişikliği geçmişi ve stok rezervasyonu sonraki çalışmalar kapsamında.
+- **Yapılan düzeltmeler:** Önceki 503 AUTH_UNAVAILABLE hatası, GOOGLE_CLOUD_PROJECT bulunmadığında Admin SDK başlamadan hata verilmesinden kaynaklanıyordu. Düzeltme açık proje kimliğine öncelik veriyor ve yoksa ADC çözümlemesini kullanıyor. Kapanışta ek kod değişikliği gerekmedi.
+- **Test/doğrulama sonuçları:** Altı entegrasyonun kod akışı incelendi. ADC ile çözülen proje ve Firestore eşleşti. Rastgele test kimliği için Auth beklenen user-not-found yanıtını verdi ve sipariş sorgusu başarılı oldu. Express ve Nuxt typecheck, sahiplik kontrollerini içeren 27/27 API testi ve production build geçti. Nuxt kilidi nedeniyle ön yüz kontrolleri ortam dosyaları olmadan geçici kaynak kopyasında yapıldı. Canlı kullanıcı senaryoları yeniden çalıştırılmadı. Firebase deploy yapılmadı.
+
 ### 2026-12-23 | Siparişlerim ve sipariş durum takibi, Aşama 6B.6.7
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Kullanıcının kendi siparişlerini, kayıtlı adresleri ve güncel durumu salt okunur olarak izlemesini sağla.
