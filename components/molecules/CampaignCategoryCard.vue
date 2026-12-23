@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { categoryPhoto } from '~/data/category-hero-products'
 import type { Category } from '~/types/catalog'
 import CampaignArtwork from './CampaignArtwork.vue'
 
@@ -19,6 +20,7 @@ defineProps<{
       <span class="visual-index">{{ String(index + 1).padStart(2, '0') }}</span>
       <CampaignArtwork
         :icon="category.icon"
+        :photo="categoryPhoto(category.slug)"
         :index="String(index + 1).padStart(2, '0')"
         variant="category"
       />

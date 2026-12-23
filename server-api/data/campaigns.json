@@ -18,9 +18,9 @@
     "href": "/kategori/headphones"
   },
   {
-    "slug": "monitors",
-    "title": "Her ayrıntıyı gör.",
-    "action": "Monitörleri keşfet",
-    "href": "/kategori/monitors"
+    "slug": "television",
+    "title": "Büyük ekranı keşfet.",
+    "action": "Televizyonları keşfet",
+    "href": "/kategori/television"
   }
 ]

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { categoryPhoto } from '~/data/category-hero-products'
 import { computed, onMounted, ref, watch } from 'vue'
 import CampaignArtwork from '~/components/molecules/CampaignArtwork.vue'
 import type { Campaign } from '~/types/catalog'
@@ -30,10 +31,10 @@ function present(campaign: Campaign): HeroCampaign | undefined {
       return { ...campaign, eyebrow: 'KENDİ RİTMİNİ BUL', icon: 'pi-headphones',
         description: 'Günün her anına eşlik edecek kulaklıklarla kendi alanını yarat.',
         offer: 'Sony, JBL ve Apple kulaklıklar', visualLabel: 'Kulaklık', artwork: 'hero-audio' }
-    case 'monitors':
+    case 'television':
       return { ...campaign, eyebrow: 'EKRANINI SEÇ', icon: 'pi-desktop',
-        description: 'Masan için farklı boyut ve çözünürlüklerdeki monitörleri karşılaştır.',
-        offer: 'Full HD’den 5K’ya ekranlar', visualLabel: 'Monitör', artwork: 'hero-laptop' }
+        description: 'Film, dizi ve oyun için farklı ekran boyutlarını karşılaştır.',
+        offer: '4K OLED ve QLED modeller', visualLabel: 'Televizyon', artwork: 'hero-laptop' }
   }
 }
 
@@ -104,6 +105,8 @@ onMounted(() => {
         <div class="campaign-art">
           <CampaignArtwork
             :icon="campaign.icon"
+            :photo="categoryPhoto(campaign.slug)"
+            :eager="index === 0"
             :index="`0${index + 1} / 0${campaigns.length}`"
             :variant="campaign.artwork"
           />

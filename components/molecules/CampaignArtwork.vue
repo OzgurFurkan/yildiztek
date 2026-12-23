@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import type { ProductImage } from '~/types/catalog'
+
 type ArtworkVariant = 'hero-phone' | 'hero-laptop' | 'hero-audio' | 'banner-phone' | 'banner-laptop' | 'category'
 
 defineProps<{
+  photo?: ProductImage
+  eager?: boolean
   icon: string
   index: string
   variant: ArtworkVariant
@@ -11,7 +15,20 @@ defineProps<{
 <template>
   <div class="campaign-artwork" :class="`artwork-${variant}`" aria-hidden="true">
     <span class="artwork-stripe"></span>
-    <span class="artwork-icon"><i class="pi" :class="icon"></i></span>
+    <img
+      v-if="photo"
+      class="artwork-product"
+      :src="photo.src"
+      :srcset="photo.thumbnail + ' 360w, ' + photo.src + ' 960w'"
+      sizes="(max-width: 520px) 280px, 420px"
+      :width="photo.width"
+      :height="photo.height"
+      :loading="eager ? 'eager' : 'lazy'"
+      :fetchpriority="eager ? 'high' : 'auto'"
+      decoding="async"
+      alt=""
+    />
+    <span v-else class="artwork-icon"><i class="pi" :class="icon"></i></span>
     <span class="artwork-index">{{ index }}</span>
     <span class="artwork-signature"><i class="pi pi-star-fill"></i> YILDIZTEK</span>
   </div>
@@ -50,6 +67,14 @@ defineProps<{
   height: 100%;
   background: rgb(113 79 54 / 8%);
   transform: rotate(24deg) scaleY(1.5);
+}
+
+.artwork-product {
+  position: absolute;
+  width: min(84%, 460px);
+  height: 90%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .artwork-icon {

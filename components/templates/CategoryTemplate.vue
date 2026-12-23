@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { categoryPhoto } from '~/data/category-hero-products'
 import { computed, ref, watch } from 'vue'
 import ProductFilterBar from '~/components/organisms/ProductFilterBar.vue'
 import ProductGrid from '~/components/organisms/ProductGrid.vue'
@@ -88,11 +89,13 @@ function resetFilters(): void {
     </nav>
 
     <header class="category-heading">
-      <div class="category-icon"><i class="pi" :class="category.icon" aria-hidden="true"></i></div>
-      <div>
+      <div class="category-copy">
         <p class="category-kicker">YILDIZTEK KATEGORİLERİ</p>
         <h1>{{ category.name }}</h1>
         <p class="category-description">{{ category.description }}</p>
+      </div>
+      <div class="category-photo">
+        <MoleculesCampaignArtwork :photo="categoryPhoto(category.slug)" :icon="category.icon" index="" variant="category" />
       </div>
     </header>
 
@@ -185,19 +188,21 @@ function resetFilters(): void {
   background: linear-gradient(110deg, #fff 0%, #fff8f2 100%);
 }
 
-.category-icon {
-  display: grid;
-  width: 58px;
-  height: 58px;
-  flex: 0 0 auto;
-  place-items: center;
-  border-radius: 15px;
-  color: #e9680d;
-  background: #fff0e4;
+.category-copy {
+  min-width: 0;
 }
 
-.category-icon i {
-  font-size: 24px;
+.category-photo {
+  width: clamp(88px, 27vw, 260px);
+  height: clamp(100px, 16vw, 174px);
+  margin-left: auto;
+  flex: none;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.category-photo :deep(.artwork-signature) {
+  display: none;
 }
 
 .category-kicker {
@@ -311,16 +316,6 @@ function resetFilters(): void {
     align-items: flex-start;
     gap: 12px;
     padding: 19px 16px;
-  }
-
-  .category-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 11px;
-  }
-
-  .category-icon i {
-    font-size: 19px;
   }
 
   .category-description {

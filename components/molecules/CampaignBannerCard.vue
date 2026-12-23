@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { categoryPhoto } from '~/data/category-hero-products'
 import CampaignArtwork from './CampaignArtwork.vue'
 
 defineProps<{
@@ -29,7 +30,7 @@ defineProps<{
       </NuxtLink>
     </div>
     <div class="banner-art">
-      <CampaignArtwork :icon="icon" :index="index" :variant="visualVariant" />
+      <CampaignArtwork :photo="categoryPhoto(href.split('/').at(-1) ?? '')" :icon="icon" :index="index" :variant="visualVariant" />
     </div>
     <span class="banner-number" aria-hidden="true">{{ index }}</span>
   </article>
