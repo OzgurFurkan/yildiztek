@@ -5,6 +5,7 @@ import { catalogCategories } from '~/data/categories'
 import type { Product } from '~/types/catalog'
 
 const props = defineProps<{
+  stockLabel: string
   product: Product
 }>()
 
@@ -36,6 +37,7 @@ function formatPrice(price: number): string {
     <NuxtLink class="product-content-link" :to="`/urun/${product.id}`">
       <div class="product-content">
         <span class="product-brand">{{ product.brand }}</span>
+        <small>{{ stockLabel }}</small>
         <h3>{{ product.name }}</h3>
         <p class="product-summary">{{ product.summary }}</p>
         <div

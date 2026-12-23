@@ -5,6 +5,7 @@ import { createAdminMiddleware, createAuthMiddleware } from '#api-auth'
 import { createRequire } from 'node:module'
 import { once } from 'node:events'
 import { after, before, test } from 'node:test'
+import { stockRouter } from './stock.ts'
 import { app } from '#api-app'
 import brands from './data/brands.json' with { type: 'json' }
 import campaigns from './data/campaigns.json' with { type: 'json' }
@@ -316,4 +317,44 @@ test('admin erişimi doğrulanmış token ve güncel hesap yetkisini birlikte ge
   const failure = await request()
   assert.equal(failure.status, 503)
   assert(!(await failure.text()).includes('private'))
+})
+
+test('stok yalnızca yönetici tarafından geçerli tamsayı ve güncel değerle yazılır', async (t) => {
+  const id = products[0]!.id
+  assert.equal((await fetch(base + '/admin/stock')).status, 401)
+  assert.equal((await fetch(base + '/admin/stock/' + id, { method: 'PATCH' })).status, 401)
+  const fixture = express()
+  let admin = false
+  let current = 5
+  fixture.use('/admin', createAuthMiddleware(async () => ({ uid: 'test', admin })),
+    createAdminMiddleware(async () => true))
+  fixture.use(stockRouter({
+    async read() { return new Map([[id, current]]) },
+    async change(_, expected, quantity) {
+      if (current !== expected) return false
+      current = quantity
+      return true
+    },
+  }))
+  const listener = fixture.listen(0, '127.0.0.1')
+  t.after(() => { listener.close() })
+  if (!listener.listening) await once(listener, 'listening')
+  const address = listener.address()
+  assert(address && typeof address !== 'string')
+  const url = 'http://127.0.0.1:' + address.port
+  const patch = (quantity: unknown, key = id) => fetch(url + '/admin/stock/' + key, {
+    method: 'PATCH', headers: { Authorization: 'Bearer test.local.fixture', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ quantity, expected: 5 }),
+  })
+  assert.equal((await patch(0)).status, 403)
+  admin = true
+  for (const quantity of [-1, 2.5, '3', true, null, {}, Number.MAX_SAFE_INTEGER + 1]) {
+    assert.equal((await patch(quantity)).status, 400)
+  }
+  assert.equal((await patch(3, 'unknown')).status, 404)
+  assert.equal(current, 5)
+  assert.equal((await patch(0)).status, 200)
+  assert.equal((await patch(7)).status, 409)
+  assert.equal(current, 0)
+  assert.deepEqual(await (await fetch(url + '/stock?ids=' + id)).json(), { data: { [id]: false } })
 })

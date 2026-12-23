@@ -17,6 +17,7 @@ export interface OrderItem {
 /** Firestore document body. The server supplies the timestamp and all monetary values. */
 export interface OrderDocument<TTimestamp = Timestamp> {
   // Orders placed before address selection have neither snapshot.
+  readonly stockDeducted?: true
   readonly deliveryAddress?: Readonly<Address>
   readonly billingAddress?: Readonly<Address>
   readonly items: readonly [OrderItem, ...OrderItem[]]

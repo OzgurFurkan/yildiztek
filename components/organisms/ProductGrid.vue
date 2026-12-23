@@ -2,14 +2,15 @@
 import ProductCard from '~/components/molecules/ProductCard.vue'
 import type { Product } from '~/types/catalog'
 
-defineProps<{
+const props = defineProps<{
   products: Product[]
 }>()
+const { label } = useAvailability(() => props.products.map(p => p.id))
 </script>
 
 <template>
   <div class="product-grid">
-    <ProductCard v-for="product in products" :key="product.id" :product="product" />
+    <ProductCard v-for="product in products" :key="product.id" :product="product" :stock-label="label(product.id)" />
   </div>
 </template>
 

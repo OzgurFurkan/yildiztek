@@ -1,9 +1,13 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+import AdminInventory from '~/components/organisms/AdminInventory.vue'
+
+const active = ref('Genel bakış')
 defineProps({ account: { type: String, required: true } })
 const sections = [
   { title: 'Ürünler', icon: 'pi-box' },
   { title: 'Stok', icon: 'pi-warehouse' },
-  { title: 'Siparişler', icon: 'pi-shopping-bag' },
+
 ]
 </script>
 
@@ -11,15 +15,17 @@ const sections = [
   <main class="dashboard">
     <nav aria-label="Yönetim menüsü">
       <h1>Yönetim Paneli</h1>
-      <a href="#overview" aria-current="page"
-        ><i class="pi pi-home" aria-hidden="true" /> Genel bakış</a
-      >
-      <span v-for="section in sections" :key="section.title" aria-disabled="true">
+      <button type="button" :aria-pressed="active === 'Genel bakış'" @click="active = 'Genel bakış'">
+        <i class="pi pi-home" aria-hidden="true" /> Genel bakış
+      </button>
+      <button v-for="section in sections" :key="section.title" type="button"
+        :aria-pressed="active === section.title" @click="active = section.title">
         <i class="pi" :class="section.icon" aria-hidden="true" />{{ section.title }}
-        <small>Yakında</small>
-      </span>
+      </button>
+      <span aria-disabled="true"><i class="pi pi-shopping-bag" aria-hidden="true" />Siparişler <small>Yakında</small></span>
     </nav>
-    <section id="overview">
+    <AdminInventory v-if="active !== 'Genel bakış'" :editable="active === 'Stok'" />
+    <section v-else id="overview">
       <p class="eyebrow">YILDIZTEK</p>
       <h2>Genel bakış</h2>
       <div class="identity">
@@ -29,7 +35,7 @@ const sections = [
         </div>
       </div>
       <p>
-        Yönetici erişiminiz doğrulandı. Ürün, stok ve sipariş yönetimi henüz kullanıma açılmadı.
+        Yönetici erişiminiz doğrulandı. Ürünleri incelemek veya stokları güncellemek için menüden bir bölüm seçin.
       </p>
       <NuxtLink to="/">Mağazaya dön <i class="pi pi-arrow-right" aria-hidden="true" /></NuxtLink>
     </section>
@@ -57,7 +63,7 @@ h1 {
   margin: 6px 10px 24px;
   font-size: 21px;
 }
-nav a,
+nav button,
 nav span,
 .identity {
   display: flex;
@@ -66,7 +72,16 @@ nav span,
   padding: 14px;
   border-radius: 8px;
 }
-nav a {
+nav button {
+  width: 100%;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+nav button:hover { background: #444; }
+nav button[aria-pressed="true"] {
   color: var(--yildiztek-charcoal);
   background: var(--yildiztek-orange);
   font-weight: 700;

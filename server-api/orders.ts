@@ -3,6 +3,7 @@ import { getFirestore, Timestamp } from 'firebase-admin/firestore'
 import { getAdminApp } from '#api-admin'
 import type { AuthLocals } from '#api-auth'
 import type { OrderDocument, OrderItem } from '../types/order.ts'
+import { stockCollection, isQuantity } from './stock.ts'
 import { parseAddress } from '../types/address.ts'
 import products from './data/products.json' with { type: 'json' }
 
@@ -13,6 +14,8 @@ type Result = { order: Order; replay: boolean }
 interface OrderTransaction {
   readAddress(id: string): Promise<unknown>
   readOrder(): Promise<Order | undefined>
+  readStock(ids: string[]): Promise<Map<string, unknown>>
+  setStock(id: string, quantity: number): void
   readCart(): Promise<unknown[]>
   create(order: Order): void
   remove(productId: string): void
@@ -40,6 +43,13 @@ const firestoreCheckout: RunCheckout = (uid, key, work) => {
       },
       async readOrder() {
         return (await tx.get(order)).data() as Order | undefined
+      },
+      async readStock(ids) {
+        const docs = await tx.getAll(...ids.map(id => db.collection(stockCollection).doc(id)))
+        return new Map(docs.map(doc => [doc.id, doc.get('quantity')]))
+      },
+      setStock(id, quantity) {
+        tx.update(db.collection(stockCollection).doc(id), { quantity })
       },
       async readCart() {
         // An extra row detects oversized carts instead of silently checking out a subset.
@@ -170,7 +180,17 @@ async function checkout(
   const totalAmountKurus = items.reduce((sum, item) => sum + item.quantity * item.unitPriceKurus, 0)
   if (!Number.isSafeInteger(totalAmountKurus)) throw new Error('Invalid order total')
 
+  const stock = await tx.readStock(items.map(item => item.productId))
+  const remaining = items.map(({ productId, quantity }) => {
+    const available = stock.get(productId)
+    if (!isQuantity(available) || available < quantity) {
+      throw new CheckoutError(409, 'INSUFFICIENT_STOCK', 'Sepetteki ürünler için stok yetersiz.')
+    }
+    return { productId, quantity: available - quantity }
+  })
+
   const order: Order = {
+    stockDeducted: true,
     deliveryAddress,
     billingAddress,
     items,
@@ -180,6 +200,7 @@ async function checkout(
     status: 'confirmed',
     paymentMode: 'simulation',
   }
+  for (const item of remaining) tx.setStock(item.productId, item.quantity)
   tx.create(order)
   for (const item of items) tx.remove(item.productId)
   return { order, replay: false }

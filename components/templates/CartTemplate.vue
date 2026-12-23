@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import Button from 'primevue/button'
 import { navigateTo } from '#imports'
+import { useAvailability } from '~/composables/useAvailability'
 import { useAuthStore } from '~/stores/auth'
 import { readPendingOrder } from '~/composables/useCheckout'
 import CartItem from '~/components/molecules/CartItem.vue'
@@ -26,6 +27,8 @@ const rows = computed(() =>
     return product ? [{ product, quantity }] : []
   }),
 )
+const { availability, loading, failed, retry } = useAvailability(() => rows.value.map(row => row.product.id))
+const unavailable = computed(() => rows.value.filter(row => availability.value[row.product.id] !== true))
 </script>
 
 <template>
@@ -60,6 +63,11 @@ const rows = computed(() =>
           @remove="cart.removeProduct(product.id)"
         />
       </ul>
+      <p v-if="loading" role="status">Stok kontrol ediliyor…</p>
+      <p v-else-if="unavailable.length" role="alert">
+        {{ failed ? 'Stok kontrol edilemedi.' : 'Satışa kapalı ürünler: ' + unavailable.map(row => row.product.name).join(', ') }}
+        <button type="button" @click="retry">Tekrar kontrol et</button>
+      </p>
       <div class="summary" aria-live="polite" aria-atomic="true">
         <span>Toplam ({{ cart.totalQuantity }} ürün)</span>
         <strong>{{ formatCartPrice(cart.totalPrice) }}</strong>
@@ -68,7 +76,7 @@ const rows = computed(() =>
           label="Alışverişi tamamla"
           icon="pi pi-arrow-right"
           icon-pos="right"
-          :disabled="cart.disabled || pending"
+          :disabled="cart.disabled || pending || loading || unavailable.length > 0"
           @click="navigateTo(auth.user ? '/siparis-tamamla' : '/giris?devam=sepet')"
         />
       </div>

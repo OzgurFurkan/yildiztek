@@ -26,13 +26,18 @@ const lines = [
   { productId: second.id, quantity: 1 },
 ]
 
-async function fixture(t: TestContext) {
+function inventory() {
+  return { stock: new Map<string, unknown>([[first.id, 100], [second.id, 100]]), tail: Promise.resolve() }
+}
+
+async function fixture(t: TestContext, shared = inventory()) {
   const orders = new Map<string, OrderDocument<Timestamp>>()
   const state = {
     addresses: new Map([
       [selection.deliveryAddressId, { ...sample }],
       [selection.billingAddressId, { ...sample, title: 'Ofis' }],
     ]),
+    stock: shared.stock,
     cart: [...lines],
     failCommit: false,
     changeBeforeRetry: false,
@@ -40,12 +45,11 @@ async function fixture(t: TestContext) {
     writes: 0,
   }
   // Serialize commits and stage all changes. This fixture never opens a Firebase connection.
-  let tail = Promise.resolve()
   const run: RunCheckout = async (uid, key, work) => {
     assert.equal(uid, 'verified')
-    const wait = tail
+    const wait = shared.tail
     let unlock = () => {}
-    tail = new Promise<void>((resolve) => {
+    shared.tail = new Promise<void>((resolve) => {
       unlock = resolve
     })
     await wait
@@ -53,6 +57,7 @@ async function fixture(t: TestContext) {
       for (;;) {
         state.attempts++
         let created: OrderDocument<Timestamp> | undefined
+        const changes = new Map<string, number>()
         const deleted = new Set<string>()
         const result = await work({
           async readAddress(id) {
@@ -61,6 +66,8 @@ async function fixture(t: TestContext) {
           async readOrder() {
             return orders.get(key)
           },
+          async readStock() { return new Map(shared.stock) },
+          setStock(id, quantity) { changes.set(id, quantity) },
           async readCart() {
             return state.cart
           },
@@ -79,6 +86,7 @@ async function fixture(t: TestContext) {
         }
         if (state.failCommit) throw new Error('private test failure')
         if (created) {
+          for (const [id, value] of changes) shared.stock.set(id, value)
           orders.set(key, created)
           state.writes++
         }
@@ -284,4 +292,42 @@ test('sipariş listesi ve detay yalnızca oturum sahibine açıktır', async (t)
   const old = await (await request('/' + legacy)).json()
   assert.equal(old.data.status, 'cancelled')
   assert.equal(old.data.deliveryAddress, undefined)
+})
+
+test('eksik veya yetersiz stok tüm siparişi durdurur', async (t) => {
+  const { state, post, orders } = await fixture(t)
+  for (const invalid of [undefined, 0, -1, 0.5, '100']) {
+    state.stock.set(second.id, invalid)
+    const response = await post()
+    assert.equal(response.status, 409)
+    assert.equal((await response.json()).error.code, 'INSUFFICIENT_STOCK')
+    assert.equal(state.stock.get(first.id), 100)
+    assert.deepEqual(state.cart, lines)
+    assert.equal(orders.size, 0)
+  }
+})
+
+test('stok yalnızca başarılı commit sırasında ve aynı anahtarla bir kez azalır', async (t) => {
+  const { state, post, orders, key } = await fixture(t)
+  state.failCommit = true
+  assert.equal((await post()).status, 503)
+  assert.equal(state.stock.get(first.id), 100)
+  state.failCommit = false
+  assert.deepEqual((await Promise.all([post(), post()])).map(r => r.status).sort(), [200, 201])
+  assert.equal(state.stock.get(first.id), 98)
+  assert.equal(state.stock.get(second.id), 99)
+  assert.equal(orders.get(key)?.stockDeducted, true)
+})
+
+test('iki ayrı sepet son stok için yarıştığında tek sipariş oluşur', async (t) => {
+  const shared = inventory()
+  shared.stock.set(first.id, 2)
+  const a = await fixture(t, shared)
+  const b = await fixture(t, shared)
+  const results = await Promise.all([a.post(), b.post()])
+  assert.deepEqual(results.map(r => r.status).sort(), [201, 409])
+  assert.equal(shared.stock.get(first.id), 0)
+  assert.equal(shared.stock.get(second.id), 99)
+  assert.equal(a.orders.size + b.orders.size, 1)
+  assert.equal(a.state.cart.length + b.state.cart.length, 2)
 })

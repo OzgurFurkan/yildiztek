@@ -13,6 +13,8 @@ const props = defineProps<{
   product: Product
 }>()
 
+const { availability, label, failed, retry } = useAvailability(() => [props.product.id])
+
 const atLimit = computed(() =>
   cart.items.some((item) => item.productId === props.product.id && item.quantity >= MAX_CART_QUANTITY),
 )
@@ -73,12 +75,14 @@ function formatPrice(price: number): string {
             <del v-if="product.oldPrice">{{ formatPrice(product.oldPrice) }}</del>
           </div>
 
+          <p role="status">{{ label(product.id) }}</p>
+          <button v-if="failed" type="button" @click="retry">Stoku tekrar kontrol et</button>
           <Button
             class="add-to-cart"
             type="button"
             icon="pi pi-shopping-cart"
             label="Sepete Ekle"
-            :disabled="atLimit || cart.disabled"
+            :disabled="availability[product.id] !== true || atLimit || cart.disabled"
             @click="cart.addProduct(product.id)"
           />
           <CartSyncStatus />

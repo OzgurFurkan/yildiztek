@@ -163,6 +163,10 @@ export function useCheckout(uid: string) {
         const result = (await response.json()) as { error?: { code?: string } }
         forget(attempt)
         selection.value = null
+        if (result.error?.code === 'INSUFFICIENT_STOCK') {
+          error.value = 'Sepetinizdeki ürünler için stok yetersiz. Lütfen adetleri kontrol edin.'
+          return
+        }
         if (result.error?.code === 'INVALID_ADDRESS' || result.error?.code === 'ADDRESS_REQUIRED') {
           error.value = 'Adres seçimi geçersiz. Teslimat ve fatura adreslerinizi yeniden seçin.'
           return

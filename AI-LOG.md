@@ -13,6 +13,14 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-23 | Ürün ve stok yönetimi, Aşama 7.3
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Mevcut katalog için yöneticiye stok düzenleme, mağazaya stok durumu ve checkout işlemine atomik stok düşümü ekle.
+- **Önceki aşama:** Kullanıcının bildirimine göre 7.1 ve 7.2 yönetici testleri başarılı oldu ve geçici IAM izni kaldırıldı. Bu çalışmada IAM değişikliği yapılmadı.
+- **Çıktı değerlendirmesi:** Yönetici paneli mevcut 100 ürünü kategori, durum ve arama ile filtreler. GET /api/admin/stock ve PATCH /api/admin/stock/:id mevcut yönetici kontrolü altındadır. GET /api/stock yalnızca satışa uygunluğu döndürür. Firestore stock/{productId} belgesindeki quantity tanımsızsa satış kapalıdır.
+- **Yapılan düzeltmeler:** Güncelleme beklenen miktarla karşılaştırılır. Sipariş, stok düşümü ve sepet temizliği aynı transaction içindedir. Yeni siparişlerde stockDeducted true olarak saklanır. Önceki siparişler değiştirilmez. Manuel seedStock.ts yalnızca eksik belgeleri oluşturur.
+- **Test/doğrulama sonuçları:** 32/32 yerel API testi, Express ve Nuxt typecheck, Oxlint, yönetim ve sepet Vue dosyalarında ESLint ve izole production build geçti. Bellek içi transaction testlerinde yetersiz stok, başarısız commit, aynı anahtarla tekrar ve iki sepetin son stok için yarışması doğrulandı. Edge 375 ve 1280 pikselde kurgusal oturum ve bellek içi stokla yönetici ekranı, arama, filtre, düzenleme ve ürün detayında satış engeli sınandı. Başlatma scripti çalıştırılmadı. Canlı Firestore yazımı ve deploy yapılmadı.
+
 ### 2026-12-23 | Yönetici yetkilendirmesi ve panel, Aşama 7.1–7.2
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Firebase custom claims ile yönetici erişimini koru, yerel rol scripti ve responsive genel bakış ekranı oluştur.
