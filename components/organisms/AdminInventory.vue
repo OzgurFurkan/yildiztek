@@ -51,7 +51,9 @@ const {
     <p role="status">{{ busy ? 'İşlem sürüyor…' : message || filtered.length + ' ürün' }}</p>
     <article v-for="p in filtered" :key="p.id">
       <div class="art">
-        <CampaignArtwork variant="category" index="" :icon="p.categoryIcon ?? 'pi-box'" />
+        <AtomsProductThumbnail :key="p.id" :images="p.images">
+          <CampaignArtwork variant="category" index="" :icon="p.categoryIcon ?? 'pi-box'" />
+        </AtomsProductThumbnail>
       </div>
       <div class="name">
         <NuxtLink :to="'/urun/' + p.id">{{ p.name }}</NuxtLink>

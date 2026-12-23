@@ -47,7 +47,9 @@ const features = computed(() =>
       <section class="product-detail" :aria-labelledby="`product-${product.id}`">
         <div class="product-visual" :class="`visual-${product.colorway}`">
           <AtomsProductBadge :label="product.badge" />
-          <CampaignArtwork :icon="category?.icon ?? 'pi-sparkles'" index="ÜRÜN" variant="category" />
+          <OrganismsProductGallery :key="product.id" :images="product.images">
+            <CampaignArtwork :icon="category?.icon ?? 'pi-sparkles'" index="ÜRÜN" variant="category" />
+          </OrganismsProductGallery>
         </div>
 
         <div class="product-information">

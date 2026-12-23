@@ -13,6 +13,113 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-23 | 9.3.4 Görsel manifesti tür düzeltmesi
+
+Kataloğun tamamında görsel bulunduğunda JSON çıkarımı missing alanını içermiyordu. Katalog testi, manifest kayıtlarını opsiyonel string missing alanıyla tiplendiriyor. Görselsiz üründe eksik görsel açıklaması koşulu korundu. Nuxt ve Express strict typecheck geçti. Hedefli katalog testi hem 100/100 katalog hem geçici kopyadaki görselsiz ürün örneğiyle geçti. Gerçek katalog ve görsel dosyaları korundu.
+
+### 2026-12-23 | 9.3.4 Kullanıcı tarafından sağlanan 53 ürün görseli
+
+Orijinal klasördeki 53 dosya, uzantı ve harf büyüklüğünden bağımsız olarak eksik ürün ID’leriyle birebir eşleşti. 53 ürün dönüştürüldü ve kataloğa eklendi. Eşleşmeyen dosya, tekrarlanan çıktı ve eksik ürün yok. Katalog kapsamı 100/100.
+
+Ana görseller 960 × 960, önizlemeler 360 × 360 WebP olarak beyaz tuvale oranları korunarak ortalandı. Manifestte kaynak kullanıcı tarafından sağlandı olarak kaydedildi. Harici adres ve lisans uydurulmadı. Önceden görseli olan 47 ürünün katalog ve manifest kayıtları ile görsel dosya özetleri birebir eşleşti. Katalog karşılaştırmasında görsel alanı dışındaki veriler aynı. Orijinal klasörde 53 dosya duruyor.
+
+Hedefli katalog testi geçti. Edge 106 yeni WebP dosyasını beklenen boyutlarda açtı.
+
+### 2026-12-23 | 9.3.3 Toplu ürün görseli taraması
+
+Görseli eksik 60 kaydın specSource adresi marka bazında tarandı. 53 kayıt için HTML alındı, 6 istek 403 döndü ve 1 kaynak PDF idi. Model seçimi için JSON-LD Product, Open Graph ve galeri/CDN kayıtları karşılaştırıldı. Gerekli ürünlerde alternatif resmî SKU sayfaları, medya albümleri ve satış sayfaları incelendi. ASUS UX3405, Galaxy A36 5G, Galaxy Watch7 40 mm, Galaxy Watch8 40 mm ve 44 mm, Galaxy Watch8 Classic 46 mm ve Samsung Q60D 55 inç için tek ana görsel eklendi. Kaynaklar ve doğrulanmamış izin durumu manifestte. Görsel kapsamı 47/100, kalan 53 ürünün uygun görseli bulunamadı.
+
+40 onaylı ürünün veri kayıtları ve dosya özetleri birebir eşleşti. Hedefli katalog görsel testi geçti. Edge 14 yeni WebP dosyasını 960 ve 360 piksel boyutlarında açtı.
+
+### 2026-12-23 | 9.3.2 Eksik katalog görselleri
+
+Dört BenQ monitör (GW2480, GW2780, PD2705Q, PD3205U) ve Valve Steam Deck OLED 512 GB için tek ana görsel eklendi. Kaynak ve orijinal görsel adresleri manifestte, kullanım izni Doğrulanmadı olarak işaretli. Önceden onaylı 35 ürünün katalog ve manifest kayıtları ile yerel dosyaların SHA-256 özetleri karşılaştırıldı. Toplam kapsam 40/100, 60 ürün eksik. Modeli belirsiz, tanıtım grafiği içeren veya kaynakta açık yeniden kullanım kısıtı bulunan adaylar elendi. Xiaomi, LG ve Nespresso kaynak notları manifestte.
+
+Katalog görsel testi geçti. Yeni 10 WebP dosyası Edge'de açıldı. 960 × 960 ana görsel, 360 × 360 önizleme ve beyaz tuval kontrol edildi. Bu turda tüm ürün sayfaları yeniden gezilmedi.
+
+### 2026-12-23 | 9.3.1 Katalog görselleri kalite denetimi
+
+Önceki 41 ürünün 53 fotoğrafı incelendi. 31 ana fotoğraf korundu. Nintendo Switch Lite için stüdyo görseli kullanıldı ve Nintendo Switch 2 galerisinde cihazı istasyonuyla gösteren mevcut açı öne alındı. Dyson V12 Detect Slim Absolute ve Samsung Galaxy Watch7 44 mm için ilk fotoğraf eklendi. Galaxy Watch7 adayında gümüş renk, kaynak model açıklamasındaki 44 mm varyantla eşleşti. 8 eski ana görsel uygun alternatif bulunamadığı için kaldırıldı. 35 ürünün 38 farklı fotoğrafı ve 38 küçük önizlemesi var. Kalan 65 ürün kategori simgesiyle gösteriliyor. Kayıtlar ve her ürünün eksik kalma nedeni data/product-images.json dosyasında. Üretici sayfaları ve medya kiti incelemesinde elde edilen izin notları aynı manifestte.
+
+960 × 960 ana WebP ve 360 × 360 küçük önizleme beyaz tuvalde hazırlandı. Ürün oranları korundu. 76 dosya toplam 1.236.634 bayt. Tuval boyutu kaynak çözünürlüğünün göstergesi değildir. iFixit fotoğraflarında CC BY-NC-SA 3.0 koşulları, Wikimedia dosyalarında ayrı kaynak lisansları geçerlidir.
+
+35/35 API testi, API ve Nuxt typecheck, Oxlint ve Git fark kontrolü geçti. Geçici Nuxt çıktısı ve son katalog verisiyle 76 WebP dosyası HTTP ve tarayıcı çözme kontrolünden geçti. Edge 375 ve 1280 pikselde kart, arama, tekli ve çoklu galeri, büyütme, görsel hatasında kategori simgesi, sepet ve test yönetici oturumu doğrulandı. Görsel alanları çıkarıldığında katalog 72cc56e ile aynı. Canlı Firebase işlemi, paket kurulumu veya commit yapılmadı.
+
+### 2026-12-23 | 9.3 Ürün görselleri ve galeri
+
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex. Görsel üretimi yapılmadı.
+- **İstem özeti:** Gerçek ürün fotoğraflarını model ve izin kontrolünden geçirerek yerelleştir, galeri ve önizlemeleri mevcut ekranlara bağla.
+- **Çıktı değerlendirmesi:** Kısmi görsel kapsamı. 100 üründen 41'ine 53 farklı fotoğraf eklendi. 11 ürün çok açılı, 30 ürün tek fotoğraflı. 59 üründe simge korundu. Kimlik, fiyat, kategori ve diğer mevcut alanlar 72cc56e ile karşılaştırıldı, değişiklik yok. Depolama ve işlemci gibi görünmeyen varyant özellikleri fotoğraftan doğrulanamaz.
+- **Yapılan düzeltmeler:** Kart, arama, ürün detayı, sepet ve yönetici envanterinde yerel WebP. Tekli ve çoklu galeri, büyütme, yön tuşları, Escape ve yükleme hatasında yedek görünüm. 35 iFixit ve 18 Wikimedia Commons görselinin atıfları data/product-images.json ve /gorsel-kaynaklari sayfasında. iFixit içerikleri CC BY-NC-SA 3.0 kapsamındadır. Ticari kullanım için ayrıca izin gerekir.
+- **Test/doğrulama sonuçları:** 35/35 API testi, API ve Nuxt strict typecheck, Oxlint, production build ve Git fark kontrolü geçti. İzole ortamda PrimeUI lisansı ve cache-driver uyarısı görüldü. Edge 375/1280 px, SSR, arama, tekli/çoklu galeri, yakınlaştırma, Escape, boş ve bozuk görsel, sepet ve kurgusal yönetici oturumu kontrol edildi. 106 dosya toplam 2.595.134 bayt. Yerel testte tüm dosyalar HTTP 200 ile 128 ms, Edge indirme ve çözme denemesi 370 ms. Bunlar internet performans ölçümü değildir. Canlı Firebase işlemi yapılmadı.
+
+<details>
+<summary>9.3 — Görseli eksik kalan 59 ürün</summary>
+
+| ID | Ürün | Eksik kalma nedeni |
+|---|---|---|
+| `xiaomi-robot-vacuum-x20` | Xiaomi Robot Vacuum X20 Robot Süpürge | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `xiaomi-robot-vacuum-x20-plus` | Xiaomi Robot Vacuum X20+ Robot Süpürge | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `xiaomi-robot-vacuum-x20-max` | Xiaomi Robot Vacuum X20 Max Robot Süpürge | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `xiaomi-robot-vacuum-s20-plus` | Xiaomi Robot Vacuum S20+ Robot Süpürge | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `roborock-q5-pro` | Roborock Q5 Pro Robot Süpürge | Aday görsel genel simge, başka cihaz veya model doğrulanamadı. |
+| `roborock-q8-max` | Roborock Q8 Max Robot Süpürge | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `roborock-s7-maxv` | Roborock S7 MaxV Robot Süpürge | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `roborock-saros-z70` | Roborock Saros Z70 Robot Süpürge | Aday görsel genel simge, başka cihaz veya model doğrulanamadı. |
+| `roborock-qrevo-s-pro` | Roborock Qrevo S Pro Robot Süpürge | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `xiaomi-vacuum-cleaner-g20-lite` | Xiaomi Vacuum Cleaner G20 Lite Kablosuz Süpürge | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `xiaomi-vacuum-cleaner-g20` | Xiaomi Vacuum Cleaner G20 Kablosuz Süpürge | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `xiaomi-vacuum-cleaner-g20-max` | Xiaomi Vacuum Cleaner G20 Max Kablosuz Süpürge | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `xiaomi-mi-vacuum-cleaner-g10` | Xiaomi Mi Vacuum Cleaner G10 Kablosuz Süpürge | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `dyson-v8-cyclone` | Dyson V8 Cyclone Kablosuz Süpürge | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `dyson-v10-konical` | Dyson V10 Konical Kablosuz Süpürge | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `dyson-v12-detect-slim-absolute` | Dyson V12 Detect Slim Absolute Kablosuz Süpürge | Aday görsel genel simge, başka cihaz veya model doğrulanamadı. |
+| `dyson-v15-detect-absolute-detayli-temizlik-seti` | Dyson V15 Detect Absolute Detaylı Temizlik Seti Kablosuz Süpürge | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `dyson-gen5detect` | Dyson Gen5detect Kablosuz Süpürge | Aday görsel genel simge, başka cihaz veya model doğrulanamadı. |
+| `nespresso-inissia-black` | Nespresso Inissia Black Kahve Makinesi | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `nespresso-essenza-mini-matte-cream-c` | Nespresso Essenza Mini Matte Cream C Kahve Makinesi | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `nespresso-pixie-dark-blue-redesign` | Nespresso Pixie Dark Blue Redesign Kahve Makinesi | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `nespresso-citiz-platinum-c-paslanmaz-celik` | Nespresso CitiZ Platinum C Paslanmaz Çelik Kahve Makinesi | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `nespresso-lattissima-one-porcelain-white` | Nespresso Lattissima One Porcelain White Kahve Makinesi | Aday görsel genel simge, başka cihaz veya model doğrulanamadı. |
+| `nespresso-gran-lattissima-black` | Nespresso Gran Lattissima Black Kahve Makinesi | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `nespresso-creatista-plus` | Nespresso Creatista Plus Kahve Makinesi | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `delonghi-dedica-style-ec685-bk` | De'Longhi Dedica Style EC685.BK Kahve Makinesi | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `delonghi-magnifica-s-ecam22-110-b` | De'Longhi Magnifica S ECAM22.110.B Kahve Makinesi | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `sony-wf-c700n` | Sony WF-C700N Kulaklık | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `sony-wf-1000xm5` | Sony WF-1000XM5 Kulaklık | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `benq-gw2480` | BenQ GW2480 Monitör | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `benq-gw2780` | BenQ GW2780 Monitör | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `benq-pd2705q` | BenQ PD2705Q Monitör | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `benq-pd3205u` | BenQ PD3205U Monitör | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `dell-p2725h` | Dell P2725H Monitör | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `dell-s2722qc` | Dell S2722QC Monitör | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `dell-ultrasharp-u2723qe` | Dell UltraSharp U2723QE Monitör | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `dell-ultrasharp-u3223qe` | Dell UltraSharp U3223QE Monitör | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `apple-studio-display-xdr` | Apple Studio Display XDR Monitör | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `apple-macbook-air-15-m5` | Apple MacBook Air 15 M5 Dizüstü Bilgisayar | Kaynak M3 ile aynı fotoğrafı kullanıyor. M5 için ayrı fotoğraf doğrulanamadı. |
+| `asus-vivobook-15-x1504` | ASUS Vivobook 15 X1504 Dizüstü Bilgisayar | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `asus-zenbook-14-oled-ux3405` | ASUS Zenbook 14 OLED UX3405 Dizüstü Bilgisayar | Aday görsel genel simge, başka cihaz veya model doğrulanamadı. |
+| `apple-watch-se-3-40-mm` | Apple Watch SE 3 40 mm Akıllı Saat | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `apple-watch-series-10-42-mm` | Apple Watch Series 10 42 mm Akıllı Saat | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `apple-watch-series-11-42-mm` | Apple Watch Series 11 42 mm Akıllı Saat | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `samsung-galaxy-watch7-40-mm` | Samsung Galaxy Watch7 40 mm Akıllı Saat | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `samsung-galaxy-watch7-44-mm` | Samsung Galaxy Watch7 44 mm Akıllı Saat | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `samsung-galaxy-watch8-40-mm` | Samsung Galaxy Watch8 40 mm Akıllı Saat | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `samsung-galaxy-watch8-44-mm` | Samsung Galaxy Watch8 44 mm Akıllı Saat | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `samsung-galaxy-watch8-classic-46-mm` | Samsung Galaxy Watch8 Classic 46 mm Akıllı Saat | Renk, donanım, set veya boyut varyantı doğrulanamadı. |
+| `lg-oled-evo-c4-oled42c4pua` | LG OLED evo C4 OLED42C4PUA Televizyon | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `lg-oled-evo-c4-oled48c4pua` | LG OLED evo C4 OLED48C4PUA Televizyon | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `lg-oled-evo-c4-oled55c4pua` | LG OLED evo C4 OLED55C4PUA Televizyon | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `lg-oled-evo-c4-oled65c4pua` | LG OLED evo C4 OLED65C4PUA Televizyon | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `lg-oled-evo-c4-oled77c4pua` | LG OLED evo C4 OLED77C4PUA Televizyon | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `lg-oled-evo-g4-oled55g4sub` | LG OLED evo G4 OLED55G4SUB Televizyon | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `lg-oled-evo-g4-oled65g4sub` | LG OLED evo G4 OLED65G4SUB Televizyon | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `lg-oled-evo-g4-oled77g4wua` | LG OLED evo G4 OLED77G4WUA Televizyon | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `samsung-q60d-qe55q60dauxtk` | Samsung Q60D QE55Q60DAUXTK Televizyon | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+| `samsung-q60d-qe65q60dauxtk` | Samsung Q60D QE65Q60DAUXTK Televizyon | Tam modelle eşleşen, yeniden kullanıma izinli fotoğraf doğrulanamadı. |
+
+</details>
+
 ### 2026-12-23 | 9.2 Akademik mimari ve rota gereksinimleri
 
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.

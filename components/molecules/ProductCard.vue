@@ -19,7 +19,9 @@ const categoryIcon = computed(
   <article class="product-card">
     <div class="product-visual" :class="`visual-${product.colorway}`">
       <NuxtLink class="product-visual-link" :to="`/urun/${product.id}`" :aria-label="`${product.name} detaylarını görüntüle`">
-        <CampaignArtwork :icon="categoryIcon" index="" variant="category" />
+        <AtomsProductThumbnail :key="product.id" :images="product.images">
+          <CampaignArtwork :icon="categoryIcon" index="" variant="category" />
+        </AtomsProductThumbnail>
       </NuxtLink>
       <AtomsProductBadge :label="product.badge" />
       <button class="favorite-button" type="button" :aria-label="`${product.name} favorilere ekle`">
@@ -59,6 +61,17 @@ const categoryIcon = computed(
   transform: translateY(-3px);
   border-color: rgb(249 115 22 / 45%);
   box-shadow: 0 12px 25px rgb(48 39 30 / 8%);
+}
+
+.product-visual-link:has(.catalog-photo) {
+  position: absolute;
+  inset: 0;
+  padding: 26px 12px 8px;
+  background: white;
+}
+
+.product-visual-link :deep(.catalog-photo) {
+  object-fit: contain;
 }
 
 .product-visual-link,

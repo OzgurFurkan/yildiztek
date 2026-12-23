@@ -33,7 +33,16 @@ export interface ProductFilterState {
   sort: ProductSortOrder
 }
 
+export interface ProductImage {
+  src: string
+  thumbnail: string
+  width: number
+  height: number
+  alt: string
+}
+
 export interface Product {
+  images: ProductImage[]
   id: string
   categorySlug: CategorySlug
   brand: string

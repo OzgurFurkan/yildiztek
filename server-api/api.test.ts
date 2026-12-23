@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import manifest from '../data/product-images.json' with { type: 'json' }
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import express from 'express'
@@ -454,5 +457,44 @@ test('Apple marka sonuçları seçilen kategoriyle sınırlanır, genel aramada 
     assert.ok(expected.length)
     assert.deepEqual(data.map(p => p.id).sort(), expected.map(p => p.id).sort())
     assert.equal(data.some(p => p.name.includes('AirPods')), !category || category === 'headphones')
+  }
+})
+
+test('galeri yolları, WebP dosyaları, lisanslar ve eksik kayıtlar katalogla eşleşir', () => {
+  type ImageManifestRecord = (typeof manifest.products)[number] & { missing?: string }
+  const records: readonly ImageManifestRecord[] = manifest.products
+  const hashes = new Set<string>()
+  assert.equal(records.length, products.length)
+  for (const product of products) {
+    const record = records.find(row => row.id === product.id)
+    assert(record)
+    assert.equal(record.name, product.name)
+    assert.equal(record.images.length, product.images.length)
+    assert.equal(Boolean(record.missing), !product.images.length)
+    for (const [index, photo] of product.images.entries()) {
+      const credit: (typeof record.images)[number] | undefined = record.images[index]
+      assert(credit && credit.author && credit.license)
+      if (credit.source === 'Kullanıcı tarafından sağlandı') {
+        assert(credit.original.startsWith('eksik-urun-gorselleri/'))
+        assert.equal(credit.license, 'Doğrulanmadı')
+        assert.equal(credit.licenseUrl, '')
+      } else {
+        assert(credit.source.startsWith('https://'))
+      }
+      assert.equal(credit.src, photo.src)
+      assert.equal(photo.width, 960)
+      assert.equal(photo.height, 960)
+      assert(photo.alt.includes(product.name))
+      const base = '/images/products/' + product.id + '/' + (index + 1) + '-catalog'
+      assert.equal(photo.src, base + '.webp')
+      assert.equal(photo.thumbnail, base + '-sm.webp')
+      for (const path of [photo.src, photo.thumbnail]) {
+        const bytes = readFileSync(new URL('../public' + path, import.meta.url))
+        assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
+        const hash = createHash('sha256').update(bytes).digest('hex')
+        assert(!hashes.has(hash), path)
+        hashes.add(hash)
+      }
+    }
   }
 })

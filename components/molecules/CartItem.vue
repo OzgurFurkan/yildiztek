@@ -22,7 +22,9 @@ const icon = computed(() =>
   <li class="item">
     <NuxtLink class="product" :to="`/urun/${product.id}`">
       <div class="thumbnail">
-        <CampaignArtwork :icon="icon" index="" variant="category" />
+        <AtomsProductThumbnail :key="product.id" :images="product.images">
+          <CampaignArtwork :icon="icon" index="" variant="category" />
+        </AtomsProductThumbnail>
       </div>
       <div>
         <strong>{{ product.name }}</strong>

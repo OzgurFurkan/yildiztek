@@ -1,0 +1,2150 @@
+{
+  "changes": "Fotoğraflar oranları korunarak 960 × 960 piksel beyaz tuvale yerleştirildi. Küçük önizlemeler 360 × 360 piksel. Her iki WebP boyutuna kaynakta belirtilen lisans uygulanır. Tuval çözünürlüğü kaynak fotoğrafa yeni ayrıntı katmaz.",
+  "usage": "iFixit fotoğrafları yalnızca ticari olmayan eğitim kullanımı içindir. Depolama ve işlemci gibi dış görünüşten anlaşılmayan özellikler katalog bilgisidir.",
+  "policy": "https://about.ifixit.com/Info/Licensing",
+  "products": [
+    {
+      "id": "xiaomi-robot-vacuum-x20",
+      "name": "Xiaomi Robot Vacuum X20 Robot Süpürge",
+      "images": [
+        {
+          "src": "/images/products/xiaomi-robot-vacuum-x20/1-catalog.webp",
+          "title": "Xiaomi Robot Vacuum X20 Robot Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/xiaomi-robot-vacuum-x20.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.mi.com/global/product/xiaomi-robot-vacuum-x20/"
+    },
+    {
+      "id": "xiaomi-robot-vacuum-x20-plus",
+      "name": "Xiaomi Robot Vacuum X20+ Robot Süpürge",
+      "images": [
+        {
+          "src": "/images/products/xiaomi-robot-vacuum-x20-plus/1-catalog.webp",
+          "title": "Xiaomi Robot Vacuum X20+ Robot Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/xiaomi-robot-vacuum-x20-plus.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.mi.com/global/product/xiaomi-robot-vacuum-x20-plus/"
+    },
+    {
+      "id": "xiaomi-robot-vacuum-x20-max",
+      "name": "Xiaomi Robot Vacuum X20 Max Robot Süpürge",
+      "images": [
+        {
+          "src": "/images/products/xiaomi-robot-vacuum-x20-max/1-catalog.webp",
+          "title": "Xiaomi Robot Vacuum X20 Max Robot Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/xiaomi-robot-vacuum-x20-max.png",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.mi.com/global/product/xiaomi-robot-vacuum-x20-max/"
+    },
+    {
+      "id": "xiaomi-robot-vacuum-s20-plus",
+      "name": "Xiaomi Robot Vacuum S20+ Robot Süpürge",
+      "images": [
+        {
+          "src": "/images/products/xiaomi-robot-vacuum-s20-plus/1-catalog.webp",
+          "title": "Xiaomi Robot Vacuum S20+ Robot Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/xiaomi-robot-vacuum-s20-plus.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.mi.com/tr/product/xiaomi-robot-vacuum-s20-plus/"
+    },
+    {
+      "id": "roborock-q5-pro",
+      "name": "Roborock Q5 Pro Robot Süpürge",
+      "images": [
+        {
+          "src": "/images/products/roborock-q5-pro/1-catalog.webp",
+          "title": "Roborock Q5 Pro Robot Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/roborock-q5-pro.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://global.roborock.com/pages/roborock-q5-pro"
+    },
+    {
+      "id": "roborock-q8-max",
+      "name": "Roborock Q8 Max Robot Süpürge",
+      "images": [
+        {
+          "src": "/images/products/roborock-q8-max/1-catalog.webp",
+          "title": "Roborock Q8 Max Robot Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/roborock-q8-max.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://global.roborock.com/pages/roborock-q8-max"
+    },
+    {
+      "id": "roborock-s7-maxv",
+      "name": "Roborock S7 MaxV Robot Süpürge",
+      "images": [
+        {
+          "src": "/images/products/roborock-s7-maxv/1-catalog.webp",
+          "title": "Roborock S7 MaxV Robot Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/roborock-s7-maxv.jpeg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://global.roborock.com/pages/roborock-s7-maxv"
+    },
+    {
+      "id": "roborock-s7-max-ultra",
+      "name": "Roborock S7 Max Ultra Robot Süpürge",
+      "images": [
+        {
+          "src": "/images/products/roborock-s7-max-ultra/1-catalog.webp",
+          "title": "Roborock S7 Max Ultra",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Roborock_S7_Max_Ultra",
+          "original": "https://guide-images.cdn.ifixit.com/igi/cxsfJd5GHdyWmCsO.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "roborock-saros-z70",
+      "name": "Roborock Saros Z70 Robot Süpürge",
+      "images": [
+        {
+          "src": "/images/products/roborock-saros-z70/1-catalog.webp",
+          "title": "Roborock Saros Z70 Robot Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/roborock-saros-z70.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://global.roborock.com/pages/roborock-saros-z70"
+    },
+    {
+      "id": "roborock-qrevo-s-pro",
+      "name": "Roborock Qrevo S Pro Robot Süpürge",
+      "images": [
+        {
+          "src": "/images/products/roborock-qrevo-s-pro/1-catalog.webp",
+          "title": "Roborock Qrevo S Pro Robot Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/roborock-qrevo-s-pro.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://global.roborock.com/pages/roborock-qrevo-s-pro"
+    },
+    {
+      "id": "xiaomi-vacuum-cleaner-g20-lite",
+      "name": "Xiaomi Vacuum Cleaner G20 Lite Kablosuz Süpürge",
+      "images": [
+        {
+          "src": "/images/products/xiaomi-vacuum-cleaner-g20-lite/1-catalog.webp",
+          "title": "Xiaomi Vacuum Cleaner G20 Lite Kablosuz Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/xiaomi-vacuum-cleaner-g20-lite.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.mi.com/global/product/xiaomi-vacuum-cleaner-g20-lite/"
+    },
+    {
+      "id": "xiaomi-vacuum-cleaner-g20",
+      "name": "Xiaomi Vacuum Cleaner G20 Kablosuz Süpürge",
+      "images": [
+        {
+          "src": "/images/products/xiaomi-vacuum-cleaner-g20/1-catalog.webp",
+          "title": "Xiaomi Vacuum Cleaner G20 Kablosuz Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/xiaomi-vacuum-cleaner-g20.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.mi.com/global/product/xiaomi-vacuum-cleaner-g20/"
+    },
+    {
+      "id": "xiaomi-vacuum-cleaner-g20-max",
+      "name": "Xiaomi Vacuum Cleaner G20 Max Kablosuz Süpürge",
+      "images": [
+        {
+          "src": "/images/products/xiaomi-vacuum-cleaner-g20-max/1-catalog.webp",
+          "title": "Xiaomi Vacuum Cleaner G20 Max Kablosuz Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/xiaomi-vacuum-cleaner-g20-max.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.mi.com/global/product/xiaomi-vacuum-cleaner-g20-max/"
+    },
+    {
+      "id": "xiaomi-mi-vacuum-cleaner-g10",
+      "name": "Xiaomi Mi Vacuum Cleaner G10 Kablosuz Süpürge",
+      "images": [
+        {
+          "src": "/images/products/xiaomi-mi-vacuum-cleaner-g10/1-catalog.webp",
+          "title": "Xiaomi Mi Vacuum Cleaner G10 Kablosuz Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/xiaomi-mi-vacuum-cleaner-g10.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.mi.com/global/product/mi-vacuum-cleaner-g10/"
+    },
+    {
+      "id": "dyson-v8-absolute",
+      "name": "Dyson V8 Absolute Kablosuz Süpürge",
+      "images": [
+        {
+          "src": "/images/products/dyson-v8-absolute/1-catalog.webp",
+          "title": "Dyson V8 Absolute Kablosuz Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/dyson-v8-absolute.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.dyson.com.tr/dyson-v8-absolute-gumus-sari"
+    },
+    {
+      "id": "dyson-v8-cyclone",
+      "name": "Dyson V8 Cyclone Kablosuz Süpürge",
+      "images": [
+        {
+          "src": "/images/products/dyson-v8-cyclone/1-catalog.webp",
+          "title": "Dyson V8 Cyclone Kablosuz Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/dyson-v8-cyclone.jpeg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.dyson.com.tr/products/cord-free/v8-cyclone"
+    },
+    {
+      "id": "dyson-v10-konical",
+      "name": "Dyson V10 Konical Kablosuz Süpürge",
+      "images": [
+        {
+          "src": "/images/products/dyson-v10-konical/1-catalog.webp",
+          "title": "Dyson V10 Konical Kablosuz Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/dyson-v10-konical.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.dyson.com.tr/products/cord-free/v10-konical-kablosuz-supurge"
+    },
+    {
+      "id": "dyson-v12-detect-slim-absolute",
+      "name": "Dyson V12 Detect Slim Absolute Kablosuz Süpürge",
+      "images": [
+        {
+          "src": "/images/products/dyson-v12-detect-slim-absolute/1-catalog.webp",
+          "title": "Dyson V12 Detect Slim Absolute Kablosuz Süpürge",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Dyson_V12_Detect_Slim_Absolute",
+          "original": "https://guide-images.cdn.ifixit.com/igi/s521QiyF1RreGREi.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "dyson-v15-detect-absolute-detayli-temizlik-seti",
+      "name": "Dyson V15 Detect Absolute Detaylı Temizlik Seti Kablosuz Süpürge",
+      "images": [
+        {
+          "src": "/images/products/dyson-v15-detect-absolute-detayli-temizlik-seti/1-catalog.webp",
+          "title": "Dyson V15 Detect Absolute Detaylı Temizlik Seti Kablosuz Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/dyson-v15-detect-absolute-detayli-temizlik-seti.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.dyson.com.tr/products/cord-free/v15-detect-absolute-detayli-temizlik-seti"
+    },
+    {
+      "id": "dyson-gen5detect",
+      "name": "Dyson Gen5detect Kablosuz Süpürge",
+      "images": [
+        {
+          "src": "/images/products/dyson-gen5detect/1-catalog.webp",
+          "title": "Dyson Gen5detect Kablosuz Süpürge",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/dyson-gen5detect.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.dyson.com.tr/products/cord-free/dyson-gen5detect"
+    },
+    {
+      "id": "nespresso-inissia-black",
+      "name": "Nespresso Inissia Black Kahve Makinesi",
+      "images": [
+        {
+          "src": "/images/products/nespresso-inissia-black/1-catalog.webp",
+          "title": "Nespresso Inissia Black Kahve Makinesi",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/nespresso-inissia-black.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.nespresso.com/tr/tr/order/machines/original"
+    },
+    {
+      "id": "nespresso-essenza-mini-matte-cream-c",
+      "name": "Nespresso Essenza Mini Matte Cream C Kahve Makinesi",
+      "images": [
+        {
+          "src": "/images/products/nespresso-essenza-mini-matte-cream-c/1-catalog.webp",
+          "title": "Nespresso Essenza Mini Matte Cream C Kahve Makinesi",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/nespresso-essenza-mini-matte-cream-c.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.nespresso.com/tr/tr/order/machines/original"
+    },
+    {
+      "id": "nespresso-pixie-dark-blue-redesign",
+      "name": "Nespresso Pixie Dark Blue Redesign Kahve Makinesi",
+      "images": [
+        {
+          "src": "/images/products/nespresso-pixie-dark-blue-redesign/1-catalog.webp",
+          "title": "Nespresso Pixie Dark Blue Redesign Kahve Makinesi",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/nespresso-pixie-dark-blue-redesign.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.nespresso.com/tr/tr/order/machines/original"
+    },
+    {
+      "id": "nespresso-citiz-platinum-c-paslanmaz-celik",
+      "name": "Nespresso CitiZ Platinum C Paslanmaz Çelik Kahve Makinesi",
+      "images": [
+        {
+          "src": "/images/products/nespresso-citiz-platinum-c-paslanmaz-celik/1-catalog.webp",
+          "title": "Nespresso CitiZ Platinum C Paslanmaz Çelik Kahve Makinesi",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/nespresso-citiz-platinum-c-paslanmaz-celik.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.nespresso.com/tr/tr/order/machines/original"
+    },
+    {
+      "id": "nespresso-lattissima-one-porcelain-white",
+      "name": "Nespresso Lattissima One Porcelain White Kahve Makinesi",
+      "images": [
+        {
+          "src": "/images/products/nespresso-lattissima-one-porcelain-white/1-catalog.webp",
+          "title": "Nespresso Lattissima One Porcelain White Kahve Makinesi",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/nespresso-lattissima-one-porcelain-white.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.nespresso.com/tr/tr/order/machines/original"
+    },
+    {
+      "id": "nespresso-gran-lattissima-black",
+      "name": "Nespresso Gran Lattissima Black Kahve Makinesi",
+      "images": [
+        {
+          "src": "/images/products/nespresso-gran-lattissima-black/1-catalog.webp",
+          "title": "Nespresso Gran Lattissima Black Kahve Makinesi",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/nespresso-gran-lattissima-black.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.nespresso.com/tr/tr/order/machines/original"
+    },
+    {
+      "id": "nespresso-creatista-plus",
+      "name": "Nespresso Creatista Plus Kahve Makinesi",
+      "images": [
+        {
+          "src": "/images/products/nespresso-creatista-plus/1-catalog.webp",
+          "title": "Nespresso Creatista Plus Kahve Makinesi",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/nespresso-creatista-plus.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.nespresso.com/tr/tr/order/machines/original"
+    },
+    {
+      "id": "nespresso-creatista-pro",
+      "name": "Nespresso Creatista Pro Kahve Makinesi",
+      "images": [
+        {
+          "src": "/images/products/nespresso-creatista-pro/1-catalog.webp",
+          "title": "Nespresso Creatista Pro Kahve Makinesi",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/nespresso-creatista-pro.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.nespresso.com/tr/tr/order/machines/original"
+    },
+    {
+      "id": "delonghi-dedica-style-ec685-bk",
+      "name": "De'Longhi Dedica Style EC685.BK Kahve Makinesi",
+      "images": [
+        {
+          "src": "/images/products/delonghi-dedica-style-ec685-bk/1-catalog.webp",
+          "title": "De'Longhi Dedica Style EC685.BK Kahve Makinesi",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/delonghi-dedica-style-ec685-bk.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.delonghi.com/en/p/dedica-manual-espresso-makers-dedica-style-manual-coffee-maker-ec685.bk/EC685.BK.html"
+    },
+    {
+      "id": "delonghi-magnifica-s-ecam22-110-b",
+      "name": "De'Longhi Magnifica S ECAM22.110.B Kahve Makinesi",
+      "images": [
+        {
+          "src": "/images/products/delonghi-magnifica-s-ecam22-110-b/1-catalog.webp",
+          "title": "De'Longhi Magnifica S ECAM22.110.B Kahve Makinesi",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/delonghi-magnifica-s-ecam22-110-b.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.delonghi.com/en/p/magnifica-s-ecam22.110.b-magnifica-s-automatic-coffee-maker/ECAM22.110.B.html"
+    },
+    {
+      "id": "nintendo-switch",
+      "name": "Nintendo Switch Oyun Konsolu",
+      "images": [
+        {
+          "src": "/images/products/nintendo-switch/1-catalog.webp",
+          "title": "File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg",
+          "author": "Evan-Amos",
+          "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg",
+          "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg/960px-Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "license": "Public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg"
+        },
+        {
+          "src": "/images/products/nintendo-switch/2-catalog.webp",
+          "title": "File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg",
+          "author": "Evan-Amos",
+          "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg",
+          "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Nintendo-Switch-Console-Docked-wJoyConRB.jpg/960px-Nintendo-Switch-Console-Docked-wJoyConRB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "license": "Public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg"
+        }
+      ]
+    },
+    {
+      "id": "nintendo-switch-lite",
+      "name": "Nintendo Switch Lite Oyun Konsolu",
+      "images": [
+        {
+          "src": "/images/products/nintendo-switch-lite/1-catalog.webp",
+          "title": "Nintendo Switch Lite",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Nintendo_Switch_Lite",
+          "original": "https://guide-images.cdn.ifixit.com/igi/iFjheKct1tUPeZIo.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "nintendo-switch-oled",
+      "name": "Nintendo Switch OLED Oyun Konsolu",
+      "images": [
+        {
+          "src": "/images/products/nintendo-switch-oled/1-catalog.webp",
+          "title": "Nintendo Switch OLED Model",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Nintendo_Switch_OLED_Model",
+          "original": "https://guide-images.cdn.ifixit.com/igi/XYXD2WfAZdTqHxWC.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "nintendo-switch-2",
+      "name": "Nintendo Switch 2 Oyun Konsolu",
+      "images": [
+        {
+          "src": "/images/products/nintendo-switch-2/1-catalog.webp",
+          "title": "Nintendo Switch 2",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Nintendo_Switch_2",
+          "original": "https://guide-images.cdn.ifixit.com/igi/FDIMejFdqlTp5sXr.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        },
+        {
+          "src": "/images/products/nintendo-switch-2/2-catalog.webp",
+          "title": "File:Nintendo Switch 2 console in handheld mode.png",
+          "author": "AOMAF2024 from Wedel, Germany",
+          "source": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_console_in_handheld_mode.png",
+          "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Nintendo_Switch_2_console_in_handheld_mode.png/960px-Nintendo_Switch_2_console_in_handheld_mode.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        },
+        {
+          "src": "/images/products/nintendo-switch-2/3-catalog.webp",
+          "title": "File:Nintendo Switch 2-Konsole IL 20250606.png",
+          "author": "PantheraLeo1359531",
+          "source": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2-Konsole_IL_20250606.png",
+          "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Nintendo_Switch_2-Konsole_IL_20250606.png/960px-Nintendo_Switch_2-Konsole_IL_20250606.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-xbox-series-s-512-gb",
+      "name": "Microsoft Xbox Series S 512 GB Oyun Konsolu",
+      "images": [
+        {
+          "src": "/images/products/microsoft-xbox-series-s-512-gb/1-catalog.webp",
+          "title": "Xbox Series S",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Xbox_Series_S",
+          "original": "https://guide-images.cdn.ifixit.com/igi/Ld1Og4xaGMSiOYwd.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-xbox-series-x-1-tb",
+      "name": "Microsoft Xbox Series X 1 TB Oyun Konsolu",
+      "images": [
+        {
+          "src": "/images/products/microsoft-xbox-series-x-1-tb/1-catalog.webp",
+          "title": "Xbox Series X",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Xbox_Series_X",
+          "original": "https://guide-images.cdn.ifixit.com/igi/gqwGeLjTIp6SAXCs.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "sony-playstation-5",
+      "name": "Sony PlayStation 5 Oyun Konsolu",
+      "images": [
+        {
+          "src": "/images/products/sony-playstation-5/1-catalog.webp",
+          "title": "Sony PlayStation 5 Oyun Konsolu",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/sony-playstation-5.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.playstation.com/tr-tr/ps5/buy-now/"
+    },
+    {
+      "id": "sony-playstation-5-digital-edition",
+      "name": "Sony PlayStation 5 Digital Edition Oyun Konsolu",
+      "images": [
+        {
+          "src": "/images/products/sony-playstation-5-digital-edition/1-catalog.webp",
+          "title": "Sony PlayStation 5 Digital Edition Oyun Konsolu",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/sony-playstation-5-digital-edition.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.playstation.com/tr-tr/ps5/buy-now/"
+    },
+    {
+      "id": "sony-playstation-5-pro",
+      "name": "Sony PlayStation 5 Pro Oyun Konsolu",
+      "images": [
+        {
+          "src": "/images/products/sony-playstation-5-pro/1-catalog.webp",
+          "title": "PlayStation 5 Pro",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/PlayStation_5_Pro",
+          "original": "https://guide-images.cdn.ifixit.com/igi/4PhilJVaCrMOKgFN.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "valve-steam-deck-oled-512-gb",
+      "name": "Valve Steam Deck OLED 512 GB Oyun Konsolu",
+      "images": [
+        {
+          "src": "/images/products/valve-steam-deck-oled-512-gb/1-catalog.webp",
+          "title": "Valve Steam Deck OLED — Press Kit",
+          "author": "Valve",
+          "source": "https://www.steamdeck.com/en/press",
+          "original": "https://cdn.fastly.steamstatic.com/steamdeck/images/press/renderings/press_oled_front_english.png",
+          "license": "Doğrulanmadı",
+          "licenseUrl": "https://www.steamdeck.com/en/press"
+        }
+      ],
+      "manufacturerReference": "https://www.steamdeck.com/en/"
+    },
+    {
+      "id": "sony-wh-1000xm5",
+      "name": "Sony WH-1000XM5 Kulaklık",
+      "images": [
+        {
+          "src": "/images/products/sony-wh-1000xm5/1-catalog.webp",
+          "title": "Sony WH-1000XM5",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Sony_WH-1000XM5",
+          "original": "https://guide-images.cdn.ifixit.com/igi/YNnNBSUZxYVsNOdK.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "sony-wh-1000xm4",
+      "name": "Sony WH-1000XM4 Kulaklık",
+      "images": [
+        {
+          "src": "/images/products/sony-wh-1000xm4/1-catalog.webp",
+          "title": "Sony WH-1000XM4",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Sony_WH-1000XM4",
+          "original": "https://guide-images.cdn.ifixit.com/igi/LOVPscreny22egqt.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "sony-wh-ch720n",
+      "name": "Sony WH-CH720N Kulaklık",
+      "images": [
+        {
+          "src": "/images/products/sony-wh-ch720n/1-catalog.webp",
+          "title": "Sony WH-CH720N",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Sony_WH-CH720N",
+          "original": "https://guide-images.cdn.ifixit.com/igi/PIrdKIjh2bmJhf4K.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "sony-wh-ch520",
+      "name": "Sony WH-CH520 Kulaklık",
+      "images": [
+        {
+          "src": "/images/products/sony-wh-ch520/1-catalog.webp",
+          "title": "Sony WH-CH520 Kulaklık",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/sony-wh-ch520.png",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.sony.co.uk/headphones/products/wh-ch520"
+    },
+    {
+      "id": "sony-wf-c700n",
+      "name": "Sony WF-C700N Kulaklık",
+      "images": [
+        {
+          "src": "/images/products/sony-wf-c700n/1-catalog.webp",
+          "title": "Sony WF-C700N Kulaklık",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/sony-wf-c700n.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.sony.co.uk/electronics/support/wireless-headphones-bluetooth-headphones/wf-c700n/specifications"
+    },
+    {
+      "id": "sony-wf-1000xm5",
+      "name": "Sony WF-1000XM5 Kulaklık",
+      "images": [
+        {
+          "src": "/images/products/sony-wf-1000xm5/1-catalog.webp",
+          "title": "Sony WF-1000XM5 Kulaklık",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/sony-wf-1000xm5.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.sony.co.uk/electronics/support/wireless-headphones-bluetooth-headphones/wf-1000xm5/specifications"
+    },
+    {
+      "id": "jbl-tune-520bt",
+      "name": "JBL Tune 520BT Kulaklık",
+      "images": [
+        {
+          "src": "/images/products/jbl-tune-520bt/1-catalog.webp",
+          "title": "JBL Tune 520BT",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/JBL_Tune_520BT",
+          "original": "https://guide-images.cdn.ifixit.com/igi/McM416SR3FyZt4Qp.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "jbl-tune-770nc",
+      "name": "JBL Tune 770NC Kulaklık",
+      "images": [
+        {
+          "src": "/images/products/jbl-tune-770nc/1-catalog.webp",
+          "title": "JBL Tune 770NC",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/JBL_Tune_770NC",
+          "original": "https://guide-images.cdn.ifixit.com/igi/egPXcFdBs2GFNVCt.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "apple-airpods-pro-3",
+      "name": "Apple AirPods Pro 3 Kulaklık",
+      "images": [
+        {
+          "src": "/images/products/apple-airpods-pro-3/1-catalog.webp",
+          "title": "AirPods Pro 3",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/AirPods_Pro_3",
+          "original": "https://guide-images.cdn.ifixit.com/igi/VTEKtLD1qsUsQKDS.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "apple-airpods-max-2",
+      "name": "Apple AirPods Max 2 Kulaklık",
+      "images": [
+        {
+          "src": "/images/products/apple-airpods-max-2/1-catalog.webp",
+          "title": "AirPods Max 2",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/AirPods_Max_2",
+          "original": "https://guide-images.cdn.ifixit.com/igi/hNGGEXpB3ZwSDJSt.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "benq-gw2480",
+      "name": "BenQ GW2480 Monitör",
+      "images": [
+        {
+          "src": "/images/products/benq-gw2480/1-catalog.webp",
+          "title": "GW2480｜23.8&#34; 1080p Eye-Care IPS Monitor",
+          "author": "BenQ",
+          "source": "https://www.benq.com/en-us/monitor/home/gw2480.html",
+          "original": "https://image.benq.com/is/image/benqco/gw2480-right45-1?$ResponsivePreset$",
+          "license": "Doğrulanmadı",
+          "licenseUrl": "https://www.benq.com/en-us/monitor/home/gw2480.html"
+        }
+      ],
+      "manufacturerReference": "https://www.benq.com/en-ca/monitor/home/gw2480/spec.html"
+    },
+    {
+      "id": "benq-gw2780",
+      "name": "BenQ GW2780 Monitör",
+      "images": [
+        {
+          "src": "/images/products/benq-gw2780/1-catalog.webp",
+          "title": "GW2780｜ 27&#34; 1080p Eye-Care IPS Monitor",
+          "author": "BenQ",
+          "source": "https://www.benq.com/en-us/monitor/home/gw2780.html",
+          "original": "https://image.benq.com/is/image/benqco/gw2780-right45-2?$ResponsivePreset$",
+          "license": "Doğrulanmadı",
+          "licenseUrl": "https://www.benq.com/en-us/monitor/home/gw2780.html"
+        }
+      ],
+      "manufacturerReference": "https://www.benq.com/en-us/monitor/home/gw2780/spec.html"
+    },
+    {
+      "id": "benq-pd2705q",
+      "name": "BenQ PD2705Q Monitör",
+      "images": [
+        {
+          "src": "/images/products/benq-pd2705q/1-catalog.webp",
+          "title": "BenQ Creative Pro PD2705Q｜27-inch 2K QHD sRGB HDR10 USB Type-C Designer Monitor ",
+          "author": "BenQ",
+          "source": "https://www.benq.com/en-us/monitor/creative-pro/pd2705q.html",
+          "original": "https://image.benq.com/is/image/benqco/pd2705q-right45-3?$ResponsivePreset$",
+          "license": "Doğrulanmadı",
+          "licenseUrl": "https://www.benq.com/en-us/monitor/creative-pro/pd2705q.html"
+        }
+      ],
+      "manufacturerReference": "https://www.benq.com/en-us/business/monitor/pd2705q/specifications.html"
+    },
+    {
+      "id": "benq-pd3205u",
+      "name": "BenQ PD3205U Monitör",
+      "images": [
+        {
+          "src": "/images/products/benq-pd3205u/1-catalog.webp",
+          "title": "PD3205U Specifications",
+          "author": "BenQ",
+          "source": "https://www.benq.com/en-us/monitor/creative-pro/pd3205u/spec.html",
+          "original": "https://image.benq.com/is/image/benqco/pd3205u-right45-2?$ResponsivePreset$",
+          "license": "Doğrulanmadı",
+          "licenseUrl": "https://www.benq.com/en-us/monitor/creative-pro/pd3205u/spec.html"
+        }
+      ],
+      "manufacturerReference": "https://www.benq.com/en-us/monitor/creative-pro/pd3205u/spec.html"
+    },
+    {
+      "id": "dell-p2725h",
+      "name": "Dell P2725H Monitör",
+      "images": [
+        {
+          "src": "/images/products/dell-p2725h/1-catalog.webp",
+          "title": "Dell P2725H Monitör",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/dell-p2725h.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.dell.com/en-us/shop/dell-27-monitor-p2725h/apd/210-bmfj/monitors-monitor-accessories"
+    },
+    {
+      "id": "dell-s2722qc",
+      "name": "Dell S2722QC Monitör",
+      "images": [
+        {
+          "src": "/images/products/dell-s2722qc/1-catalog.webp",
+          "title": "Dell S2722QC Monitör",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/dell-s2722qc.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://downloads.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_electronics_accessories_monitor/esuprt_monitor_s_series/dell-s2722qc-monitor_user%27s-guide_en-us.pdf#page=15"
+    },
+    {
+      "id": "dell-ultrasharp-u2723qe",
+      "name": "Dell UltraSharp U2723QE Monitör",
+      "images": [
+        {
+          "src": "/images/products/dell-ultrasharp-u2723qe/1-catalog.webp",
+          "title": "Dell UltraSharp U2723QE Monitör",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/dell-ultrasharp-u2723qe.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe/apd/210-bdpf/monitors"
+    },
+    {
+      "id": "dell-ultrasharp-u3223qe",
+      "name": "Dell UltraSharp U3223QE Monitör",
+      "images": [
+        {
+          "src": "/images/products/dell-ultrasharp-u3223qe/1-catalog.webp",
+          "title": "Dell UltraSharp U3223QE Monitör",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/dell-ultrasharp-u3223qe.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.dell.com/en-us/shop/dell-ultrasharp-32-4k-usb-c-hub-monitor-u3223qe/apd/210-bdph/monitors-monitor-accessories"
+    },
+    {
+      "id": "apple-studio-display",
+      "name": "Apple Studio Display Monitör",
+      "images": [
+        {
+          "src": "/images/products/apple-studio-display/1-catalog.webp",
+          "title": "Studio Display",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Studio_Display",
+          "original": "https://guide-images.cdn.ifixit.com/igi/DsfkuoKCSeSyOTnA.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "apple-studio-display-xdr",
+      "name": "Apple Studio Display XDR Monitör",
+      "images": [
+        {
+          "src": "/images/products/apple-studio-display-xdr/1-catalog.webp",
+          "title": "Apple Studio Display XDR Monitör",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/apple-studio-display-xdr.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.apple.com/tr/shop/buy-mac/studio-display-xdr"
+    },
+    {
+      "id": "apple-iphone-17e-256-gb",
+      "name": "Apple iPhone 17e 256 GB Akıllı Telefon",
+      "images": [
+        {
+          "src": "/images/products/apple-iphone-17e-256-gb/1-catalog.webp",
+          "title": "iPhone 17e",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/iPhone_17e",
+          "original": "https://guide-images.cdn.ifixit.com/igi/vhkoAOjuP3mHIs3P.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "apple-iphone-17-256-gb",
+      "name": "Apple iPhone 17 256 GB Akıllı Telefon",
+      "images": [
+        {
+          "src": "/images/products/apple-iphone-17-256-gb/1-catalog.webp",
+          "title": "iPhone 17",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/iPhone_17",
+          "original": "https://guide-images.cdn.ifixit.com/igi/AxomTUVHQiqUZIAv.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "apple-iphone-air-256-gb",
+      "name": "Apple iPhone Air 256 GB Akıllı Telefon",
+      "images": [
+        {
+          "src": "/images/products/apple-iphone-air-256-gb/1-catalog.webp",
+          "title": "iPhone Air",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/iPhone_Air",
+          "original": "https://guide-images.cdn.ifixit.com/igi/Wf5rELsuTPFYibSK.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "apple-iphone-17-pro",
+      "name": "Apple iPhone 17 Pro Akıllı Telefon",
+      "images": [
+        {
+          "src": "/images/products/apple-iphone-17-pro/1-catalog.webp",
+          "title": "iPhone 17 Pro",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/iPhone_17_Pro",
+          "original": "https://guide-images.cdn.ifixit.com/igi/NAGAl1TMk3f4sqOV.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "apple-iphone-17-pro-max",
+      "name": "Apple iPhone 17 Pro Max Akıllı Telefon",
+      "images": [
+        {
+          "src": "/images/products/apple-iphone-17-pro-max/1-catalog.webp",
+          "title": "iPhone 17 Pro Max",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/iPhone_17_Pro_Max",
+          "original": "https://guide-images.cdn.ifixit.com/igi/tHpG5VklpbKHnVFt.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "samsung-galaxy-s25",
+      "name": "Samsung Galaxy S25 Akıllı Telefon",
+      "images": [
+        {
+          "src": "/images/products/samsung-galaxy-s25/1-catalog.webp",
+          "title": "Samsung Galaxy S25",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Samsung_Galaxy_S25",
+          "original": "https://guide-images.cdn.ifixit.com/igi/U2pHZegTIUdaNYoe.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "samsung-galaxy-s25-plus",
+      "name": "Samsung Galaxy S25+ Akıllı Telefon",
+      "images": [
+        {
+          "src": "/images/products/samsung-galaxy-s25-plus/1-catalog.webp",
+          "title": "Samsung Galaxy S25 Plus",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Samsung_Galaxy_S25_Plus",
+          "original": "https://guide-images.cdn.ifixit.com/igi/SRqWJ5cMooLUeZeK.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "samsung-galaxy-s25-ultra",
+      "name": "Samsung Galaxy S25 Ultra Akıllı Telefon",
+      "images": [
+        {
+          "src": "/images/products/samsung-galaxy-s25-ultra/1-catalog.webp",
+          "title": "Samsung Galaxy S25 Ultra",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Samsung_Galaxy_S25_Ultra",
+          "original": "https://guide-images.cdn.ifixit.com/igi/OTUmCXWAwiFX16Ky.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "samsung-galaxy-a36-5g",
+      "name": "Samsung Galaxy A36 5G Akıllı Telefon",
+      "images": [
+        {
+          "src": "/images/products/samsung-galaxy-a36-5g/1-catalog.webp",
+          "title": "Samsung Galaxy A36 5G Akıllı Telefon",
+          "author": "Samsung",
+          "source": "https://www.samsung.com/tr/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366bzkdtur/buy/",
+          "original": "https://images.samsung.com/is/image/samsung/p6pim/tr/sm-a366bzkdtur/gallery/tr-galaxy-a36-5g-sm-a366-sm-a366bzkdtur-thumb-545454752?wid=1200&fmt=png-alpha",
+          "license": "Doğrulanmadı",
+          "licenseUrl": "https://www.samsung.com/tr/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366bzkdtur/buy/"
+        }
+      ],
+      "manufacturerReference": "https://news.samsung.com/tr/samsung-yeni-galaxy-a-serisi-ile-herkes-icin-yapay-zeka-vizyonunu-bir-adim-ileri-tasiyor"
+    },
+    {
+      "id": "samsung-galaxy-a56-5g",
+      "name": "Samsung Galaxy A56 5G Akıllı Telefon",
+      "images": [
+        {
+          "src": "/images/products/samsung-galaxy-a56-5g/1-catalog.webp",
+          "title": "Samsung Galaxy A56 5G",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Samsung_Galaxy_A56_5G",
+          "original": "https://guide-images.cdn.ifixit.com/igi/P2ZNQKhEHWhQKoLX.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "apple-macbook-air-13-m3",
+      "name": "Apple MacBook Air 13 M3 Dizüstü Bilgisayar",
+      "images": [
+        {
+          "src": "/images/products/apple-macbook-air-13-m3/1-catalog.webp",
+          "title": "MacBook Air 13\" 2024",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/MacBook_Air_13%22_2024",
+          "original": "https://guide-images.cdn.ifixit.com/igi/EgP4W5KAURKuoYIW.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "apple-macbook-air-15-m3",
+      "name": "Apple MacBook Air 15 M3 Dizüstü Bilgisayar",
+      "images": [
+        {
+          "src": "/images/products/apple-macbook-air-15-m3/1-catalog.webp",
+          "title": "MacBook Air 15\" 2024",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/MacBook_Air_15%22_2024",
+          "original": "https://guide-images.cdn.ifixit.com/igi/X5WTAuf4LAyhKm1b.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "apple-macbook-air-13-m4",
+      "name": "Apple MacBook Air 13 M4 Dizüstü Bilgisayar",
+      "images": [
+        {
+          "src": "/images/products/apple-macbook-air-13-m4/1-catalog.webp",
+          "title": "MacBook Air 13\" 2025",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/MacBook_Air_13%22_2025",
+          "original": "https://guide-images.cdn.ifixit.com/igi/CISNoaBMhG4q2afF.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "apple-macbook-air-15-m4",
+      "name": "Apple MacBook Air 15 M4 Dizüstü Bilgisayar",
+      "images": [
+        {
+          "src": "/images/products/apple-macbook-air-15-m4/1-catalog.webp",
+          "title": "MacBook Air 15\" 2025",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/MacBook_Air_15%22_2025",
+          "original": "https://guide-images.cdn.ifixit.com/igi/lHfFYFrUFDBG6ayw.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "apple-macbook-air-13-m5",
+      "name": "Apple MacBook Air 13 M5 Dizüstü Bilgisayar",
+      "images": [
+        {
+          "src": "/images/products/apple-macbook-air-13-m5/1-catalog.webp",
+          "title": "Apple MacBook Air 13 M5 Dizüstü Bilgisayar",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/apple-macbook-air-13-m5.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.apple.com/tr/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/"
+    },
+    {
+      "id": "apple-macbook-air-15-m5",
+      "name": "Apple MacBook Air 15 M5 Dizüstü Bilgisayar",
+      "images": [
+        {
+          "src": "/images/products/apple-macbook-air-15-m5/1-catalog.webp",
+          "title": "Apple MacBook Air 15 M5 Dizüstü Bilgisayar",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/apple-macbook-air-15-m5.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.apple.com/tr/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/"
+    },
+    {
+      "id": "apple-macbook-pro-14-m4",
+      "name": "Apple MacBook Pro 14 M4 Dizüstü Bilgisayar",
+      "images": [
+        {
+          "src": "/images/products/apple-macbook-pro-14-m4/1-catalog.webp",
+          "title": "MacBook Pro 14\" Late 2024 M4",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/MacBook_Pro_14%22_Late_2024_M4",
+          "original": "https://guide-images.cdn.ifixit.com/igi/H1cQTeqPsIGeC5Fo.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "apple-macbook-pro-16-m4-pro",
+      "name": "Apple MacBook Pro 16 M4 Pro Dizüstü Bilgisayar",
+      "images": [
+        {
+          "src": "/images/products/apple-macbook-pro-16-m4-pro/1-catalog.webp",
+          "title": "MacBook Pro 16\" 2024 (M4)",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/MacBook_Pro_16%22_2024_%28M4%29",
+          "original": "https://guide-images.cdn.ifixit.com/igi/DO1P5TRPqW4Agpta.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "asus-vivobook-15-x1504",
+      "name": "ASUS Vivobook 15 X1504 Dizüstü Bilgisayar",
+      "images": [
+        {
+          "src": "/images/products/asus-vivobook-15-x1504/1-catalog.webp",
+          "title": "ASUS Vivobook 15 X1504 Dizüstü Bilgisayar",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/asus-vivobook-15-x1504.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.asus.com/tr/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/"
+    },
+    {
+      "id": "asus-zenbook-14-oled-ux3405",
+      "name": "ASUS Zenbook 14 OLED UX3405 Dizüstü Bilgisayar",
+      "images": [
+        {
+          "src": "/images/products/asus-zenbook-14-oled-ux3405/1-catalog.webp",
+          "title": "ASUS Zenbook 14 OLED UX3405 Dizüstü Bilgisayar",
+          "author": "ASUS",
+          "source": "https://press.asus.com/media/photos/119/albums/635/",
+          "original": "https://press.asus.com/assets/w_1555,h_1555/db774f50-1898-471f-9b91-43810157efd4/Zenbook%2014%20OLED_UX3405MA_Product%20photo_3B_Ponder%20Blue_04.PNG",
+          "license": "Doğrulanmadı",
+          "licenseUrl": "https://press.asus.com/media/photos/119/albums/635/"
+        }
+      ],
+      "manufacturerReference": "https://shop.asus.com/tr/asus-zenbook-14-oled-ux3405.html"
+    },
+    {
+      "id": "apple-watch-se-3-40-mm",
+      "name": "Apple Watch SE 3 40 mm Akıllı Saat",
+      "images": [
+        {
+          "src": "/images/products/apple-watch-se-3-40-mm/1-catalog.webp",
+          "title": "Apple Watch SE 3 40 mm Akıllı Saat",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/apple-watch-se-3-40-mm.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://support.apple.com/tr-tr/125094"
+    },
+    {
+      "id": "apple-watch-series-10-42-mm",
+      "name": "Apple Watch Series 10 42 mm Akıllı Saat",
+      "images": [
+        {
+          "src": "/images/products/apple-watch-series-10-42-mm/1-catalog.webp",
+          "title": "Apple Watch Series 10 42 mm Akıllı Saat",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/apple-watch-series-10-42-mm.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://support.apple.com/tr-tr/121202"
+    },
+    {
+      "id": "apple-watch-series-11-42-mm",
+      "name": "Apple Watch Series 11 42 mm Akıllı Saat",
+      "images": [
+        {
+          "src": "/images/products/apple-watch-series-11-42-mm/1-catalog.webp",
+          "title": "Apple Watch Series 11 42 mm Akıllı Saat",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/apple-watch-series-11-42-mm.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://support.apple.com/tr-tr/125093"
+    },
+    {
+      "id": "apple-watch-ultra-3",
+      "name": "Apple Watch Ultra 3 Akıllı Saat",
+      "images": [
+        {
+          "src": "/images/products/apple-watch-ultra-3/1-catalog.webp",
+          "title": "Apple Watch Ultra 3",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Apple_Watch_Ultra_3",
+          "original": "https://guide-images.cdn.ifixit.com/igi/FgPTjGZUCXtGqSaP.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "samsung-galaxy-watch7-40-mm",
+      "name": "Samsung Galaxy Watch7 40 mm Akıllı Saat",
+      "images": [
+        {
+          "src": "/images/products/samsung-galaxy-watch7-40-mm/1-catalog.webp",
+          "title": "Samsung Galaxy Watch7 40 mm Akıllı Saat",
+          "author": "Samsung",
+          "source": "https://www.samsung.com/tr/watches/galaxy-watch/galaxy-watch7-40mm-cream-bluetooth-sm-l300nzeatur/buy/",
+          "original": "https://images.samsung.com/is/image/samsung/p6pim/tr/2407/gallery/tr-galaxy-watch7-l300-sm-l300nzeatur-thumb-542222049?wid=1200&fmt=png-alpha",
+          "license": "Doğrulanmadı",
+          "licenseUrl": "https://www.samsung.com/tr/watches/galaxy-watch/galaxy-watch7-40mm-cream-bluetooth-sm-l300nzeatur/buy/"
+        }
+      ],
+      "manufacturerReference": "https://www.samsung.com/uk/business/watches/galaxy-watch/galaxy-watch7-40mm-cream-bluetooth-sm-l300nzeaeua/"
+    },
+    {
+      "id": "samsung-galaxy-watch7-44-mm",
+      "name": "Samsung Galaxy Watch7 44 mm Akıllı Saat",
+      "images": [
+        {
+          "src": "/images/products/samsung-galaxy-watch7-44-mm/1-catalog.webp",
+          "title": "Samsung Galaxy Watch7 — Silver",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Samsung_Galaxy_Watch_7",
+          "original": "https://guide-images.cdn.ifixit.com/igi/YmoZ1qFLFAwIuIul.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "samsung-galaxy-watch8-40-mm",
+      "name": "Samsung Galaxy Watch8 40 mm Akıllı Saat",
+      "images": [
+        {
+          "src": "/images/products/samsung-galaxy-watch8-40-mm/1-catalog.webp",
+          "title": "Samsung Galaxy Watch8 40 mm Akıllı Saat",
+          "author": "Samsung",
+          "source": "https://www.samsung.com/tr/watches/galaxy-watch/galaxy-watch8-40mm-silver-bluetooth-sm-l320nzsatur/buy/",
+          "original": "https://images.samsung.com/is/image/samsung/p6pim/tr/f2507/gallery/tr-galaxy-watch8-l320-sm-l320nzsatur-thumb-547652902?wid=1200&fmt=png-alpha",
+          "license": "Doğrulanmadı",
+          "licenseUrl": "https://www.samsung.com/tr/watches/galaxy-watch/galaxy-watch8-40mm-silver-bluetooth-sm-l320nzsatur/buy/"
+        }
+      ],
+      "manufacturerReference": "https://www.samsung.com/tr/watches/galaxy-watch/galaxy-watch8-40mm-silver-bluetooth-sm-l320nzsatur/buy/"
+    },
+    {
+      "id": "samsung-galaxy-watch8-44-mm",
+      "name": "Samsung Galaxy Watch8 44 mm Akıllı Saat",
+      "images": [
+        {
+          "src": "/images/products/samsung-galaxy-watch8-44-mm/1-catalog.webp",
+          "title": "Samsung Galaxy Watch8 44 mm Akıllı Saat",
+          "author": "Samsung",
+          "source": "https://www.samsung.com/tr/watches/galaxy-watch/galaxy-watch8-44mm-graphite-bluetooth-sm-l330ndaatur/buy/",
+          "original": "https://images.samsung.com/is/image/samsung/p6pim/tr/f2507/gallery/tr-galaxy-watch8-l330-sm-l330ndaatur-thumb-547652944?wid=1200&fmt=png-alpha",
+          "license": "Doğrulanmadı",
+          "licenseUrl": "https://www.samsung.com/tr/watches/galaxy-watch/galaxy-watch8-44mm-graphite-bluetooth-sm-l330ndaatur/buy/"
+        }
+      ],
+      "manufacturerReference": "https://www.samsung.com/tr/watches/galaxy-watch/galaxy-watch8-44mm-graphite-bluetooth-sm-l330ndaatur/buy/"
+    },
+    {
+      "id": "samsung-galaxy-watch8-classic-46-mm",
+      "name": "Samsung Galaxy Watch8 Classic 46 mm Akıllı Saat",
+      "images": [
+        {
+          "src": "/images/products/samsung-galaxy-watch8-classic-46-mm/1-catalog.webp",
+          "title": "Samsung Galaxy Watch8 Classic 46 mm Akıllı Saat",
+          "author": "Samsung",
+          "source": "https://www.samsung.com/tr/watches/galaxy-watch/galaxy-watch8-classic-46mm-black-bluetooth-sm-l500nzkatur/buy/",
+          "original": "https://images.samsung.com/is/image/samsung/p6pim/tr/f2507/gallery/tr-galaxy-watch8-classic-l500-sm-l500nzkatur-thumb-547652248?wid=1200&fmt=png-alpha",
+          "license": "Doğrulanmadı",
+          "licenseUrl": "https://www.samsung.com/tr/watches/galaxy-watch/galaxy-watch8-classic-46mm-black-bluetooth-sm-l500nzkatur/buy/"
+        }
+      ],
+      "manufacturerReference": "https://www.samsung.com/tr/watches/galaxy-watch/galaxy-watch8-classic-46mm-black-bluetooth-sm-l500nzkatur/buy/"
+    },
+    {
+      "id": "samsung-galaxy-watch-ultra-47-mm",
+      "name": "Samsung Galaxy Watch Ultra 47 mm Akıllı Saat",
+      "images": [
+        {
+          "src": "/images/products/samsung-galaxy-watch-ultra-47-mm/1-catalog.webp",
+          "title": "Samsung Galaxy Watch Ultra",
+          "author": "iFixit",
+          "source": "https://www.ifixit.com/Device/Samsung_Galaxy_Watch_Ultra",
+          "original": "https://guide-images.cdn.ifixit.com/igi/YFtPkbPK5BficxNF.large",
+          "license": "CC BY-NC-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "lg-oled-evo-c4-oled42c4pua",
+      "name": "LG OLED evo C4 OLED42C4PUA Televizyon",
+      "images": [
+        {
+          "src": "/images/products/lg-oled-evo-c4-oled42c4pua/1-catalog.webp",
+          "title": "LG OLED evo C4 OLED42C4PUA Televizyon",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/lg-oled-evo-c4-oled42c4pua.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup"
+    },
+    {
+      "id": "lg-oled-evo-c4-oled48c4pua",
+      "name": "LG OLED evo C4 OLED48C4PUA Televizyon",
+      "images": [
+        {
+          "src": "/images/products/lg-oled-evo-c4-oled48c4pua/1-catalog.webp",
+          "title": "LG OLED evo C4 OLED48C4PUA Televizyon",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/lg-oled-evo-c4-oled48c4pua.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup"
+    },
+    {
+      "id": "lg-oled-evo-c4-oled55c4pua",
+      "name": "LG OLED evo C4 OLED55C4PUA Televizyon",
+      "images": [
+        {
+          "src": "/images/products/lg-oled-evo-c4-oled55c4pua/1-catalog.webp",
+          "title": "LG OLED evo C4 OLED55C4PUA Televizyon",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/lg-oled-evo-c4-oled55c4pua.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup"
+    },
+    {
+      "id": "lg-oled-evo-c4-oled65c4pua",
+      "name": "LG OLED evo C4 OLED65C4PUA Televizyon",
+      "images": [
+        {
+          "src": "/images/products/lg-oled-evo-c4-oled65c4pua/1-catalog.webp",
+          "title": "LG OLED evo C4 OLED65C4PUA Televizyon",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/lg-oled-evo-c4-oled65c4pua.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup"
+    },
+    {
+      "id": "lg-oled-evo-c4-oled77c4pua",
+      "name": "LG OLED evo C4 OLED77C4PUA Televizyon",
+      "images": [
+        {
+          "src": "/images/products/lg-oled-evo-c4-oled77c4pua/1-catalog.webp",
+          "title": "LG OLED evo C4 OLED77C4PUA Televizyon",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/lg-oled-evo-c4-oled77c4pua.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup"
+    },
+    {
+      "id": "lg-oled-evo-g4-oled55g4sub",
+      "name": "LG OLED evo G4 OLED55G4SUB Televizyon",
+      "images": [
+        {
+          "src": "/images/products/lg-oled-evo-g4-oled55g4sub/1-catalog.webp",
+          "title": "LG OLED evo G4 OLED55G4SUB Televizyon",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/lg-oled-evo-g4-oled55g4sub.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup"
+    },
+    {
+      "id": "lg-oled-evo-g4-oled65g4sub",
+      "name": "LG OLED evo G4 OLED65G4SUB Televizyon",
+      "images": [
+        {
+          "src": "/images/products/lg-oled-evo-g4-oled65g4sub/1-catalog.webp",
+          "title": "LG OLED evo G4 OLED65G4SUB Televizyon",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/lg-oled-evo-g4-oled65g4sub.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup"
+    },
+    {
+      "id": "lg-oled-evo-g4-oled77g4wua",
+      "name": "LG OLED evo G4 OLED77G4WUA Televizyon",
+      "images": [
+        {
+          "src": "/images/products/lg-oled-evo-g4-oled77g4wua/1-catalog.webp",
+          "title": "LG OLED evo G4 OLED77G4WUA Televizyon",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/lg-oled-evo-g4-oled77g4wua.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup"
+    },
+    {
+      "id": "samsung-q60d-qe55q60dauxtk",
+      "name": "Samsung Q60D QE55Q60DAUXTK Televizyon",
+      "images": [
+        {
+          "src": "/images/products/samsung-q60d-qe55q60dauxtk/1-catalog.webp",
+          "title": "Samsung Q60D QE55Q60DAUXTK Televizyon",
+          "author": "Samsung",
+          "source": "https://www.samsung.com/tr/business/tvs/qled-tv/q60d-55-inch-qled-4k-tizen-os-smart-tv-qe55q60dauxtk/",
+          "original": "https://images.samsung.com/is/image/samsung/p6pim/tr/qe55q60dauxtk/gallery/tr-qled-q60d-504767-qe55q60dauxtk-thumb-541172748?wid=1200&fmt=png-alpha",
+          "license": "Doğrulanmadı",
+          "licenseUrl": "https://www.samsung.com/tr/business/tvs/qled-tv/q60d-55-inch-qled-4k-tizen-os-smart-tv-qe55q60dauxtk/"
+        }
+      ],
+      "manufacturerReference": "https://www.samsung.com/tr/business/tvs/qled-tv/q60d-55-inch-qled-4k-tizen-os-smart-tv-qe55q60dauxtk/"
+    },
+    {
+      "id": "samsung-q60d-qe65q60dauxtk",
+      "name": "Samsung Q60D QE65Q60DAUXTK Televizyon",
+      "images": [
+        {
+          "src": "/images/products/samsung-q60d-qe65q60dauxtk/1-catalog.webp",
+          "title": "Samsung Q60D QE65Q60DAUXTK Televizyon",
+          "author": "Bilinmiyor",
+          "source": "Kullanıcı tarafından sağlandı",
+          "original": "eksik-urun-gorselleri/samsung-q60d-qe65q60dauxtk.jpg",
+          "license": "Doğrulanmadı",
+          "licenseUrl": ""
+        }
+      ],
+      "manufacturerReference": "https://www.samsung.com/tr/tvs/qled-tv/q60d-65-inch-qled-4k-tizen-os-smart-tv-qe65q60dauxtk/"
+    }
+  ],
+  "qualityReview": {
+    "reviewed": "2026-12-23",
+    "existingProducts": 41,
+    "retainedPrimary": 31,
+    "replacedPrimary": 2,
+    "newPrimary": 2,
+    "withdrawnWithoutReplacement": 8,
+    "missing": 65
+  },
+  "rightsReview": [
+    {
+      "source": "https://www.samsungmobilepress.com/terms",
+      "note": "Kişisel ve bilgilendirme amaçlı kullanım koşulları incelendi. Eğitim mağazası kataloğunda yeniden yayına izin doğrulanamadı."
+    },
+    {
+      "source": "https://www.steamdeck.com/en/press",
+      "note": "Medya kiti bulundu. Eğitim mağazası kataloğuna aktarım için açık izin doğrulanamadı."
+    },
+    {
+      "source": "https://www.mi.com/global/about/mediakit/",
+      "note": "Medya kiti incelendi. Eksik X20 ve G20 modelleri için uygun fotoğraf ve yeniden kullanım izni birlikte doğrulanamadı."
+    },
+    {
+      "source": "https://www.mi.com/global/about/agreement/",
+      "note": "9.3.2 incelemesinde site içeriklerinin kopyalanması ve yayımlanmasına ilişkin açık kısıt görüldü."
+    },
+    {
+      "source": "https://www.lg.com/us/terms",
+      "note": "9.3.2 kapsamında açık yeniden yayın kısıtları nedeniyle LG ABD ürün sayfası görselleri kullanılmadı."
+    },
+    {
+      "source": "https://www.nespresso.com/ae/en/terms-conditions",
+      "note": "Kişisel kullanım şartı nedeniyle Nespresso adayları kullanılmadı."
+    },
+    {
+      "source": "https://global.roborock.com/pages/user-agreement",
+      "note": "Resmî site içeriğinde açık yeniden yayın kısıtı nedeniyle Roborock adayları alınmadı."
+    },
+    {
+      "source": "https://www.prnewswire.com/terms-of-use/",
+      "note": "Sony basın dağıtım sayfasındaki adaylar açık yeniden yayın kısıtı nedeniyle alınmadı."
+    },
+    {
+      "source": "https://www.samsung.com/tr/info/legal/",
+      "note": "Samsung Türkiye koşulları incelendi. Eklenen model kodlu galeri görsellerinin yeniden yayın izni Doğrulanmadı olarak kaydedildi."
+    }
+  ],
+  "coverageReview": {
+    "reviewed": "2026-12-23",
+    "previouslyApproved": 35,
+    "added": 5,
+    "missing": 60
+  },
+  "batchReview": {
+    "reviewed": "2026-12-23",
+    "scanned": 60,
+    "previouslyApproved": 40,
+    "added": 7,
+    "missing": 53,
+    "officialSources": [
+      {
+        "id": "xiaomi-robot-vacuum-x20",
+        "source": "https://www.mi.com/global/product/xiaomi-robot-vacuum-x20/",
+        "status": 200,
+        "productImages": 1,
+        "openGraph": 1,
+        "cdnCandidates": 111
+      },
+      {
+        "id": "xiaomi-robot-vacuum-x20-plus",
+        "source": "https://www.mi.com/global/product/xiaomi-robot-vacuum-x20-plus/",
+        "status": 200,
+        "productImages": 1,
+        "openGraph": 1,
+        "cdnCandidates": 115
+      },
+      {
+        "id": "xiaomi-robot-vacuum-x20-max",
+        "source": "https://www.mi.com/global/product/xiaomi-robot-vacuum-x20-max/",
+        "status": 200,
+        "productImages": 1,
+        "openGraph": 1,
+        "cdnCandidates": 101
+      },
+      {
+        "id": "xiaomi-robot-vacuum-s20-plus",
+        "source": "https://www.mi.com/tr/product/xiaomi-robot-vacuum-s20-plus/",
+        "status": 200,
+        "productImages": 1,
+        "openGraph": 1,
+        "cdnCandidates": 80
+      },
+      {
+        "id": "roborock-q5-pro",
+        "source": "https://global.roborock.com/pages/roborock-q5-pro",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 2,
+        "cdnCandidates": 107
+      },
+      {
+        "id": "roborock-q8-max",
+        "source": "https://global.roborock.com/pages/roborock-q8-max",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 2,
+        "cdnCandidates": 113
+      },
+      {
+        "id": "roborock-s7-maxv",
+        "source": "https://global.roborock.com/pages/roborock-s7-maxv",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 2,
+        "cdnCandidates": 134
+      },
+      {
+        "id": "roborock-saros-z70",
+        "source": "https://global.roborock.com/pages/roborock-saros-z70",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 2,
+        "cdnCandidates": 179
+      },
+      {
+        "id": "roborock-qrevo-s-pro",
+        "source": "https://global.roborock.com/pages/roborock-qrevo-s-pro",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 2,
+        "cdnCandidates": 178
+      },
+      {
+        "id": "xiaomi-vacuum-cleaner-g20-lite",
+        "source": "https://www.mi.com/global/product/xiaomi-vacuum-cleaner-g20-lite/",
+        "status": 200,
+        "productImages": 1,
+        "openGraph": 1,
+        "cdnCandidates": 57
+      },
+      {
+        "id": "xiaomi-vacuum-cleaner-g20",
+        "source": "https://www.mi.com/global/product/xiaomi-vacuum-cleaner-g20/",
+        "status": 200,
+        "productImages": 1,
+        "openGraph": 1,
+        "cdnCandidates": 67
+      },
+      {
+        "id": "xiaomi-vacuum-cleaner-g20-max",
+        "source": "https://www.mi.com/global/product/xiaomi-vacuum-cleaner-g20-max/",
+        "status": 200,
+        "productImages": 1,
+        "openGraph": 1,
+        "cdnCandidates": 99
+      },
+      {
+        "id": "xiaomi-mi-vacuum-cleaner-g10",
+        "source": "https://www.mi.com/global/product/mi-vacuum-cleaner-g10/",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 41
+      },
+      {
+        "id": "dyson-v8-absolute",
+        "source": "https://www.dyson.com.tr/dyson-v8-absolute-gumus-sari",
+        "status": "403 null",
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 0
+      },
+      {
+        "id": "dyson-v8-cyclone",
+        "source": "https://www.dyson.com.tr/products/cord-free/v8-cyclone",
+        "status": "403 null",
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 0
+      },
+      {
+        "id": "dyson-v10-konical",
+        "source": "https://www.dyson.com.tr/products/cord-free/v10-konical-kablosuz-supurge",
+        "status": "403 null",
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 0
+      },
+      {
+        "id": "dyson-v15-detect-absolute-detayli-temizlik-seti",
+        "source": "https://www.dyson.com.tr/products/cord-free/v15-detect-absolute-detayli-temizlik-seti",
+        "status": "403 null",
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 0
+      },
+      {
+        "id": "dyson-gen5detect",
+        "source": "https://www.dyson.com.tr/products/cord-free/dyson-gen5detect",
+        "status": "403 null",
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 0
+      },
+      {
+        "id": "nespresso-inissia-black",
+        "source": "https://www.nespresso.com/tr/tr/order/machines/original",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 9
+      },
+      {
+        "id": "nespresso-essenza-mini-matte-cream-c",
+        "source": "https://www.nespresso.com/tr/tr/order/machines/original",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 9
+      },
+      {
+        "id": "nespresso-pixie-dark-blue-redesign",
+        "source": "https://www.nespresso.com/tr/tr/order/machines/original",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 9
+      },
+      {
+        "id": "nespresso-citiz-platinum-c-paslanmaz-celik",
+        "source": "https://www.nespresso.com/tr/tr/order/machines/original",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 9
+      },
+      {
+        "id": "nespresso-lattissima-one-porcelain-white",
+        "source": "https://www.nespresso.com/tr/tr/order/machines/original",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 9
+      },
+      {
+        "id": "nespresso-gran-lattissima-black",
+        "source": "https://www.nespresso.com/tr/tr/order/machines/original",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 9
+      },
+      {
+        "id": "nespresso-creatista-plus",
+        "source": "https://www.nespresso.com/tr/tr/order/machines/original",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 9
+      },
+      {
+        "id": "nespresso-creatista-pro",
+        "source": "https://www.nespresso.com/tr/tr/order/machines/original",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 9
+      },
+      {
+        "id": "delonghi-dedica-style-ec685-bk",
+        "source": "https://www.delonghi.com/en/p/dedica-manual-espresso-makers-dedica-style-manual-coffee-maker-ec685.bk/EC685.BK.html",
+        "status": 200,
+        "productImages": 1,
+        "openGraph": 0,
+        "cdnCandidates": 37
+      },
+      {
+        "id": "delonghi-magnifica-s-ecam22-110-b",
+        "source": "https://www.delonghi.com/en/p/magnifica-s-ecam22.110.b-magnifica-s-automatic-coffee-maker/ECAM22.110.B.html",
+        "status": 200,
+        "productImages": 1,
+        "openGraph": 0,
+        "cdnCandidates": 37
+      },
+      {
+        "id": "sony-playstation-5",
+        "source": "https://www.playstation.com/tr-tr/ps5/buy-now/",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 0
+      },
+      {
+        "id": "sony-playstation-5-digital-edition",
+        "source": "https://www.playstation.com/tr-tr/ps5/buy-now/",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 0
+      },
+      {
+        "id": "sony-wh-ch520",
+        "source": "https://www.sony.co.uk/headphones/products/wh-ch520",
+        "status": 200,
+        "productImages": 8,
+        "openGraph": 1,
+        "cdnCandidates": 1
+      },
+      {
+        "id": "sony-wf-c700n",
+        "source": "https://www.sony.co.uk/electronics/support/wireless-headphones-bluetooth-headphones/wf-c700n/specifications",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 7
+      },
+      {
+        "id": "sony-wf-1000xm5",
+        "source": "https://www.sony.co.uk/electronics/support/wireless-headphones-bluetooth-headphones/wf-1000xm5/specifications",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 9
+      },
+      {
+        "id": "dell-p2725h",
+        "source": "https://www.dell.com/en-us/shop/dell-27-monitor-p2725h/apd/210-bmfj/monitors-monitor-accessories",
+        "status": 200,
+        "productImages": 14,
+        "openGraph": 1,
+        "cdnCandidates": 6
+      },
+      {
+        "id": "dell-s2722qc",
+        "source": "https://downloads.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_electronics_accessories_monitor/esuprt_monitor_s_series/dell-s2722qc-monitor_user%27s-guide_en-us.pdf#page=15",
+        "status": "application/pdf",
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 0
+      },
+      {
+        "id": "dell-ultrasharp-u2723qe",
+        "source": "https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe/apd/210-bdpf/monitors",
+        "status": 200,
+        "productImages": 1,
+        "openGraph": 1,
+        "cdnCandidates": 5
+      },
+      {
+        "id": "dell-ultrasharp-u3223qe",
+        "source": "https://www.dell.com/en-us/shop/dell-ultrasharp-32-4k-usb-c-hub-monitor-u3223qe/apd/210-bdph/monitors-monitor-accessories",
+        "status": 200,
+        "productImages": 1,
+        "openGraph": 1,
+        "cdnCandidates": 4
+      },
+      {
+        "id": "apple-studio-display-xdr",
+        "source": "https://www.apple.com/tr/shop/buy-mac/studio-display-xdr",
+        "status": 200,
+        "productImages": 1,
+        "openGraph": 1,
+        "cdnCandidates": 4
+      },
+      {
+        "id": "samsung-galaxy-a36-5g",
+        "source": "https://news.samsung.com/tr/samsung-yeni-galaxy-a-serisi-ile-herkes-icin-yapay-zeka-vizyonunu-bir-adim-ileri-tasiyor",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 19
+      },
+      {
+        "id": "apple-macbook-air-13-m5",
+        "source": "https://www.apple.com/tr/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 16
+      },
+      {
+        "id": "apple-macbook-air-15-m5",
+        "source": "https://www.apple.com/tr/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 16
+      },
+      {
+        "id": "asus-vivobook-15-x1504",
+        "source": "https://www.asus.com/tr/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 20
+      },
+      {
+        "id": "asus-zenbook-14-oled-ux3405",
+        "source": "https://shop.asus.com/tr/asus-zenbook-14-oled-ux3405.html",
+        "status": "403 null",
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 0
+      },
+      {
+        "id": "apple-watch-se-3-40-mm",
+        "source": "https://support.apple.com/tr-tr/125094",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 1
+      },
+      {
+        "id": "apple-watch-series-10-42-mm",
+        "source": "https://support.apple.com/tr-tr/121202",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 1
+      },
+      {
+        "id": "apple-watch-series-11-42-mm",
+        "source": "https://support.apple.com/tr-tr/125093",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 0,
+        "cdnCandidates": 1
+      },
+      {
+        "id": "samsung-galaxy-watch7-40-mm",
+        "source": "https://www.samsung.com/uk/business/watches/galaxy-watch/galaxy-watch7-40mm-cream-bluetooth-sm-l300nzeaeua/",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 34
+      },
+      {
+        "id": "samsung-galaxy-watch8-40-mm",
+        "source": "https://www.samsung.com/tr/watches/galaxy-watch/galaxy-watch8-40mm-silver-bluetooth-sm-l320nzsatur/buy/",
+        "status": 200,
+        "productImages": 1,
+        "openGraph": 1,
+        "cdnCandidates": 122
+      },
+      {
+        "id": "samsung-galaxy-watch8-44-mm",
+        "source": "https://www.samsung.com/tr/watches/galaxy-watch/galaxy-watch8-44mm-graphite-bluetooth-sm-l330ndaatur/buy/",
+        "status": 200,
+        "productImages": 1,
+        "openGraph": 1,
+        "cdnCandidates": 122
+      },
+      {
+        "id": "samsung-galaxy-watch8-classic-46-mm",
+        "source": "https://www.samsung.com/tr/watches/galaxy-watch/galaxy-watch8-classic-46mm-black-bluetooth-sm-l500nzkatur/buy/",
+        "status": 200,
+        "productImages": 1,
+        "openGraph": 1,
+        "cdnCandidates": 112
+      },
+      {
+        "id": "lg-oled-evo-c4-oled42c4pua",
+        "source": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 5
+      },
+      {
+        "id": "lg-oled-evo-c4-oled48c4pua",
+        "source": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 5
+      },
+      {
+        "id": "lg-oled-evo-c4-oled55c4pua",
+        "source": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 5
+      },
+      {
+        "id": "lg-oled-evo-c4-oled65c4pua",
+        "source": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 5
+      },
+      {
+        "id": "lg-oled-evo-c4-oled77c4pua",
+        "source": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 5
+      },
+      {
+        "id": "lg-oled-evo-g4-oled55g4sub",
+        "source": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 5
+      },
+      {
+        "id": "lg-oled-evo-g4-oled65g4sub",
+        "source": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 5
+      },
+      {
+        "id": "lg-oled-evo-g4-oled77g4wua",
+        "source": "https://www.lg.com/us/newsroom/media-entertainment/lg-begins-us-rollout-of-2024-oled-evo-tv-lineup",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 5
+      },
+      {
+        "id": "samsung-q60d-qe55q60dauxtk",
+        "source": "https://www.samsung.com/tr/business/tvs/qled-tv/q60d-55-inch-qled-4k-tizen-os-smart-tv-qe55q60dauxtk/",
+        "status": 200,
+        "productImages": 0,
+        "openGraph": 1,
+        "cdnCandidates": 21
+      },
+      {
+        "id": "samsung-q60d-qe65q60dauxtk",
+        "source": "https://www.samsung.com/tr/tvs/qled-tv/q60d-65-inch-qled-4k-tizen-os-smart-tv-qe65q60dauxtk/",
+        "status": 200,
+        "productImages": 13,
+        "openGraph": 1,
+        "cdnCandidates": 112
+      }
+    ]
+  },
+  "userSuppliedReview": {
+    "matched": 53,
+    "converted": 53,
+    "integrated": 53,
+    "missing": 0,
+    "rejected": [],
+    "bad": [],
+    "extra": []
+  }
+}

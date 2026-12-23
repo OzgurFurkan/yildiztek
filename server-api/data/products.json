@@ -16,7 +16,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/xiaomi-robot-vacuum-x20/1-catalog.webp",
+        "thumbnail": "/images/products/xiaomi-robot-vacuum-x20/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Xiaomi Robot Vacuum X20 Robot Süpürge"
+      }
+    ]
   },
   {
     "id": "xiaomi-robot-vacuum-x20-plus",
@@ -35,7 +44,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/xiaomi-robot-vacuum-x20-plus/1-catalog.webp",
+        "thumbnail": "/images/products/xiaomi-robot-vacuum-x20-plus/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Xiaomi Robot Vacuum X20+ Robot Süpürge"
+      }
+    ]
   },
   {
     "id": "xiaomi-robot-vacuum-x20-max",
@@ -54,7 +72,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/xiaomi-robot-vacuum-x20-max/1-catalog.webp",
+        "thumbnail": "/images/products/xiaomi-robot-vacuum-x20-max/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Xiaomi Robot Vacuum X20 Max Robot Süpürge"
+      }
+    ]
   },
   {
     "id": "xiaomi-robot-vacuum-s20-plus",
@@ -73,7 +100,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/xiaomi-robot-vacuum-s20-plus/1-catalog.webp",
+        "thumbnail": "/images/products/xiaomi-robot-vacuum-s20-plus/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Xiaomi Robot Vacuum S20+ Robot Süpürge"
+      }
+    ]
   },
   {
     "id": "roborock-q5-pro",
@@ -92,7 +128,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/roborock-q5-pro/1-catalog.webp",
+        "thumbnail": "/images/products/roborock-q5-pro/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Roborock Q5 Pro Robot Süpürge"
+      }
+    ]
   },
   {
     "id": "roborock-q8-max",
@@ -111,7 +156,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/roborock-q8-max/1-catalog.webp",
+        "thumbnail": "/images/products/roborock-q8-max/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Roborock Q8 Max Robot Süpürge"
+      }
+    ]
   },
   {
     "id": "roborock-s7-maxv",
@@ -130,7 +184,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/roborock-s7-maxv/1-catalog.webp",
+        "thumbnail": "/images/products/roborock-s7-maxv/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Roborock S7 MaxV Robot Süpürge"
+      }
+    ]
   },
   {
     "id": "roborock-s7-max-ultra",
@@ -149,7 +212,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/roborock-s7-max-ultra/1-catalog.webp",
+        "thumbnail": "/images/products/roborock-s7-max-ultra/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Roborock S7 Max Ultra Robot Süpürge"
+      }
+    ]
   },
   {
     "id": "roborock-saros-z70",
@@ -168,7 +240,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/roborock-saros-z70/1-catalog.webp",
+        "thumbnail": "/images/products/roborock-saros-z70/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Roborock Saros Z70 Robot Süpürge"
+      }
+    ]
   },
   {
     "id": "roborock-qrevo-s-pro",
@@ -187,7 +268,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/roborock-qrevo-s-pro/1-catalog.webp",
+        "thumbnail": "/images/products/roborock-qrevo-s-pro/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Roborock Qrevo S Pro Robot Süpürge"
+      }
+    ]
   },
   {
     "id": "xiaomi-vacuum-cleaner-g20-lite",
@@ -206,7 +296,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/xiaomi-vacuum-cleaner-g20-lite/1-catalog.webp",
+        "thumbnail": "/images/products/xiaomi-vacuum-cleaner-g20-lite/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Xiaomi Vacuum Cleaner G20 Lite Kablosuz Süpürge"
+      }
+    ]
   },
   {
     "id": "xiaomi-vacuum-cleaner-g20",
@@ -225,7 +324,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/xiaomi-vacuum-cleaner-g20/1-catalog.webp",
+        "thumbnail": "/images/products/xiaomi-vacuum-cleaner-g20/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Xiaomi Vacuum Cleaner G20 Kablosuz Süpürge"
+      }
+    ]
   },
   {
     "id": "xiaomi-vacuum-cleaner-g20-max",
@@ -244,7 +352,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/xiaomi-vacuum-cleaner-g20-max/1-catalog.webp",
+        "thumbnail": "/images/products/xiaomi-vacuum-cleaner-g20-max/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Xiaomi Vacuum Cleaner G20 Max Kablosuz Süpürge"
+      }
+    ]
   },
   {
     "id": "xiaomi-mi-vacuum-cleaner-g10",
@@ -263,7 +380,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/xiaomi-mi-vacuum-cleaner-g10/1-catalog.webp",
+        "thumbnail": "/images/products/xiaomi-mi-vacuum-cleaner-g10/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Xiaomi Mi Vacuum Cleaner G10 Kablosuz Süpürge"
+      }
+    ]
   },
   {
     "id": "dyson-v8-absolute",
@@ -282,7 +408,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/dyson-v8-absolute/1-catalog.webp",
+        "thumbnail": "/images/products/dyson-v8-absolute/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Dyson V8 Absolute Kablosuz Süpürge"
+      }
+    ]
   },
   {
     "id": "dyson-v8-cyclone",
@@ -301,7 +436,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/dyson-v8-cyclone/1-catalog.webp",
+        "thumbnail": "/images/products/dyson-v8-cyclone/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Dyson V8 Cyclone Kablosuz Süpürge"
+      }
+    ]
   },
   {
     "id": "dyson-v10-konical",
@@ -320,7 +464,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/dyson-v10-konical/1-catalog.webp",
+        "thumbnail": "/images/products/dyson-v10-konical/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Dyson V10 Konical Kablosuz Süpürge"
+      }
+    ]
   },
   {
     "id": "dyson-v12-detect-slim-absolute",
@@ -339,7 +492,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/dyson-v12-detect-slim-absolute/1-catalog.webp",
+        "thumbnail": "/images/products/dyson-v12-detect-slim-absolute/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Dyson V12 Detect Slim Absolute Kablosuz Süpürge"
+      }
+    ]
   },
   {
     "id": "dyson-v15-detect-absolute-detayli-temizlik-seti",
@@ -358,7 +520,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/dyson-v15-detect-absolute-detayli-temizlik-seti/1-catalog.webp",
+        "thumbnail": "/images/products/dyson-v15-detect-absolute-detayli-temizlik-seti/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Dyson V15 Detect Absolute Detaylı Temizlik Seti Kablosuz Süpürge"
+      }
+    ]
   },
   {
     "id": "dyson-gen5detect",
@@ -377,7 +548,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/dyson-gen5detect/1-catalog.webp",
+        "thumbnail": "/images/products/dyson-gen5detect/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Dyson Gen5detect Kablosuz Süpürge"
+      }
+    ]
   },
   {
     "id": "nespresso-inissia-black",
@@ -396,7 +576,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/nespresso-inissia-black/1-catalog.webp",
+        "thumbnail": "/images/products/nespresso-inissia-black/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Nespresso Inissia Black Kahve Makinesi"
+      }
+    ]
   },
   {
     "id": "nespresso-essenza-mini-matte-cream-c",
@@ -415,7 +604,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/nespresso-essenza-mini-matte-cream-c/1-catalog.webp",
+        "thumbnail": "/images/products/nespresso-essenza-mini-matte-cream-c/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Nespresso Essenza Mini Matte Cream C Kahve Makinesi"
+      }
+    ]
   },
   {
     "id": "nespresso-pixie-dark-blue-redesign",
@@ -434,7 +632,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/nespresso-pixie-dark-blue-redesign/1-catalog.webp",
+        "thumbnail": "/images/products/nespresso-pixie-dark-blue-redesign/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Nespresso Pixie Dark Blue Redesign Kahve Makinesi"
+      }
+    ]
   },
   {
     "id": "nespresso-citiz-platinum-c-paslanmaz-celik",
@@ -453,7 +660,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/nespresso-citiz-platinum-c-paslanmaz-celik/1-catalog.webp",
+        "thumbnail": "/images/products/nespresso-citiz-platinum-c-paslanmaz-celik/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Nespresso CitiZ Platinum C Paslanmaz Çelik Kahve Makinesi"
+      }
+    ]
   },
   {
     "id": "nespresso-lattissima-one-porcelain-white",
@@ -472,7 +688,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/nespresso-lattissima-one-porcelain-white/1-catalog.webp",
+        "thumbnail": "/images/products/nespresso-lattissima-one-porcelain-white/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Nespresso Lattissima One Porcelain White Kahve Makinesi"
+      }
+    ]
   },
   {
     "id": "nespresso-gran-lattissima-black",
@@ -491,7 +716,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/nespresso-gran-lattissima-black/1-catalog.webp",
+        "thumbnail": "/images/products/nespresso-gran-lattissima-black/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Nespresso Gran Lattissima Black Kahve Makinesi"
+      }
+    ]
   },
   {
     "id": "nespresso-creatista-plus",
@@ -510,7 +744,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/nespresso-creatista-plus/1-catalog.webp",
+        "thumbnail": "/images/products/nespresso-creatista-plus/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Nespresso Creatista Plus Kahve Makinesi"
+      }
+    ]
   },
   {
     "id": "nespresso-creatista-pro",
@@ -529,7 +772,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/nespresso-creatista-pro/1-catalog.webp",
+        "thumbnail": "/images/products/nespresso-creatista-pro/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Nespresso Creatista Pro Kahve Makinesi"
+      }
+    ]
   },
   {
     "id": "delonghi-dedica-style-ec685-bk",
@@ -548,7 +800,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/delonghi-dedica-style-ec685-bk/1-catalog.webp",
+        "thumbnail": "/images/products/delonghi-dedica-style-ec685-bk/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "De'Longhi Dedica Style EC685.BK Kahve Makinesi"
+      }
+    ]
   },
   {
     "id": "delonghi-magnifica-s-ecam22-110-b",
@@ -567,7 +828,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/delonghi-magnifica-s-ecam22-110-b/1-catalog.webp",
+        "thumbnail": "/images/products/delonghi-magnifica-s-ecam22-110-b/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "De'Longhi Magnifica S ECAM22.110.B Kahve Makinesi"
+      }
+    ]
   },
   {
     "id": "nintendo-switch",
@@ -586,7 +856,23 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/nintendo-switch/1-catalog.webp",
+        "thumbnail": "/images/products/nintendo-switch/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Nintendo Switch Oyun Konsolu — Elde kullanım"
+      },
+      {
+        "src": "/images/products/nintendo-switch/2-catalog.webp",
+        "thumbnail": "/images/products/nintendo-switch/2-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Nintendo Switch Oyun Konsolu — İstasyon ve kumandalar"
+      }
+    ]
   },
   {
     "id": "nintendo-switch-lite",
@@ -605,7 +891,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/nintendo-switch-lite/1-catalog.webp",
+        "thumbnail": "/images/products/nintendo-switch-lite/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Nintendo Switch Lite Oyun Konsolu"
+      }
+    ]
   },
   {
     "id": "nintendo-switch-oled",
@@ -624,7 +919,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/nintendo-switch-oled/1-catalog.webp",
+        "thumbnail": "/images/products/nintendo-switch-oled/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Nintendo Switch OLED Oyun Konsolu — İstasyon ve konsol"
+      }
+    ]
   },
   {
     "id": "nintendo-switch-2",
@@ -643,7 +947,30 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/nintendo-switch-2/1-catalog.webp",
+        "thumbnail": "/images/products/nintendo-switch-2/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Nintendo Switch 2 Oyun Konsolu — İstasyon ve kumandalar"
+      },
+      {
+        "src": "/images/products/nintendo-switch-2/2-catalog.webp",
+        "thumbnail": "/images/products/nintendo-switch-2/2-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Nintendo Switch 2 Oyun Konsolu — Ön yüz"
+      },
+      {
+        "src": "/images/products/nintendo-switch-2/3-catalog.webp",
+        "thumbnail": "/images/products/nintendo-switch-2/3-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Nintendo Switch 2 Oyun Konsolu — Arka yüz"
+      }
+    ]
   },
   {
     "id": "microsoft-xbox-series-s-512-gb",
@@ -662,7 +989,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/microsoft-xbox-series-s-512-gb/1-catalog.webp",
+        "thumbnail": "/images/products/microsoft-xbox-series-s-512-gb/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Microsoft Xbox Series S 512 GB Oyun Konsolu — Konsol"
+      }
+    ]
   },
   {
     "id": "microsoft-xbox-series-x-1-tb",
@@ -681,7 +1017,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/microsoft-xbox-series-x-1-tb/1-catalog.webp",
+        "thumbnail": "/images/products/microsoft-xbox-series-x-1-tb/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Microsoft Xbox Series X 1 TB Oyun Konsolu — Ön görünüm"
+      }
+    ]
   },
   {
     "id": "sony-playstation-5",
@@ -700,7 +1045,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/sony-playstation-5/1-catalog.webp",
+        "thumbnail": "/images/products/sony-playstation-5/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Sony PlayStation 5 Oyun Konsolu"
+      }
+    ]
   },
   {
     "id": "sony-playstation-5-digital-edition",
@@ -719,7 +1073,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/sony-playstation-5-digital-edition/1-catalog.webp",
+        "thumbnail": "/images/products/sony-playstation-5-digital-edition/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Sony PlayStation 5 Digital Edition Oyun Konsolu"
+      }
+    ]
   },
   {
     "id": "sony-playstation-5-pro",
@@ -738,7 +1101,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/sony-playstation-5-pro/1-catalog.webp",
+        "thumbnail": "/images/products/sony-playstation-5-pro/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Sony PlayStation 5 Pro Oyun Konsolu — Kumanda ile birlikte"
+      }
+    ]
   },
   {
     "id": "valve-steam-deck-oled-512-gb",
@@ -757,7 +1129,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/valve-steam-deck-oled-512-gb/1-catalog.webp",
+        "thumbnail": "/images/products/valve-steam-deck-oled-512-gb/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Valve Steam Deck OLED 512 GB Oyun Konsolu"
+      }
+    ]
   },
   {
     "id": "sony-wh-1000xm5",
@@ -776,7 +1157,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/sony-wh-1000xm5/1-catalog.webp",
+        "thumbnail": "/images/products/sony-wh-1000xm5/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Sony WH-1000XM5 Kulaklık"
+      }
+    ]
   },
   {
     "id": "sony-wh-1000xm4",
@@ -795,7 +1185,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/sony-wh-1000xm4/1-catalog.webp",
+        "thumbnail": "/images/products/sony-wh-1000xm4/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Sony WH-1000XM4 Kulaklık"
+      }
+    ]
   },
   {
     "id": "sony-wh-ch720n",
@@ -814,7 +1213,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/sony-wh-ch720n/1-catalog.webp",
+        "thumbnail": "/images/products/sony-wh-ch720n/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Sony WH-CH720N Kulaklık"
+      }
+    ]
   },
   {
     "id": "sony-wh-ch520",
@@ -833,7 +1241,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/sony-wh-ch520/1-catalog.webp",
+        "thumbnail": "/images/products/sony-wh-ch520/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Sony WH-CH520 Kulaklık"
+      }
+    ]
   },
   {
     "id": "sony-wf-c700n",
@@ -852,7 +1269,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/sony-wf-c700n/1-catalog.webp",
+        "thumbnail": "/images/products/sony-wf-c700n/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Sony WF-C700N Kulaklık"
+      }
+    ]
   },
   {
     "id": "sony-wf-1000xm5",
@@ -871,7 +1297,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/sony-wf-1000xm5/1-catalog.webp",
+        "thumbnail": "/images/products/sony-wf-1000xm5/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Sony WF-1000XM5 Kulaklık"
+      }
+    ]
   },
   {
     "id": "jbl-tune-520bt",
@@ -890,7 +1325,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/jbl-tune-520bt/1-catalog.webp",
+        "thumbnail": "/images/products/jbl-tune-520bt/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "JBL Tune 520BT Kulaklık"
+      }
+    ]
   },
   {
     "id": "jbl-tune-770nc",
@@ -909,7 +1353,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/jbl-tune-770nc/1-catalog.webp",
+        "thumbnail": "/images/products/jbl-tune-770nc/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "JBL Tune 770NC Kulaklık"
+      }
+    ]
   },
   {
     "id": "apple-airpods-pro-3",
@@ -928,7 +1381,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/apple-airpods-pro-3/1-catalog.webp",
+        "thumbnail": "/images/products/apple-airpods-pro-3/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple AirPods Pro 3 Kulaklık"
+      }
+    ]
   },
   {
     "id": "apple-airpods-max-2",
@@ -947,7 +1409,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/apple-airpods-max-2/1-catalog.webp",
+        "thumbnail": "/images/products/apple-airpods-max-2/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple AirPods Max 2 Kulaklık"
+      }
+    ]
   },
   {
     "id": "benq-gw2480",
@@ -966,7 +1437,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/benq-gw2480/1-catalog.webp",
+        "thumbnail": "/images/products/benq-gw2480/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "BenQ GW2480 Monitör"
+      }
+    ]
   },
   {
     "id": "benq-gw2780",
@@ -985,7 +1465,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/benq-gw2780/1-catalog.webp",
+        "thumbnail": "/images/products/benq-gw2780/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "BenQ GW2780 Monitör"
+      }
+    ]
   },
   {
     "id": "benq-pd2705q",
@@ -1004,7 +1493,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/benq-pd2705q/1-catalog.webp",
+        "thumbnail": "/images/products/benq-pd2705q/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "BenQ PD2705Q Monitör"
+      }
+    ]
   },
   {
     "id": "benq-pd3205u",
@@ -1023,7 +1521,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/benq-pd3205u/1-catalog.webp",
+        "thumbnail": "/images/products/benq-pd3205u/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "BenQ PD3205U Monitör"
+      }
+    ]
   },
   {
     "id": "dell-p2725h",
@@ -1042,7 +1549,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/dell-p2725h/1-catalog.webp",
+        "thumbnail": "/images/products/dell-p2725h/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Dell P2725H Monitör"
+      }
+    ]
   },
   {
     "id": "dell-s2722qc",
@@ -1061,7 +1577,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/dell-s2722qc/1-catalog.webp",
+        "thumbnail": "/images/products/dell-s2722qc/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Dell S2722QC Monitör"
+      }
+    ]
   },
   {
     "id": "dell-ultrasharp-u2723qe",
@@ -1080,7 +1605,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/dell-ultrasharp-u2723qe/1-catalog.webp",
+        "thumbnail": "/images/products/dell-ultrasharp-u2723qe/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Dell UltraSharp U2723QE Monitör"
+      }
+    ]
   },
   {
     "id": "dell-ultrasharp-u3223qe",
@@ -1099,7 +1633,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/dell-ultrasharp-u3223qe/1-catalog.webp",
+        "thumbnail": "/images/products/dell-ultrasharp-u3223qe/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Dell UltraSharp U3223QE Monitör"
+      }
+    ]
   },
   {
     "id": "apple-studio-display",
@@ -1118,7 +1661,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Başlangıç fiyatı",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/apple-studio-display/1-catalog.webp",
+        "thumbnail": "/images/products/apple-studio-display/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple Studio Display Monitör"
+      }
+    ]
   },
   {
     "id": "apple-studio-display-xdr",
@@ -1137,7 +1689,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Başlangıç fiyatı",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/apple-studio-display-xdr/1-catalog.webp",
+        "thumbnail": "/images/products/apple-studio-display-xdr/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple Studio Display XDR Monitör"
+      }
+    ]
   },
   {
     "id": "apple-iphone-17e-256-gb",
@@ -1156,7 +1717,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/apple-iphone-17e-256-gb/1-catalog.webp",
+        "thumbnail": "/images/products/apple-iphone-17e-256-gb/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple iPhone 17e 256 GB Akıllı Telefon"
+      }
+    ]
   },
   {
     "id": "apple-iphone-17-256-gb",
@@ -1175,7 +1745,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/apple-iphone-17-256-gb/1-catalog.webp",
+        "thumbnail": "/images/products/apple-iphone-17-256-gb/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple iPhone 17 256 GB Akıllı Telefon"
+      }
+    ]
   },
   {
     "id": "apple-iphone-air-256-gb",
@@ -1194,7 +1773,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Kaynaklı fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/apple-iphone-air-256-gb/1-catalog.webp",
+        "thumbnail": "/images/products/apple-iphone-air-256-gb/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple iPhone Air 256 GB Akıllı Telefon"
+      }
+    ]
   },
   {
     "id": "apple-iphone-17-pro",
@@ -1213,7 +1801,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/apple-iphone-17-pro/1-catalog.webp",
+        "thumbnail": "/images/products/apple-iphone-17-pro/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple iPhone 17 Pro Akıllı Telefon"
+      }
+    ]
   },
   {
     "id": "apple-iphone-17-pro-max",
@@ -1232,7 +1829,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/apple-iphone-17-pro-max/1-catalog.webp",
+        "thumbnail": "/images/products/apple-iphone-17-pro-max/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple iPhone 17 Pro Max Akıllı Telefon"
+      }
+    ]
   },
   {
     "id": "samsung-galaxy-s25",
@@ -1251,7 +1857,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/samsung-galaxy-s25/1-catalog.webp",
+        "thumbnail": "/images/products/samsung-galaxy-s25/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Samsung Galaxy S25 Akıllı Telefon"
+      }
+    ]
   },
   {
     "id": "samsung-galaxy-s25-plus",
@@ -1270,7 +1885,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/samsung-galaxy-s25-plus/1-catalog.webp",
+        "thumbnail": "/images/products/samsung-galaxy-s25-plus/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Samsung Galaxy S25+ Akıllı Telefon"
+      }
+    ]
   },
   {
     "id": "samsung-galaxy-s25-ultra",
@@ -1289,7 +1913,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/samsung-galaxy-s25-ultra/1-catalog.webp",
+        "thumbnail": "/images/products/samsung-galaxy-s25-ultra/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Samsung Galaxy S25 Ultra Akıllı Telefon"
+      }
+    ]
   },
   {
     "id": "samsung-galaxy-a36-5g",
@@ -1308,7 +1941,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/samsung-galaxy-a36-5g/1-catalog.webp",
+        "thumbnail": "/images/products/samsung-galaxy-a36-5g/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Samsung Galaxy A36 5G Akıllı Telefon"
+      }
+    ]
   },
   {
     "id": "samsung-galaxy-a56-5g",
@@ -1327,7 +1969,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/samsung-galaxy-a56-5g/1-catalog.webp",
+        "thumbnail": "/images/products/samsung-galaxy-a56-5g/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Samsung Galaxy A56 5G Akıllı Telefon"
+      }
+    ]
   },
   {
     "id": "apple-macbook-air-13-m3",
@@ -1346,7 +1997,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/apple-macbook-air-13-m3/1-catalog.webp",
+        "thumbnail": "/images/products/apple-macbook-air-13-m3/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple MacBook Air 13 M3 Dizüstü Bilgisayar"
+      }
+    ]
   },
   {
     "id": "apple-macbook-air-15-m3",
@@ -1365,7 +2025,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/apple-macbook-air-15-m3/1-catalog.webp",
+        "thumbnail": "/images/products/apple-macbook-air-15-m3/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple MacBook Air 15 M3 Dizüstü Bilgisayar"
+      }
+    ]
   },
   {
     "id": "apple-macbook-air-13-m4",
@@ -1384,7 +2053,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/apple-macbook-air-13-m4/1-catalog.webp",
+        "thumbnail": "/images/products/apple-macbook-air-13-m4/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple MacBook Air 13 M4 Dizüstü Bilgisayar — Ön görünüm"
+      }
+    ]
   },
   {
     "id": "apple-macbook-air-15-m4",
@@ -1403,7 +2081,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/apple-macbook-air-15-m4/1-catalog.webp",
+        "thumbnail": "/images/products/apple-macbook-air-15-m4/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple MacBook Air 15 M4 Dizüstü Bilgisayar — Ön görünüm"
+      }
+    ]
   },
   {
     "id": "apple-macbook-air-13-m5",
@@ -1422,7 +2109,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Başlangıç fiyatı",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/apple-macbook-air-13-m5/1-catalog.webp",
+        "thumbnail": "/images/products/apple-macbook-air-13-m5/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple MacBook Air 13 M5 Dizüstü Bilgisayar"
+      }
+    ]
   },
   {
     "id": "apple-macbook-air-15-m5",
@@ -1441,7 +2137,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/apple-macbook-air-15-m5/1-catalog.webp",
+        "thumbnail": "/images/products/apple-macbook-air-15-m5/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple MacBook Air 15 M5 Dizüstü Bilgisayar"
+      }
+    ]
   },
   {
     "id": "apple-macbook-pro-14-m4",
@@ -1460,7 +2165,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/apple-macbook-pro-14-m4/1-catalog.webp",
+        "thumbnail": "/images/products/apple-macbook-pro-14-m4/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple MacBook Pro 14 M4 Dizüstü Bilgisayar"
+      }
+    ]
   },
   {
     "id": "apple-macbook-pro-16-m4-pro",
@@ -1479,7 +2193,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/apple-macbook-pro-16-m4-pro/1-catalog.webp",
+        "thumbnail": "/images/products/apple-macbook-pro-16-m4-pro/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple MacBook Pro 16 M4 Pro Dizüstü Bilgisayar"
+      }
+    ]
   },
   {
     "id": "asus-vivobook-15-x1504",
@@ -1498,7 +2221,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/asus-vivobook-15-x1504/1-catalog.webp",
+        "thumbnail": "/images/products/asus-vivobook-15-x1504/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "ASUS Vivobook 15 X1504 Dizüstü Bilgisayar"
+      }
+    ]
   },
   {
     "id": "asus-zenbook-14-oled-ux3405",
@@ -1517,7 +2249,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/asus-zenbook-14-oled-ux3405/1-catalog.webp",
+        "thumbnail": "/images/products/asus-zenbook-14-oled-ux3405/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "ASUS Zenbook 14 OLED UX3405 Dizüstü Bilgisayar"
+      }
+    ]
   },
   {
     "id": "apple-watch-se-3-40-mm",
@@ -1536,7 +2277,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Başlangıç fiyatı",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/apple-watch-se-3-40-mm/1-catalog.webp",
+        "thumbnail": "/images/products/apple-watch-se-3-40-mm/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple Watch SE 3 40 mm Akıllı Saat"
+      }
+    ]
   },
   {
     "id": "apple-watch-series-10-42-mm",
@@ -1555,7 +2305,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/apple-watch-series-10-42-mm/1-catalog.webp",
+        "thumbnail": "/images/products/apple-watch-series-10-42-mm/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple Watch Series 10 42 mm Akıllı Saat"
+      }
+    ]
   },
   {
     "id": "apple-watch-series-11-42-mm",
@@ -1574,7 +2333,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/apple-watch-series-11-42-mm/1-catalog.webp",
+        "thumbnail": "/images/products/apple-watch-series-11-42-mm/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple Watch Series 11 42 mm Akıllı Saat"
+      }
+    ]
   },
   {
     "id": "apple-watch-ultra-3",
@@ -1593,7 +2361,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/apple-watch-ultra-3/1-catalog.webp",
+        "thumbnail": "/images/products/apple-watch-ultra-3/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Apple Watch Ultra 3 Akıllı Saat"
+      }
+    ]
   },
   {
     "id": "samsung-galaxy-watch7-40-mm",
@@ -1612,7 +2389,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/samsung-galaxy-watch7-40-mm/1-catalog.webp",
+        "thumbnail": "/images/products/samsung-galaxy-watch7-40-mm/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Samsung Galaxy Watch7 40 mm Akıllı Saat"
+      }
+    ]
   },
   {
     "id": "samsung-galaxy-watch7-44-mm",
@@ -1631,7 +2417,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/samsung-galaxy-watch7-44-mm/1-catalog.webp",
+        "thumbnail": "/images/products/samsung-galaxy-watch7-44-mm/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Samsung Galaxy Watch7 44 mm Akıllı Saat"
+      }
+    ]
   },
   {
     "id": "samsung-galaxy-watch8-40-mm",
@@ -1650,7 +2445,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/samsung-galaxy-watch8-40-mm/1-catalog.webp",
+        "thumbnail": "/images/products/samsung-galaxy-watch8-40-mm/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Samsung Galaxy Watch8 40 mm Akıllı Saat"
+      }
+    ]
   },
   {
     "id": "samsung-galaxy-watch8-44-mm",
@@ -1669,7 +2473,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/samsung-galaxy-watch8-44-mm/1-catalog.webp",
+        "thumbnail": "/images/products/samsung-galaxy-watch8-44-mm/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Samsung Galaxy Watch8 44 mm Akıllı Saat"
+      }
+    ]
   },
   {
     "id": "samsung-galaxy-watch8-classic-46-mm",
@@ -1688,7 +2501,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/samsung-galaxy-watch8-classic-46-mm/1-catalog.webp",
+        "thumbnail": "/images/products/samsung-galaxy-watch8-classic-46-mm/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Samsung Galaxy Watch8 Classic 46 mm Akıllı Saat"
+      }
+    ]
   },
   {
     "id": "samsung-galaxy-watch-ultra-47-mm",
@@ -1707,7 +2529,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/samsung-galaxy-watch-ultra-47-mm/1-catalog.webp",
+        "thumbnail": "/images/products/samsung-galaxy-watch-ultra-47-mm/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Samsung Galaxy Watch Ultra 47 mm Akıllı Saat"
+      }
+    ]
   },
   {
     "id": "lg-oled-evo-c4-oled42c4pua",
@@ -1726,7 +2557,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/lg-oled-evo-c4-oled42c4pua/1-catalog.webp",
+        "thumbnail": "/images/products/lg-oled-evo-c4-oled42c4pua/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "LG OLED evo C4 OLED42C4PUA Televizyon"
+      }
+    ]
   },
   {
     "id": "lg-oled-evo-c4-oled48c4pua",
@@ -1745,7 +2585,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/lg-oled-evo-c4-oled48c4pua/1-catalog.webp",
+        "thumbnail": "/images/products/lg-oled-evo-c4-oled48c4pua/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "LG OLED evo C4 OLED48C4PUA Televizyon"
+      }
+    ]
   },
   {
     "id": "lg-oled-evo-c4-oled55c4pua",
@@ -1764,7 +2613,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/lg-oled-evo-c4-oled55c4pua/1-catalog.webp",
+        "thumbnail": "/images/products/lg-oled-evo-c4-oled55c4pua/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "LG OLED evo C4 OLED55C4PUA Televizyon"
+      }
+    ]
   },
   {
     "id": "lg-oled-evo-c4-oled65c4pua",
@@ -1783,7 +2641,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/lg-oled-evo-c4-oled65c4pua/1-catalog.webp",
+        "thumbnail": "/images/products/lg-oled-evo-c4-oled65c4pua/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "LG OLED evo C4 OLED65C4PUA Televizyon"
+      }
+    ]
   },
   {
     "id": "lg-oled-evo-c4-oled77c4pua",
@@ -1802,7 +2669,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/lg-oled-evo-c4-oled77c4pua/1-catalog.webp",
+        "thumbnail": "/images/products/lg-oled-evo-c4-oled77c4pua/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "LG OLED evo C4 OLED77C4PUA Televizyon"
+      }
+    ]
   },
   {
     "id": "lg-oled-evo-g4-oled55g4sub",
@@ -1821,7 +2697,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/lg-oled-evo-g4-oled55g4sub/1-catalog.webp",
+        "thumbnail": "/images/products/lg-oled-evo-g4-oled55g4sub/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "LG OLED evo G4 OLED55G4SUB Televizyon"
+      }
+    ]
   },
   {
     "id": "lg-oled-evo-g4-oled65g4sub",
@@ -1840,7 +2725,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/lg-oled-evo-g4-oled65g4sub/1-catalog.webp",
+        "thumbnail": "/images/products/lg-oled-evo-g4-oled65g4sub/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "LG OLED evo G4 OLED65G4SUB Televizyon"
+      }
+    ]
   },
   {
     "id": "lg-oled-evo-g4-oled77g4wua",
@@ -1859,7 +2753,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/lg-oled-evo-g4-oled77g4wua/1-catalog.webp",
+        "thumbnail": "/images/products/lg-oled-evo-g4-oled77g4wua/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "LG OLED evo G4 OLED77G4WUA Televizyon"
+      }
+    ]
   },
   {
     "id": "samsung-q60d-qe55q60dauxtk",
@@ -1878,7 +2781,16 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "warm"
+    "colorway": "warm",
+    "images": [
+      {
+        "src": "/images/products/samsung-q60d-qe55q60dauxtk/1-catalog.webp",
+        "thumbnail": "/images/products/samsung-q60d-qe55q60dauxtk/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Samsung Q60D QE55Q60DAUXTK Televizyon"
+      }
+    ]
   },
   {
     "id": "samsung-q60d-qe65q60dauxtk",
@@ -1897,6 +2809,15 @@
     "reviewCount": 0,
     "ratingType": "demo",
     "badge": "Demo fiyat",
-    "colorway": "cool"
+    "colorway": "cool",
+    "images": [
+      {
+        "src": "/images/products/samsung-q60d-qe65q60dauxtk/1-catalog.webp",
+        "thumbnail": "/images/products/samsung-q60d-qe65q60dauxtk/1-catalog-sm.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "Samsung Q60D QE65Q60DAUXTK Televizyon"
+      }
+    ]
   }
 ]

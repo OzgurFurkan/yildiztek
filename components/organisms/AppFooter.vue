@@ -11,6 +11,7 @@
         <NuxtLink to="/gizlilik-politikasi">Gizlilik politikası</NuxtLink>
         <NuxtLink to="/iade-kosullari">İade koşulları</NuxtLink>
         <NuxtLink to="/kullanim-kosullari">Kullanım koşulları</NuxtLink>
+        <NuxtLink to="/gorsel-kaynaklari">Görsel kaynakları</NuxtLink>
       </nav>
     </div>
   </footer>
