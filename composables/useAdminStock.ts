@@ -1,4 +1,4 @@
-import { computed, onMounted, onScopeDispose, ref } from 'vue'
+import { computed, onMounted, onScopeDispose, ref, watch } from 'vue'
 import { useNuxtApp, useRuntimeConfig } from '#imports'
 import type { Product } from '~/types/catalog'
 import type { ApiResponse } from '~/types/api'
@@ -7,7 +7,21 @@ type Row = Product & { categoryName: string; categoryIcon: string; quantity: num
 const normalize = (value: string) =>
   value.trim().normalize('NFC').toLocaleLowerCase('tr-TR').replaceAll('ı', 'i')
 
-export function useAdminStock() {
+const stockChannel = 'yildiztek-admin-stock'
+
+// Only broadcast invalidation. Every open panel must fetch its own authorized data.
+export function invalidateAdminStock() {
+  window.dispatchEvent(new Event(stockChannel))
+  try {
+    const channel = new BroadcastChannel(stockChannel)
+    channel.postMessage('refresh')
+    channel.close()
+  } catch {
+    // Cross-tab messaging may be blocked. Local refresh still works.
+  }
+}
+
+export function useAdminStock(editable: () => boolean) {
   const app = useNuxtApp()
   const uid = app.$firebaseAuth?.currentUser?.uid
   const url = useRuntimeConfig().public.apiBase.replace(/\/$/, '') + '/admin/stock'
@@ -41,6 +55,14 @@ export function useAdminStock() {
     editing.value = row.id
     draft.value = row.quantity?.toString() ?? ''
     message.value = ''
+  }
+
+  let refreshQueued = false
+  function refresh() {
+    rows.value = []
+    editing.value = ''
+    if (busy.value) refreshQueued = true
+    else void request()
   }
 
   async function request(row?: Row) {
@@ -77,17 +99,38 @@ export function useAdminStock() {
         message.value = row.name + ' stok miktarı güncellendi.'
       } else {
         const result: ApiResponse<Row[]> = await response.json()
-        rows.value = result.data
+        if (!refreshQueued) rows.value = result.data
       }
       editing.value = ''
     } catch {
       error.value = 'Stok bilgisi doğrulanamadı. Listeyi yenileyin.'
     } finally {
       busy.value = false
+      if (refreshQueued && !lifetime.signal.aborted) {
+        refreshQueued = false
+        void request()
+      }
     }
   }
-  onMounted(() => request())
-  onScopeDispose(() => lifetime.abort())
+  let channel: BroadcastChannel | undefined
+  onMounted(() => {
+    // Products and Stock reuse the same component without remounting.
+    watch(editable, refresh, { immediate: true })
+    window.addEventListener(stockChannel, refresh)
+    try {
+      channel = new BroadcastChannel(stockChannel)
+      channel.onmessage = event => {
+        if (event.data === 'refresh') refresh()
+      }
+    } catch {
+      // The section watcher remains active without cross-tab messaging.
+    }
+  })
+  onScopeDispose(() => {
+    window.removeEventListener(stockChannel, refresh)
+    channel?.close()
+    lifetime.abort()
+  })
   return {
     categories,
     search,

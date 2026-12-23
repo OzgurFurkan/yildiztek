@@ -3,7 +3,7 @@ import { useNuxtApp, useRuntimeConfig } from '#imports'
 import { useCartStore } from '~/stores/cart'
 import { sampleProducts } from '~/data/products'
 import { normalizeCartQuantity, type CartItem } from '~/types/cart'
-import type { Order } from '~/types/order'
+import { orderLabels, type Order } from '~/types/order'
 import type { Address } from '~/types/address'
 
 interface Attempt {
@@ -12,7 +12,7 @@ interface Attempt {
   deliveryAddressId?: string
   billingAddressId?: string
 }
-type Receipt = Pick<Order, 'orderId' | 'totalAmountKurus'>
+type Receipt = Pick<Order, 'orderId' | 'totalAmountKurus'> & { title: string }
 const products = new Map(sampleProducts.map((product) => [product.id, product]))
 const storageKey = (uid: string) => 'yildiztek:checkout:' + uid
 
@@ -189,13 +189,17 @@ export function useCheckout(uid: string) {
       if (
         data.orderId !== attempt.key ||
         data.currency !== 'TRY' ||
-        data.status !== 'confirmed' ||
+        !Object.hasOwn(orderLabels, data.status) ||
         data.paymentMode !== 'simulation' ||
         !Number.isSafeInteger(data.totalAmountKurus) ||
         data.totalAmountKurus <= 0
       )
         throw new Error()
-      receipt.value = { orderId: data.orderId, totalAmountKurus: data.totalAmountKurus }
+      receipt.value = {
+        orderId: data.orderId,
+        totalAmountKurus: data.totalAmountKurus,
+        title: data.status === 'confirmed' ? 'Siparişiniz onaylandı' : orderLabels[data.status],
+      }
       forget(attempt)
     } catch {
       error.value = pending.value

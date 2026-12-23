@@ -2,6 +2,7 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import cors from 'cors'
 import { requireAdmin, requireAuth, type AuthLocals } from '#api-auth'
 import { stockRouter } from './stock.ts'
+import { adminOrderRouter } from './adminOrders.ts'
 import { orderRouter } from '#api-orders'
 import { addressRouter } from '#api-addresses'
 import categories from './data/categories.json' with { type: 'json' }
@@ -35,6 +36,7 @@ app.get('/api/admin/me', (_req, res: Response<unknown, AuthLocals>) => {
   res.json({ data: { uid: res.locals.uid, admin: true } })
 })
 
+app.use('/api/admin/orders', adminOrderRouter())
 app.use('/api', stockRouter())
 app.use('/api/orders', orderRouter(requireAuth))
 app.use('/api/me/addresses', addressRouter(requireAuth))

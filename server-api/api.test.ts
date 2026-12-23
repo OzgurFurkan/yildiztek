@@ -5,6 +5,9 @@ import { createAdminMiddleware, createAuthMiddleware } from '#api-auth'
 import { createRequire } from 'node:module'
 import { once } from 'node:events'
 import { after, before, test } from 'node:test'
+import { adminOrderRouter } from './adminOrders.ts'
+import { Timestamp } from 'firebase-admin/firestore'
+import type { OrderDocument, StatusEvent } from '../types/order.ts'
 import { stockRouter } from './stock.ts'
 import { app } from '#api-app'
 import brands from './data/brands.json' with { type: 'json' }
@@ -353,8 +356,86 @@ test('stok yalnızca yönetici tarafından geçerli tamsayı ve güncel değerle
   }
   assert.equal((await patch(3, 'unknown')).status, 404)
   assert.equal(current, 5)
+  for (current of [1, 3, 4, 10, 11, 9876]) {
+    const result = await (await fetch(url + '/stock?ids=' + id)).json()
+    assert.deepEqual(result, current <= 10
+      ? { data: { [id]: true }, lowStock: { [id]: current } }
+      : { data: { [id]: true } })
+  }
+  current = 5
   assert.equal((await patch(0)).status, 200)
   assert.equal((await patch(7)).status, 409)
   assert.equal(current, 0)
   assert.deepEqual(await (await fetch(url + '/stock?ids=' + id)).json(), { data: { [id]: false } })
+})
+
+test('yönetici sipariş geçişleri, işlem kaydı ve eşzamanlı iptal', async (t) => {
+  for (const [path, method] of [['', 'GET'], ['/owner/key','GET'], ['/owner/key','PATCH']] as const)
+    assert.equal((await fetch(base + '/admin/orders' + path, { method })).status, 401)
+
+  const fixture = express()
+  let admin = false
+  fixture.use(createAuthMiddleware(async () => ({ uid: 'manager', admin })), createAdminMiddleware(async () => true))
+  type Order = OrderDocument<Timestamp>
+  const original: Order = {
+    status: 'confirmed', paymentMode: 'simulation', stockDeducted: true,
+    createdAt: Timestamp.now(), currency: 'TRY', totalAmountKurus: 200,
+    items: [{ productId: 'sample', productName: 'Ürün', quantity: 2 as Order['items'][0]['quantity'], unitPriceKurus: 100 }],
+  }
+  let order = original
+  let stock = 3
+  const history: StatusEvent<Timestamp>[] = []
+  fixture.use(adminOrderRouter({
+    async list() { return [] },
+    async detail() { return undefined },
+    async change(uid, id, plan) {
+      if (uid !== 'owner' || id !== 'key') return false
+      const { event, returns } = plan(order)
+      stock += returns.get('sample') ?? 0
+      history.push(event)
+      order = { ...order, status: event.to, ...(returns.size ? { stockReturned: true } : {}) }
+      return true
+    },
+  }))
+  const listener = fixture.listen(0, '127.0.0.1')
+  t.after(() => { listener.close() })
+  if (!listener.listening) await once(listener, 'listening')
+  const address = listener.address()
+  assert(address && typeof address !== 'string')
+  const url = 'http://127.0.0.1:' + address.port
+  const headers = { Authorization: 'Bearer local.test.fixture', 'Content-Type': 'application/json' }
+  const patch = (expected: string, status: string, extra = {}) =>
+    fetch(url + '/owner/key', { method: 'PATCH', headers, body: JSON.stringify({ expected, status, ...extra }) })
+  assert.equal((await fetch(url, { headers })).status, 403)
+  assert.equal((await fetch(url + '/owner/key', { headers })).status, 403)
+  assert.equal((await patch('confirmed','preparing')).status, 403)
+  admin = true
+  assert.equal((await patch('confirmed','unknown')).status, 400)
+  assert.equal((await patch('confirmed','preparing',{adminUid:'fake'})).status, 400)
+  assert.equal((await patch('confirmed','shipped')).status, 409)
+  assert.equal((await patch('confirmed','preparing')).status, 200)
+  assert.equal((await patch('confirmed','cancelled')).status, 409)
+  assert.equal((await patch('preparing','confirmed')).status, 409)
+  assert.equal((await patch('preparing','shipped')).status, 200)
+  assert.equal((await patch('shipped','cancelled')).status, 409)
+  assert.equal((await patch('shipped','delivered')).status, 200)
+  assert.equal((await patch('delivered','cancelled')).status, 409)
+  assert.equal(history.length, 3)
+  assert.equal(history[0]?.adminUid, 'manager')
+  assert.equal(history[0]?.from, 'confirmed')
+  assert.equal(history[0]?.to, 'preparing')
+  assert(history[0]?.at instanceof Timestamp)
+  order = { ...original, status: 'preparing' }
+  const results = await Promise.all([patch('preparing','cancelled'),patch('preparing','cancelled')])
+  assert.deepEqual(results.map(r => r.status).sort(), [200,409])
+  assert.equal(stock, 5)
+  assert.equal(order.stockReturned,true)
+  assert.equal(history.length, 4)
+  assert.equal((await patch('cancelled','preparing')).status, 409)
+  order = { ...original, stockDeducted: undefined }
+  assert.equal((await patch('confirmed','cancelled')).status, 200)
+  assert.equal(stock, 5)
+  order = { ...original, stockReturned: true }
+  assert.equal((await patch('confirmed','cancelled')).status, 200)
+  assert.equal(stock, 5)
 })

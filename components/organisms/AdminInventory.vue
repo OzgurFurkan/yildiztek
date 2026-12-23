@@ -2,16 +2,16 @@
 import Button from 'primevue/button'
 import CampaignArtwork from '~/components/molecules/CampaignArtwork.vue'
 import { useAdminStock } from '~/composables/useAdminStock'
+import { stockLabel } from '~/utils/stockLabel'
 import { formatCartPrice } from '~/utils/formatCartPrice'
 
-defineProps({ editable: Boolean })
+const props = defineProps({ editable: Boolean })
 const {
   categories,
   search,
   category,
   status,
   filtered,
-  state,
   busy,
   message,
   error,
@@ -20,7 +20,7 @@ const {
   valid,
   edit,
   request,
-} = useAdminStock()
+} = useAdminStock(() => props.editable)
 </script>
 
 <template>
@@ -59,7 +59,7 @@ const {
         <b>{{ formatCartPrice(p.price) }}</b> <small>{{ p.badge }}</small>
       </div>
       <div class="stock">
-        <strong :class="{ empty: !p.quantity }">{{ state(p.quantity) }}</strong>
+        <strong :class="{ empty: !p.quantity }">{{ p.quantity === null ? 'Tanımsız' : stockLabel(p.quantity) }}</strong>
         <span>{{ p.quantity === null ? '—' : p.quantity + ' adet' }}</span>
       </div>
       <template v-if="editable">

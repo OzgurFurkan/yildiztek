@@ -18,6 +18,7 @@ export interface OrderItem {
 export interface OrderDocument<TTimestamp = Timestamp> {
   // Orders placed before address selection have neither snapshot.
   readonly stockDeducted?: true
+  readonly stockReturned?: true
   readonly deliveryAddress?: Readonly<Address>
   readonly billingAddress?: Readonly<Address>
   readonly items: readonly [OrderItem, ...OrderItem[]]
@@ -36,4 +37,33 @@ export interface Order extends OrderDocument {
 /** Read-only HTTP representation. List responses omit the address snapshots. */
 export interface OrderResponse extends OrderDocument<string> {
   readonly orderId: string
+}
+
+export const orderLabels: Record<OrderStatus, string> = {
+  confirmed: 'Sipariş Alındı',
+  preparing: 'Hazırlanıyor',
+  shipped: 'Kargoya Verildi',
+  delivered: 'Teslim Edildi',
+  cancelled: 'İptal Edildi',
+}
+
+export const transitions: Record<OrderStatus, readonly OrderStatus[]> = {
+  confirmed: ['preparing', 'cancelled'],
+  preparing: ['shipped', 'cancelled'],
+  shipped: ['delivered'],
+  delivered: [],
+  cancelled: [],
+}
+
+export interface StatusEvent<T = string> {
+  at: T
+  from: OrderStatus
+  to: OrderStatus
+  adminUid: string
+}
+
+export interface AdminOrder extends OrderResponse {
+  customerUid: string
+  customerName?: string
+  history?: StatusEvent[]
 }

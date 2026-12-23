@@ -1,4 +1,5 @@
 import { onMounted, ref, watch } from 'vue'
+import { stockLabel } from '~/utils/stockLabel'
 import { useRuntimeConfig } from '#imports'
 import type { ApiResponse } from '~/types/api'
 
@@ -8,6 +9,7 @@ type Availability = Record<string, boolean | null>
 export function useAvailability(ids: () => string[]) {
   const url = useRuntimeConfig().public.apiBase.replace(/\/$/, '') + '/stock?ids='
   const availability = ref<Availability>({})
+  const lowStock = ref<Record<string,number>>({})
   const loading = ref(true)
   const failed = ref(false)
   const revision = ref(0)
@@ -19,6 +21,7 @@ export function useAvailability(ids: () => string[]) {
         cleanup(() => controller.abort())
         const keys = ids()
         availability.value = {}
+        lowStock.value = {}
         failed.value = false
         loading.value = keys.length > 0
         if (!keys.length) return
@@ -28,8 +31,11 @@ export function useAvailability(ids: () => string[]) {
             cache: 'no-store',
           })
           if (!response.ok) throw new Error()
-          const result: ApiResponse<Availability> = await response.json()
-          if (!controller.signal.aborted) availability.value = result.data
+          const result: ApiResponse<Availability> & { lowStock?: Record<string,number> } = await response.json()
+          if (!controller.signal.aborted) {
+            availability.value = result.data
+            lowStock.value = result.lowStock ?? {}
+          }
         } catch {
           if (!controller.signal.aborted) failed.value = true
         } finally {
@@ -42,7 +48,9 @@ export function useAvailability(ids: () => string[]) {
   function label(id: string) {
     if (loading.value) return 'Stok kontrol ediliyor…'
     const value = availability.value[id]
-    return value === true ? 'Stokta' : value === false ? 'Stokta yok' : 'Stok bilgisi yok'
+    if (value !== true) return stockLabel(value === false ? 0 : null)
+    const quantity = lowStock.value[id]
+    return quantity ? stockLabel(quantity) : 'Stokta var'
   }
   return { availability, loading, failed, label, retry: () => revision.value++ }
 }

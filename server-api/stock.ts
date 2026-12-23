@@ -59,7 +59,9 @@ export function stockRouter(store: Inventory = firestore) {
     res.set('Cache-Control', 'no-store')
     try {
       const values = await store.read([...new Set(keys)])
+      const low = [...values].filter(([, quantity]) => quantity > 0 && quantity <= 10)
       res.json({
+        ...(low.length ? { lowStock: Object.fromEntries(low) } : {}),
         data: Object.fromEntries(
           keys.map((id) => [id, values.has(id) ? values.get(id)! > 0 : null]),
         ),

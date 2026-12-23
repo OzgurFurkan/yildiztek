@@ -22,6 +22,7 @@ const addresses = { deliveryAddress: 'Teslimat adresi', billingAddress: 'Fatura 
     <NuxtLink v-if="orderId" to="/hesabim/siparislerim">← Siparişlerim</NuxtLink>
     <NuxtLink v-else to="/hesabim">← Hesabım</NuxtLink>
     <h1>{{ orderId ? 'Sipariş detayı' : 'Siparişlerim' }}</h1>
+    <Button v-if="!error" label="Yenile" icon="pi pi-refresh" text :disabled="pending" @click="load" />
     <p v-if="pending" role="status">Sipariş bilgileri yükleniyor…</p>
     <section v-else-if="error" role="alert">
       <p>{{ error }}</p>

@@ -33,7 +33,7 @@ const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: '
   <main class="checkout">
     <section v-if="receipt" class="receipt" role="status">
       <i class="pi pi-check-circle" aria-hidden="true" />
-      <h1 ref="heading" tabindex="-1">Siparişiniz onaylandı</h1>
+      <h1 ref="heading" tabindex="-1">{{ receipt.title }}</h1>
       <p>
         Sipariş numarası <strong>{{ receipt.orderId }}</strong>
       </p>

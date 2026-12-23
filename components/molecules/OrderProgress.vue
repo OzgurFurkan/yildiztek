@@ -1,17 +1,11 @@
 <script setup lang="ts">
+import { orderLabels } from '~/types/order'
+
 defineProps({
   status: { type: String, required: true },
   detailed: { type: Boolean, required: true },
 })
-const labels = new Map(
-  Object.entries({
-    confirmed: 'Sipariş Alındı',
-    preparing: 'Hazırlanıyor',
-    shipped: 'Kargoya Verildi',
-    delivered: 'Teslim Edildi',
-    cancelled: 'İptal Edildi',
-  }),
-)
+const labels = new Map(Object.entries(orderLabels))
 const steps = ['confirmed', 'preparing', 'shipped', 'delivered']
 </script>
 

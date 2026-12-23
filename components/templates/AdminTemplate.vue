@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import AdminOrders from '~/components/organisms/AdminOrders.vue'
 import AdminInventory from '~/components/organisms/AdminInventory.vue'
 
 const active = ref('Genel bakış')
@@ -7,7 +8,7 @@ defineProps({ account: { type: String, required: true } })
 const sections = [
   { title: 'Ürünler', icon: 'pi-box' },
   { title: 'Stok', icon: 'pi-warehouse' },
-
+  { title: 'Siparişler', icon: 'pi-shopping-bag' },
 ]
 </script>
 
@@ -22,9 +23,9 @@ const sections = [
         :aria-pressed="active === section.title" @click="active = section.title">
         <i class="pi" :class="section.icon" aria-hidden="true" />{{ section.title }}
       </button>
-      <span aria-disabled="true"><i class="pi pi-shopping-bag" aria-hidden="true" />Siparişler <small>Yakında</small></span>
     </nav>
-    <AdminInventory v-if="active !== 'Genel bakış'" :editable="active === 'Stok'" />
+    <AdminOrders v-if="active === 'Siparişler'" />
+    <AdminInventory v-else-if="active !== 'Genel bakış'" :editable="active === 'Stok'" />
     <section v-else id="overview">
       <p class="eyebrow">YILDIZTEK</p>
       <h2>Genel bakış</h2>
@@ -35,7 +36,7 @@ const sections = [
         </div>
       </div>
       <p>
-        Yönetici erişiminiz doğrulandı. Ürünleri incelemek veya stokları güncellemek için menüden bir bölüm seçin.
+        Yönetici erişiminiz doğrulandı. Ürünleri, stokları veya siparişleri incelemek için menüden bir bölüm seçin.
       </p>
       <NuxtLink to="/">Mağazaya dön <i class="pi pi-arrow-right" aria-hidden="true" /></NuxtLink>
     </section>

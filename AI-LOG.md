@@ -13,6 +13,21 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-23 | Sipariş iptalinden sonra stok görünümünü yenileme, Aşama 7.4
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Firestore üzerinde 19'dan 20'ye dönen stok miktarının yönetim panelinde eski kalmasını gider.
+- **Çıktı değerlendirmesi:** Kullanıcı canlı Firestore iadesini doğruladı. Canlı GET /api/admin/stock oturumsuz isteğe 401 döndürdü. Kullanıcı yetkili GET yanıtında 19 gördüğünü bildirdi. İzole Express rotası test deposunda sırasıyla 19 ve 20 döndürdü. Firebase Admin ile salt okunur kontrolde son güncellenen iki stok belgesi 20, başka iki ürün 19 idi. Kullanıcının belirttiği xiaomi-vacuum-cleaner-g20-max ve nespresso-essenza-mini-matte-cream-c için Firestore miktarı da 19. Her ikisi teslim edilen siparişte birer adet düşülmüş, iade edilmemiş. İptal kaydı sony-wh-1000xm4 ve sony-wh-ch720n ürünlerine ait. İade kaydı ve iki stok belgesinin 20 olarak güncellenme zamanı eşleşti. Bildirilen 19 değeri bu iki teslim edilmiş ürün için doğru.
+- **Yapılan düzeltmeler:** Ürünler ve Stok geçişleri listeyi yeniden yükler. Başarılı iptal açık stok görünümlerine veri içermeyen yenileme bildirimi yollar. Devam eden eski okumanın sonucu atılır. Bölümden ayrılmak gönderilmiş iptal isteğinin sonucunu kesmez. Backend ve transaction değişmedi.
+- **Test/doğrulama sonuçları:** 33/33 API testi, Nuxt ve Express typecheck, ilgili lint ve izole production build geçti. Edge testinde Ürünler → Stok, normal iptal, iptal bitmeden Stok bölümüne dönüş ve gecikmiş 19 yanıtından sonra 20 gösterimi doğrulandı. BroadcastChannel bildirimiyle yenileme geçti. Canlı veri değiştirilmedi.
+
+### 2026-12-23 | Yönetici sipariş yönetimi, Aşama 7.4
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Yönetici sipariş listesi, arama, durum filtresi, detay, güvenli geçişler, işlem geçmişi ve tek seferlik stok iadesi ekle. Mağazada düşük stok adetlerini göster.
+- **Önceki aşama:** Kullanıcı 7.3 canlı stok ve sipariş testlerinin başarıyla tamamlandığını bildirdi.
+- **Çıktı değerlendirmesi:** /api/admin/orders mevcut admin middleware arkasında çalışıyor. Siparişler UID ve sipariş numarasıyla adresleniyor. Durum, gerektiğinde stockReturned ve yönetici UID içeren ayrı statusHistory alt koleksiyonu aynı transaction içinde yazılıyor. Müşteri ekranında yenileme var. Herkese açık stok yanıtı yalnızca 1–10 arası pozitif adetleri açıklıyor.
+- **Yapılan düzeltmeler:** Beklenen durum denetimi eski istekleri reddediyor. Yalnızca confirmed ve preparing iptal edilebiliyor. stockDeducted işareti olmayan siparişlerde iade yapılmıyor. Tekrar edilen checkout yanıtında siparişin ilerlemiş durumu destekleniyor.
+- **Test/doğrulama sonuçları:** 33/33 API testi, Nuxt ve Express typecheck, Oxlint, ilgili Vue ESLint kontrolleri ve izole production build geçti. Edge 375 ve 1280 pikselde kurgusal yönetici akışı, arama, filtre, hazırlama, iptal ve geçmiş ile 0/1/3/4/10/11 stok eşikleri doğrulandı. Bellek içi Firestore taklidiyle transaction callback üzerinde eksik stokta geri alma ve eşzamanlı iki iptalde tek iade ve tek geçmiş kaydı doğrulandı. Canlı veriler değiştirilmedi, deploy yapılmadı.
+
 ### 2026-12-23 | Ürün ve stok yönetimi, Aşama 7.3
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Mevcut katalog için yöneticiye stok düzenleme, mağazaya stok durumu ve checkout işlemine atomik stok düşümü ekle.
