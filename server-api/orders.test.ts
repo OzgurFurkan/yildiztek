@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { once } from 'node:events'
 import { test, type TestContext } from 'node:test'
 import express from 'express'
-import type { Timestamp } from 'firebase-admin/firestore'
+import { Timestamp } from 'firebase-admin/firestore'
 import type { OrderDocument } from '../types/order.ts'
 import { createAuthMiddleware } from '#api-auth'
 import { orderRouter, type RunCheckout } from '#api-orders'
@@ -90,8 +90,13 @@ async function fixture(t: TestContext) {
     }
   }
   const app = express()
-  const auth = createAuthMiddleware(async () => 'verified')
-  app.use('/api/orders', orderRouter(auth, run))
+  const auth = createAuthMiddleware(async (token) => token.startsWith('other.') ? 'other' : 'verified')
+  app.use('/api/orders', orderRouter(auth, run, async (uid, id) => {
+    if (uid !== 'verified') return []
+    return Array.from(orders, ([key, order]) => ({ id: key, order }))
+      .filter((entry) => !id || entry.id === id)
+      .sort((a, b) => b.order.createdAt.toMillis() - a.order.createdAt.toMillis())
+  }))
   const server = app.listen(0, '127.0.0.1')
   t.after(() => {
     server.close()
@@ -115,7 +120,12 @@ async function fixture(t: TestContext) {
       )
     return fetch(url, { method: 'POST', headers, body: JSON.stringify(body) })
   }
-  return { state, orders, key, post }
+  function request(path = '', user = 'verified', method = 'GET') {
+    const headers = new Headers()
+    if (user) headers.set('Authorization', 'Bearer ' + [user, randomUUID(), randomUUID()].join('.'))
+    return fetch(url.split('?')[0] + path, { headers, method })
+  }
+  return { state, orders, key, post, request }
 }
 
 test('yetkisiz istek, hatalı anahtar ve istemci fiyatı transaction başlatmaz', async (t) => {
@@ -244,4 +254,34 @@ test('tek adres iki amaçla kullanılabilir ve eski adres içermeyen kayıt tekr
   assert.equal((await post({ items: lines })).status, 200)
   assert.equal((await post()).status, 409)
   assert.equal(state.writes, 1)
+})
+
+test('sipariş listesi ve detay yalnızca oturum sahibine açıktır', async (t) => {
+  const { request, post, key, orders } = await fixture(t)
+  assert.equal((await request('', '')).status, 401)
+  assert.equal((await request('/' + key, '')).status, 401)
+  assert.deepEqual(await (await request()).json(), { data: [] })
+  assert.equal((await post()).status, 201)
+  assert.deepEqual(await (await request('?uid=verified', 'other')).json(), { data: [] })
+  assert.equal((await request('/' + key + '?uid=verified', 'other')).status, 404)
+  assert.equal((await request('/invalid')).status, 404)
+  assert.equal((await request('/' + key, 'verified', 'PATCH')).status, 404)
+  const { data } = await (await request()).json()
+  assert.equal(data[0].orderId, key)
+  assert.equal(data[0].deliveryAddress, undefined)
+  assert.equal(data[0].billingAddress, undefined)
+  const detail = await (await request('/' + key)).json()
+  assert.equal(detail.data.deliveryAddress.title, 'Ev')
+  assert.equal(detail.data.billingAddress.title, 'Ofis')
+  assert.equal(detail.data.status, 'confirmed')
+  const previous = orders.get(key)!
+  const legacy = randomUUID()
+  orders.set(legacy, {
+    ...previous, createdAt: Timestamp.fromMillis(previous.createdAt.toMillis() + 1000),
+    deliveryAddress: undefined, billingAddress: undefined, status: 'cancelled',
+  })
+  assert.equal((await (await request()).json()).data[0].orderId, legacy)
+  const old = await (await request('/' + legacy)).json()
+  assert.equal(old.data.status, 'cancelled')
+  assert.equal(old.data.deliveryAddress, undefined)
 })

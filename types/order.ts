@@ -31,3 +31,8 @@ export interface OrderDocument<TTimestamp = Timestamp> {
 export interface Order extends OrderDocument {
   readonly orderId: string
 }
+
+/** Read-only HTTP representation. List responses omit the address snapshots. */
+export interface OrderResponse extends OrderDocument<string> {
+  readonly orderId: string
+}

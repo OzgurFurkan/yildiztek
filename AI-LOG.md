@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-23 | Siparişlerim ve sipariş durum takibi, Aşama 6B.6.7
+- **Kullanılan yapay zekâ aracı:** OpenAI Codex.
+- **İstem özeti:** Kullanıcının kendi siparişlerini, kayıtlı adresleri ve güncel durumu salt okunur olarak izlemesini sağla.
+- **Çıktı değerlendirmesi:** Express liste ve detay okumalarını doğrulanmış UID altındaki orders koleksiyonuna sınırlar. Liste createdAt azalan sıradadır ve adres içermez. Özel veriler oturum geri yüklendikten sonra tarayıcıda alınır.
+- **Yapılan düzeltmeler:** Hesap menüsü, sipariş listesi ve detay görünümü, dört aşamalı takip, iptal, eski adressiz kayıt, yükleme, boş ve hata durumları eklendi. Takip edilmeyen firestore.rules+.rules kopyasında sepet ve sipariş bloklarını içeren 20 satır eksik. Kurallar değiştirilmedi veya dağıtılmadı.
+- **Test/doğrulama sonuçları:** 27 yerel API testi, Express ve Nuxt typecheck, değişen dosyalarda Oxlint ve Vue ESLint, production build geçti. Nuxt geliştirme kilidi nedeniyle son derleme ve Nuxt kontrolü ortam dosyaları olmadan geçici kaynak kopyasında yapıldı. Edge 375 px üzerinde kurgusal oturum ve API ile SSR kabuğu, misafir yönlendirmesi, boş liste, hata ve tekrar deneme, detay, adresler, ilerleme ve iptal doğrulandı. Canlı Firebase ve gerçek hesaplarla uçtan uca test yapılmadı.
+
 ### 2026-12-23 | Üç aşamalı sipariş akışı, Aşama 6B.6.6
 - **Kullanılan yapay zekâ aracı:** OpenAI Codex.
 - **İstem özeti:** Sepetim, Adres ve Ödeme aşamalarını, ayrı başarı ekranını ve sipariş anındaki adres kopyalarını oluştur.

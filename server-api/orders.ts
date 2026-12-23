@@ -185,8 +185,60 @@ async function checkout(
   return { order, replay: false }
 }
 
-export function orderRouter(authenticate: RequestHandler, run: RunCheckout = firestoreCheckout) {
+type ReadOrders = (uid: string, id?: string) => Promise<Array<{ id: string; order: Order }>>
+
+const readOrders: ReadOrders = async (uid, id) => {
+  const orders = getFirestore(getAdminApp()).collection('users').doc(uid).collection('orders')
+  if (id) {
+    const snapshot = await orders.doc(id).get()
+    return snapshot.exists ? [{ id, order: snapshot.data() as Order }] : []
+  }
+  const snapshot = await orders.orderBy('createdAt', 'desc').get()
+  return snapshot.docs.map((doc) => ({ id: doc.id, order: doc.data() as Order }))
+}
+
+export function orderRouter(
+  authenticate: RequestHandler,
+  run: RunCheckout = firestoreCheckout,
+  read: ReadOrders = readOrders,
+) {
   const router = express.Router()
+  router.get(['/', '/:id'], authenticate, async (req, res: Response<unknown, AuthLocals>) => {
+    const { uid } = res.locals
+    if (!uid || uid.includes('/') || uid === '.' || uid === '..') {
+      res.status(401).json({ error: { code: 'UNAUTHORIZED', message: 'Geçersiz oturum.' } })
+      return
+    }
+    const id = req.params.id
+    const missing = { error: { code: 'ORDER_NOT_FOUND', message: 'Sipariş bulunamadı.' } }
+    if (id !== undefined && (typeof id !== 'string' || !uuid.test(id))) {
+      res.status(404).json(missing)
+      return
+    }
+    try {
+      const rows = await read(uid, id?.toLowerCase())
+      if (id && !rows.length) {
+        res.status(404).json(missing)
+        return
+      }
+      const data = rows.map(({ id: orderId, order }) => ({
+        orderId,
+        createdAt: order.createdAt.toDate().toISOString(),
+        items: order.items,
+        status: order.status,
+        totalAmountKurus: order.totalAmountKurus,
+        currency: order.currency,
+        paymentMode: order.paymentMode,
+        ...(id && { deliveryAddress: order.deliveryAddress, billingAddress: order.billingAddress }),
+      }))
+      res.json({ data: id ? data[0] : data })
+    } catch {
+      res.status(503).json({
+        error: { code: 'ORDERS_UNAVAILABLE', message: 'Sipariş bilgileri alınamadı.' },
+      })
+    }
+  })
+
   const json = express.json({ limit: '32kb', inflate: false })
   router.post(
     '/',

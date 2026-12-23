@@ -8,8 +8,11 @@ export function getAdminApp(): App {
   if (process.env.FIREBASE_AUTH_EMULATOR_HOST) throw new Error('Auth emulator unsupported')
   if (!adminApp) {
     const projectId = process.env.GOOGLE_CLOUD_PROJECT?.trim()
-    if (!projectId) throw new Error('Missing server project ID')
-    adminApp = initializeApp({ projectId, credential: applicationDefault() }, 'yildiztek-api')
+    // When no explicit project is configured, let Admin resolve it from ADC.
+    adminApp = initializeApp(
+      { ...(projectId ? { projectId } : {}), credential: applicationDefault() },
+      'yildiztek-api',
+    )
   }
 
   return adminApp
