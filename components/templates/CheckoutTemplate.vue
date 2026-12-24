@@ -5,6 +5,7 @@ import { computed, onBeforeUnmount, useTemplateRef, watch, watchEffect } from 'v
 import CartSyncStatus from '~/components/organisms/CartSyncStatus.vue'
 import ShippingOptions from '~/components/molecules/ShippingOptions.vue'
 import CheckoutAddresses from '~/components/organisms/CheckoutAddresses.vue'
+import PaymentCardForm from '~/components/organisms/PaymentCardForm.vue'
 import { useCheckout } from '~/composables/useCheckout'
 import { useCartStore } from '~/stores/cart'
 import { shippingMethods } from '~/types/order'
@@ -44,6 +45,12 @@ onBeforeUnmount(() => {
 })
 const heading = useTemplateRef('heading')
 watch([selection, payment, receipt], () => heading.value?.focus(), { flush: 'post' })
+// A retry of a pending request was already checked, so it does not ask for the card again.
+const cardForm = useTemplateRef<InstanceType<typeof PaymentCardForm>>('cardForm')
+function confirmOrder() {
+  if (!pending.value && !cardForm.value?.validate()) return
+  submit()
+}
 const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' })
 </script>
 
@@ -123,6 +130,7 @@ const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: '
               }}</strong>
             </li>
           </ul>
+          <PaymentCardForm v-if="!pending" ref="cardForm" :disabled="busy" />
         </section>
         <aside>
           <h2>Sipariş özeti</h2>
@@ -130,7 +138,7 @@ const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: '
             Toplam <strong>{{ unavailable ? '—' : currency.format(total / 100) }}</strong>
           </div>
           <p class="notice">
-            Ödeme eğitim amaçlı bir simülasyondur. Kart bilgisi gerekmez ve ücret alınmaz.
+            Ödeme eğitim amaçlı bir simülasyondur. Kart bilgisi gönderilmez ve ücret alınmaz.
           </p>
           <p v-if="busy" role="status">Siparişiniz doğrulanıyor…</p>
           <template v-else-if="pending">
@@ -150,7 +158,7 @@ const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: '
             :disabled="busy || (!pending && (cart.disabled || unavailable))"
             :loading="busy"
             :label="pending && !busy ? 'Aynı isteği tekrar dene' : 'Siparişi onayla'"
-            @click="submit"
+            @click="confirmOrder"
           />
         </aside>
       </div>

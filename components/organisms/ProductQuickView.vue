@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import Button from 'primevue/button'
 import Dialog from 'primevue/dialog'
 import CampaignArtwork from '~/components/molecules/CampaignArtwork.vue'
 import CartSyncStatus from '~/components/organisms/CartSyncStatus.vue'
+import QuantitySelector from '~/components/molecules/QuantitySelector.vue'
 import { catalogCategories } from '~/data/categories'
 import { useCartStore } from '~/stores/cart'
 import { useFavoritesStore } from '~/stores/favorites'
@@ -30,8 +31,15 @@ const atLimit = computed(() =>
   cart.items.some((item) => item.productId === props.product?.id && item.quantity >= MAX_CART_QUANTITY),
 )
 
+const quantity = ref(1)
+watch(
+  () => props.product?.id,
+  () => (quantity.value = 1),
+)
+
 async function addToCart() {
-  if (!props.product || !(await cart.addProduct(props.product.id))) return
+  if (!props.product || !(await cart.addProduct(props.product.id, quantity.value))) return
+  quantity.value = 1
   emit('close')
   ui.openMiniCart()
 }
@@ -63,6 +71,7 @@ async function addToCart() {
           <AtomsPriceTag v-if="product.oldPrice" previous :amount="product.oldPrice" />
         </p>
         <AtomsStockLabel :label="stockLabel" />
+        <QuantitySelector v-model="quantity" :disabled="!available || atLimit || cart.disabled" />
         <Button
           type="button"
           icon="pi pi-shopping-cart"

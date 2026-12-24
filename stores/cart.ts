@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, onScopeDispose, ref } from 'vue'
 import { sampleProducts } from '../data/products'
-import { normalizeCartQuantity, type CartItem } from '../types/cart'
+import { MAX_CART_QUANTITY, normalizeCartQuantity, type CartItem } from '../types/cart'
 import {
   nextQuantity,
   openAccountCart,
@@ -117,7 +117,8 @@ export const useCartStore = defineStore('cart', () => {
   function announce(change: CartChange, before: number) {
     if (change.kind === 'clear') return ui.notify({ severity: 'info', summary: 'Sepet temizlendi' })
     if (change.kind === 'merge' || change.kind === 'set') return
-    const detail = names.get(change.productId)
+    let detail = names.get(change.productId)
+    if (change.kind === 'add' && (change.quantity ?? 1) > 1) detail += ` × ${change.quantity}`
     if (change.kind === 'add')
       return ui.notify({ severity: 'success', summary: 'Sepete eklendi', detail })
     const removed = change.kind === 'remove' || before <= 1
@@ -183,8 +184,18 @@ export const useCartStore = defineStore('cart', () => {
     }
   }
 
-  function addProduct(productId: string) {
-    if (prices.has(productId)) return apply({ kind: 'add', productId })
+  function addProduct(productId: string, quantity = 1) {
+    if (!prices.has(productId) || !Number.isSafeInteger(quantity) || quantity < 1) return
+    const current = items.value.find((item) => item.productId === productId)?.quantity ?? 0
+    if (current + quantity > MAX_CART_QUANTITY) {
+      ui.notify({
+        severity: 'info',
+        summary: 'Adet sınırı aşıldı',
+        detail: `Bir üründen en fazla ${MAX_CART_QUANTITY} adet alınabilir. Sepetinizde ${current} adet var.`,
+      })
+      return
+    }
+    return apply({ kind: 'add', productId, quantity })
   }
 
   function removeProduct(productId: string) {

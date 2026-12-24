@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-24 | Demo kart formu, adet seçici ve Vite temizliği
+- **Kullanılan yapay zekâ aracı:** Claude Code.
+- **İstem özeti:** Ödeme adımına yalnızca istemcide doğrulanan demo kart formu; ürün detayı ve hızlı bakışa adet seçici; kullanılmayan `pages/primevue-test.vue` ve Vite kalıntılarının silinmesi. Yeni paket ve commit yok.
+- **Çıktı değerlendirmesi:** Kart verisi yalnızca `PaymentCardForm` yerel state'inde tutulur; store, depolama, istek veya emit kullanılmaz. Bekleyen isteğin tekrarında kart yeniden istenmez. Silmeden önce `src/` yoluna yalnızca `index.html`, `jsconfig.json` ve `format` script'inin başvurduğu doğrulandı.
+- **Yapılan düzeltmeler:** `PaymentCardForm.vue`, `QuantitySelector.vue`, `utils/cardValidation.ts` eklendi. Sepet `add` işlemi adet alır; 99 sınırını aşan ekleme yapılmaz ve toast gösterilir. `src/`, `index.html`, `vite.config.js`, test sayfası ve route kuralı silindi; `format` script'i güncellendi.
+- **Test/doğrulama sonuçları:** `npm run typecheck` ve `npm run build` exit code `0`. `validateCard` bir geçerli ve bir geçersiz örnekle Node üzerinde denendi. Tarayıcı testi ve lint çalıştırılmadı.
+
 ### 2026-12-24 | Bölüm 7 açıkları ve molecule katman kuralı
 - **Kullanılan yapay zekâ aracı:** Claude Code.
 - **İstem özeti:** Gereksinim belgesine göre kalan açıklar: ürün varyantı ve benzer ürünler, hızlı ürün önizleme, molecule'lerin store erişimi, Bölüm 7 sayfa/pencere envanteri.

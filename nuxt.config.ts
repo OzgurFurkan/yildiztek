@@ -30,7 +30,6 @@ export default defineNuxtConfig({
     '/siparis-tamamla': { ssr: false, prerender: false },
     '/admin': { ssr: false, prerender: false },
     '/adreslerim': { ssr: false, prerender: false },
-    '/primevue-test': { prerender: false },
   },
   runtimeConfig: {
     public: {

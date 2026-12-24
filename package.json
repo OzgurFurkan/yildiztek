@@ -13,7 +13,7 @@
     "lint": "run-s \"lint:*\"",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
-    "format": "prettier --write --experimental-cli src/"
+    "format": "prettier --write --experimental-cli components composables data layouts middleware pages plugins server-api stores types utils app.vue error.vue nuxt.config.ts"
   },
   "dependencies": {
     "@pinia/nuxt": "0.10.1",

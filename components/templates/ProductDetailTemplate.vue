@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import CampaignArtwork from '~/components/molecules/CampaignArtwork.vue'
 import CartSyncStatus from '~/components/organisms/CartSyncStatus.vue'
 import FavoriteStatus from '~/components/organisms/FavoriteStatus.vue'
+import QuantitySelector from '~/components/molecules/QuantitySelector.vue'
 import VariantSelector from '~/components/molecules/VariantSelector.vue'
 import SimilarProducts from '~/components/organisms/SimilarProducts.vue'
 import ProductReviews from '~/components/organisms/ProductReviews.vue'
@@ -26,8 +27,12 @@ const { availability, label, failed, retry } = useAvailability(() => [props.prod
 
 const favorite = computed(() => favorites.isFavorite(props.product.id))
 
+const quantity = ref(1)
+
 async function addToCart() {
-  if (await cart.addProduct(props.product.id)) ui.openMiniCart()
+  if (!(await cart.addProduct(props.product.id, quantity.value))) return
+  quantity.value = 1
+  ui.openMiniCart()
 }
 
 const atLimit = computed(() =>
@@ -82,6 +87,11 @@ const features = computed(() =>
 
           <AtomsStockLabel :label="label(product.id)" />
           <button v-if="failed" type="button" @click="retry">Stoku tekrar kontrol et</button>
+          <QuantitySelector
+            v-model="quantity"
+            class="detail-quantity"
+            :disabled="availability[product.id] !== true || atLimit || cart.disabled"
+          />
           <Button
             class="add-to-cart"
             type="button"
@@ -269,6 +279,10 @@ h1 {
 .product-price del {
   color: #9c948c;
   font-size: 14px;
+}
+
+.detail-quantity {
+  margin-top: 18px;
 }
 
 .add-to-cart {

@@ -27,7 +27,8 @@ export function saveGuestCart(items: CartItem[]) {
 }
 
 export type CartChange =
-  | { kind: 'add' | 'decrease' | 'remove'; productId: string }
+  | { kind: 'add'; productId: string; quantity?: number }
+  | { kind: 'decrease' | 'remove'; productId: string }
   | { kind: 'set'; productId: string; quantity: number }
   | { kind: 'clear'; ids: string[] }
   | { kind: 'merge'; items: CartItem[] }
@@ -35,7 +36,7 @@ export type CartChange =
 export function nextQuantity(change: CartChange, id: string, current: number) {
   switch (change.kind) {
     case 'add':
-      return normalizeCartQuantity(current + 1)
+      return normalizeCartQuantity(current + (change.quantity ?? 1))
     case 'decrease':
       return normalizeCartQuantity(current - 1)
     case 'set':
