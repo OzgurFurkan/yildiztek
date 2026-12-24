@@ -57,7 +57,24 @@ export function useEmailAuth() {
     }
   }
 
+  // Succeeds for unknown addresses too, so the form cannot reveal which accounts exist.
+  async function resetPassword(email: string): Promise<boolean> {
+    const auth = app.$firebaseAuth
+    if (!import.meta.client || !auth || !store.beginOperation()) return false
+    try {
+      const { sendPasswordResetEmail } = await import('firebase/auth')
+      auth.languageCode = 'tr'
+      await sendPasswordResetEmail(auth, email.trim())
+      return store.finishOperation(null)
+    } catch (cause) {
+      const unknown =
+        cause && typeof cause === 'object' && 'code' in cause && cause.code === 'auth/user-not-found'
+      return store.finishOperation(unknown ? null : authMessage(cause))
+    }
+  }
+
   return {
+    resetPassword,
     login: (email: string, password: string) => authenticate('login', email, password),
     register: (email: string, password: string, name: string) =>
       authenticate('register', email, password, name),

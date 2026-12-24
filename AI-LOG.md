@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-24 | Şifre sıfırlama ve ürün yorumları
+- **Kullanılan yapay zekâ aracı:** Claude Code.
+- **İstem özeti:** Gereksinim belgesi Bölüm 7'deki iki eksik grup: şifre sıfırlama sayfası; ürün yorumları, puanlı yorum formu, /hesabim/yorumlarim ve Firestore reviews kuralı.
+- **Çıktı değerlendirmesi:** Sıfırlama mesajı hesabın varlığını belli etmiyor. Yorumlar reviews/{uid}_{urunId} belgesinde; kullanıcı ürün başına bir yorum yazar, düzenleme yok, silme var. Yazar adı profildeki adla eşleşmek zorunda ve herkese görünür. Katalogdaki demo puan değiştirilmedi. Paket kurulmadı, commit oluşturulmadı.
+- **Yapılan düzeltmeler:** E-posta doğrulaması utils/emailError.ts içine alınıp giriş formuyla paylaşıldı.
+- **Test/doğrulama sonuçları:** typecheck ve build başarılı. Headless Edge ile sıfırlama formu doğrulaması ve kayıtsız adreste başarı mesajı, giriş linkleri, misafirde yorum butonu/giriş modalı ve /hesabim/yorumlarim yönlendirmesi geçti. Yorum listesi yüklenemedi hatası gösterdi (kural henüz Firebase'de yayınlanmadı); yorum yazma, listeleme, silme, kural davranışı ve e-postanın ulaşması test edilmedi. ESLint temiz değil (mevcut yapılandırma sorunları).
+
 ### 2026-12-24 | UI ve katalog store'ları, toast, mini sepet, giriş modalı
 - **Kullanılan yapay zekâ aracı:** Claude Code.
 - **İstem özeti:** stores/ui.ts ve stores/catalog.ts; sepet/favori toast'ları, sağdan açılan mini sepet, misafir ödeme adımında giriş modalı.

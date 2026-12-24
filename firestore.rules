@@ -62,6 +62,33 @@ service cloud.firestore {
       }
     }
 
+    // Public to read. The id allows one review per user and product.
+    match /reviews/{reviewId} {
+      function validReview() {
+        let data = request.resource.data;
+        let fields = ['productId', 'userId', 'authorName', 'rating', 'comment', 'createdAt'];
+        return data.keys().hasAll(fields)
+          && data.keys().hasOnly(fields)
+          && data.productId is string
+          && data.productId.matches('^[a-zA-Z0-9_-]{1,128}$')
+          && data.userId == request.auth.uid
+          && reviewId == request.auth.uid + '_' + data.productId
+          && data.authorName == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.displayName
+          && data.rating is int
+          && data.rating >= 1
+          && data.rating <= 5
+          && data.comment is string
+          && data.comment.trim().size() >= 3
+          && data.comment.size() <= 1000
+          && data.createdAt == request.time;
+      }
+
+      allow read: if true;
+      allow create: if request.auth != null && validReview();
+      allow update: if false;
+      allow delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

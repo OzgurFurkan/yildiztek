@@ -5,6 +5,7 @@ import Button from 'primevue/button'
 import AuthField from '~/components/molecules/AuthField.vue'
 import { useEmailAuth } from '~/composables/useEmailAuth'
 import { useAuthStore } from '~/stores/auth'
+import { emailError } from '~/utils/emailError'
 import { displayNameError } from '~/utils/userProfile'
 
 // Embedded forms report success and leave navigation to their container.
@@ -33,15 +34,15 @@ const disabled = computed(
   () => !mounted.value || !auth.isInitialized || unavailable.value || busy.value,
 )
 
+const resetLink = computed(() => ({
+  path: '/sifremi-unuttum',
+  query: route.query.devam === 'sepet' || route.path === '/sepet' ? { devam: 'sepet' } : {},
+}))
+
 const errors = computed(() => {
-  const address = email.value.trim()
   return {
     displayName: props.register ? displayNameError(displayName.value) : '',
-    email: !address
-      ? 'E-posta adresinizi girin.'
-      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)
-        ? 'Geçerli bir e-posta adresi girin.'
-        : '',
+    email: emailError(email.value),
     password: !password.value
       ? 'Şifrenizi girin.'
       : props.register && password.value.length < 6
@@ -136,6 +137,9 @@ async function submit() {
         :error="attempted ? errors.repeat : ''"
       />
     </fieldset>
+    <NuxtLink v-if="!register && !needsRetry" class="forgot" :to="resetLink">
+      Şifremi unuttum
+    </NuxtLink>
     <p v-if="needsRetry" role="alert">
       Oturumunuz açık ancak profiliniz hazırlanamadı. Bağlantınızı kontrol edip tekrar deneyin.
     </p>
@@ -173,6 +177,14 @@ p {
   color: #902020;
   font-size: 0.9rem;
   border-radius: 8px;
+}
+.forgot {
+  display: block;
+  width: fit-content;
+  margin: 12px 0 0 auto;
+  color: #a44100;
+  font-size: 0.9rem;
+  font-weight: 650;
 }
 form .submit {
   width: 100%;

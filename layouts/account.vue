@@ -7,6 +7,7 @@ const links = [
   { to: '/hesabim', label: 'Hesabım', icon: 'pi-user' },
   { to: '/hesabim/siparislerim', label: 'Siparişlerim', icon: 'pi-shopping-bag' },
   { to: '/hesabim/favoriler', label: 'Favorilerim', icon: 'pi-heart' },
+  { to: '/hesabim/yorumlarim', label: 'Yorumlarım', icon: 'pi-comment' },
   { to: '/adreslerim', label: 'Adreslerim', icon: 'pi-map-marker' },
 ]
 // Longest match wins, so an order detail highlights "Siparişlerim" rather than "Hesabım".

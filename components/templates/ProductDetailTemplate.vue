@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import CampaignArtwork from '~/components/molecules/CampaignArtwork.vue'
 import CartSyncStatus from '~/components/molecules/CartSyncStatus.vue'
 import FavoriteStatus from '~/components/molecules/FavoriteStatus.vue'
+import ProductReviews from '~/components/organisms/ProductReviews.vue'
 import { catalogCategories } from '~/data/categories'
 import type { Product } from '~/types/catalog'
 import { useCartStore } from '~/stores/cart'
@@ -124,6 +125,8 @@ const features = computed(() =>
           </p>
         </div>
       </section>
+
+      <ProductReviews :key="product.id" :product-id="product.id" />
     </div>
   </main>
 </template>

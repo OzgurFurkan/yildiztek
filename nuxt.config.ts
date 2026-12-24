@@ -16,6 +16,7 @@ export default defineNuxtConfig({
     '/kampanya/**': { ssr: true, prerender: false },
     '/giris': { ssr: true, prerender: false },
     '/kayit': { ssr: true, prerender: false },
+    '/sifremi-unuttum': { ssr: true, prerender: false },
     '/hakkimizda': { prerender: true },
     '/sss': { prerender: true },
     '/iletisim': { prerender: true },

@@ -1,24 +1,34 @@
 <script setup lang="ts">
 import AuthForm from '~/components/organisms/AuthForm.vue'
+import PasswordResetForm from '~/components/organisms/PasswordResetForm.vue'
 
-defineProps({ register: Boolean })
+defineProps({ register: Boolean, reset: Boolean })
 </script>
 
 <template>
   <main>
     <section aria-labelledby="auth-heading">
       <div class="emblem" aria-hidden="true">
-        <i :class="register ? 'pi pi-user-plus' : 'pi pi-lock'" />
+        <i :class="register ? 'pi pi-user-plus' : reset ? 'pi pi-key' : 'pi pi-lock'" />
       </div>
-      <h1 id="auth-heading">{{ register ? 'Hesap oluştur' : 'Tekrar hoş geldin' }}</h1>
+      <h1 id="auth-heading">{{ register ? 'Hesap oluştur' : reset ? 'Şifreni sıfırla' : 'Tekrar hoş geldin' }}</h1>
       <p>
-        {{ register ? 'Yıldıztek’e e-posta adresinle katıl.' : 'Yıldıztek hesabına giriş yap.' }}
+        {{
+          register
+            ? 'Yıldıztek’e e-posta adresinle katıl.'
+            : reset
+              ? 'E-posta adresine bir sıfırlama bağlantısı gönderelim.'
+              : 'Yıldıztek hesabına giriş yap.'
+        }}
       </p>
-      <AuthForm :register="register" />
+      <PasswordResetForm v-if="reset" />
+      <AuthForm v-else :register="register" />
       <footer>
-        {{ register ? 'Zaten hesabın var mı?' : 'Henüz hesabın yok mu?' }}
-        <NuxtLink :to="{ path: register ? '/giris' : '/kayit', query: $route.query.devam === 'sepet' ? { devam: 'sepet' } : {} }">{{
-          register ? 'Giriş yap' : 'Kayıt ol'
+        {{
+          register ? 'Zaten hesabın var mı?' : reset ? 'Şifreni hatırladın mı?' : 'Henüz hesabın yok mu?'
+        }}
+        <NuxtLink :to="{ path: register || reset ? '/giris' : '/kayit', query: $route.query.devam === 'sepet' ? { devam: 'sepet' } : {} }">{{
+          register || reset ? 'Giriş yap' : 'Kayıt ol'
         }}</NuxtLink>
       </footer>
     </section>
