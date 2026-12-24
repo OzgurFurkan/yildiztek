@@ -10,6 +10,8 @@ import products from './data/products.json' with { type: 'json' }
 import brands from './data/brands.json' with { type: 'json' }
 import campaigns from './data/campaigns.json' with { type: 'json' }
 import banners from './data/banners.json' with { type: 'json' }
+import variants from './data/variants.json' with { type: 'json' }
+import type { ProductVariants } from '../types/catalog.ts'
 import { listProducts, QueryError, type Product } from '#api-products'
 
 type Brand = (typeof brands)[number]
@@ -116,6 +118,20 @@ app.get('/api/products/:id/related', (req, res: Response<{ data: Product[] } | A
     item.categorySlug === product.categorySlug && item.id !== product.id,
   )
   res.json({ data })
+})
+
+app.get('/api/products/:id/variants', (req, res: Response<{ data: ProductVariants | null } | ApiError>) => {
+  const { id } = req.params
+  if (!products.some((item) => item.id === id)) {
+    return fail(res, 404, 'PRODUCT_NOT_FOUND', 'Ürün bulunamadı.')
+  }
+  const group = variants.find((item) => item.options.some((option) => option.id === id))
+  if (!group) return void res.json({ data: null })
+  const options = group.options.flatMap((option) => {
+    const product = products.find((item) => item.id === option.id)
+    return product ? [{ ...option, price: product.price }] : []
+  })
+  res.json({ data: { label: group.label, options } })
 })
 
 app.use((_req, res) => fail(res, 404, 'NOT_FOUND', 'Adres bulunamadı.'))

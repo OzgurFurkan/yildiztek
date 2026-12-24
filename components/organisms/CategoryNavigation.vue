@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onServerPrefetch, onUnmounted, ref, watch } from 'vue'
 import { useCatalogStore } from '~/stores/catalog'
-import CategoryMenuDetails from './CategoryMenuDetails.vue'
+import CategoryMenuDetails from '~/components/molecules/CategoryMenuDetails.vue'
 import type { CategorySlug } from '~/types/catalog'
 
 const groupNames = {

@@ -16,6 +16,7 @@ import { app } from '#api-app'
 import brands from './data/brands.json' with { type: 'json' }
 import campaigns from './data/campaigns.json' with { type: 'json' }
 import banners from './data/banners.json' with { type: 'json' }
+import variants from './data/variants.json' with { type: 'json' }
 import categories from './data/categories.json' with { type: 'json' }
 import products from './data/products.json' with { type: 'json' }
 
@@ -497,4 +498,26 @@ test('galeri yolları, WebP dosyaları, lisanslar ve eksik kayıtlar katalogla e
       }
     }
   }
+})
+
+test('varyantlar katalogdaki kardeş ürünleri güncel fiyatla döndürür', async () => {
+  const seen = new Set<string>()
+  for (const group of variants) {
+    const rows = group.options.map((option) => products.find((row) => row.id === option.id))
+    assert(rows.length > 1 && rows.every(Boolean))
+    assert.equal(new Set(rows.map((row) => row!.categorySlug + row!.brand)).size, 1)
+    for (const option of group.options) {
+      assert(!seen.has(option.id))
+      seen.add(option.id)
+    }
+    await check('/products/' + group.options[0]!.id + '/variants', {
+      data: {
+        label: group.label,
+        options: group.options.map((option, i) => ({ ...option, price: rows[i]!.price })),
+      },
+    })
+  }
+  const single = products.find((row) => !seen.has(row.id))!
+  await check('/products/' + single.id + '/variants', { data: null })
+  assert.equal((await fetch(base + '/products/missing/variants')).status, 404)
 })

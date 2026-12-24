@@ -5,6 +5,7 @@ import type { AuthLocals } from '#api-auth'
 import type { OrderDocument, OrderItem } from '../types/order.ts'
 import { stockCollection, isQuantity } from './stock.ts'
 import { parseAddress } from '../types/address.ts'
+import { isShippingMethod, type ShippingMethod } from '../types/order.ts'
 import products from './data/products.json' with { type: 'json' }
 
 type Order = OrderDocument<Timestamp>
@@ -142,6 +143,7 @@ async function checkout(
   expected: Line[],
   deliveryId?: string,
   billingId?: string,
+  shippingMethod?: ShippingMethod,
 ): Promise<Result> {
   // On retries the original cart may already be gone or contain new purchases.
   const existing = await tx.readOrder()
@@ -149,7 +151,8 @@ async function checkout(
     if (
       !sameItems(expected, existing.items) ||
       existing.deliveryAddress?.addressId !== deliveryId ||
-      existing.billingAddress?.addressId !== billingId
+      existing.billingAddress?.addressId !== billingId ||
+      existing.shippingMethod !== shippingMethod
     ) {
       throw new CheckoutError(409, 'KEY_CONFLICT', 'Bu anahtar başka bir siparişte kullanıldı.')
     }
@@ -193,6 +196,8 @@ async function checkout(
     stockDeducted: true,
     deliveryAddress,
     billingAddress,
+    // Firestore rejects undefined values, so the field is only added when chosen.
+    ...(shippingMethod && { shippingMethod }),
     items,
     totalAmountKurus,
     currency: 'TRY',
@@ -250,6 +255,7 @@ export function orderRouter(
         totalAmountKurus: order.totalAmountKurus,
         currency: order.currency,
         paymentMode: order.paymentMode,
+        ...(order.shippingMethod && { shippingMethod: order.shippingMethod }),
         ...(id && { deliveryAddress: order.deliveryAddress, billingAddress: order.billingAddress }),
       }))
       res.json({ data: id ? data[0] : data })
@@ -287,7 +293,8 @@ export function orderRouter(
           typeof body !== 'object' ||
           !('items' in body) ||
           Object.keys(body).some(
-            (field) => !['items', 'deliveryAddressId', 'billingAddressId'].includes(field),
+            (field) =>
+              !['items', 'deliveryAddressId', 'billingAddressId', 'shippingMethod'].includes(field),
           )
         ) {
           throw new CheckoutError(400, 'INVALID_BODY', 'Geçersiz sipariş alanları.')
@@ -297,7 +304,12 @@ export function orderRouter(
         const billing = 'billingAddressId' in body ? body.billingAddressId : undefined
         const validId = (id: unknown): id is string =>
           typeof id === 'string' && /^[a-zA-Z0-9]{20}$/.test(id)
-        if (Object.keys(body).length !== 1 && (!validId(delivery) || !validId(billing))) {
+        const shipping = 'shippingMethod' in body ? body.shippingMethod : undefined
+        if (shipping !== undefined && !isShippingMethod(shipping)) {
+          throw new CheckoutError(400, 'INVALID_SHIPPING', 'Geçersiz kargo seçimi.')
+        }
+        const addressed = 'deliveryAddressId' in body || 'billingAddressId' in body
+        if (addressed && (!validId(delivery) || !validId(billing))) {
           throw new CheckoutError(400, 'INVALID_ADDRESS', 'Geçersiz adres seçimi.')
         }
         const orderId = key.toLowerCase()
@@ -307,6 +319,7 @@ export function orderRouter(
             expected,
             validId(delivery) ? delivery : undefined,
             validId(billing) ? billing : undefined,
+            shipping,
           ),
         )
         // The confirmation response does not need private address snapshots.

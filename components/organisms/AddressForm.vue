@@ -5,7 +5,7 @@ import InputText from 'primevue/inputtext'
 import Textarea from 'primevue/textarea'
 import { addressFields, parseAddress } from '~/types/address'
 import { addressFormProps, addressFormEvents } from '~/composables/useAddresses'
-const props = defineProps(addressFormProps)
+const props = defineProps({ ...addressFormProps, hideTitle: Boolean })
 const emit = defineEmits(addressFormEvents)
 const draft = reactive({
   title: props.address?.title ?? '',
@@ -27,7 +27,7 @@ function submit() {
 </script>
 <template>
   <form @submit.prevent="submit">
-    <h2>{{ address ? 'Adresi düzenle' : 'Yeni adres' }}</h2>
+    <h2 v-if="!hideTitle">{{ address ? 'Adresi düzenle' : 'Yeni adres' }}</h2>
     <div
       v-for="(field, key) in addressFields"
       :key="key"

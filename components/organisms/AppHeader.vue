@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import AccountMenu from '~/components/molecules/AccountMenu.vue'
-import CategoryNavigation from '~/components/molecules/CategoryNavigation.vue'
+import AccountMenu from '~/components/organisms/AccountMenu.vue'
+import CategoryNavigation from '~/components/organisms/CategoryNavigation.vue'
 import { useCartStore } from '~/stores/cart'
 import type { ApiResponse } from '~/types/api'
 import type { Product } from '~/types/catalog'

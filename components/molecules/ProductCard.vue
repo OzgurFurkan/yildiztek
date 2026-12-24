@@ -2,20 +2,20 @@
 import { computed } from 'vue'
 import CampaignArtwork from '~/components/molecules/CampaignArtwork.vue'
 import { catalogCategories } from '~/data/categories'
-import { useFavoritesStore } from '~/stores/favorites'
 import type { Product } from '~/types/catalog'
 
 const props = defineProps<{
   stockLabel: string
   product: Product
+  favorite: boolean
+  favoriteBusy: boolean
+  favoriteError?: string
 }>()
+defineEmits<{ toggleFavorite: []; preview: [] }>()
 
 const categoryIcon = computed(
   () => catalogCategories.find((category) => category.slug === props.product.categorySlug)?.icon ?? 'pi-sparkles',
 )
-
-const favorites = useFavoritesStore()
-const favorite = computed(() => favorites.isFavorite(props.product.id))
 </script>
 
 <template>
@@ -32,13 +32,22 @@ const favorite = computed(() => favorites.isFavorite(props.product.id))
         :class="{ active: favorite }"
         type="button"
         :aria-label="`${product.name} ${favorite ? 'favorilerden çıkar' : 'favorilere ekle'}`"
-        :disabled="favorites.busy"
-        @click="favorites.toggle(product.id)"
+        :disabled="favoriteBusy"
+        @click="$emit('toggleFavorite')"
       >
         <i class="pi" :class="favorite ? 'pi-heart-fill' : 'pi-heart'" aria-hidden="true"></i>
       </button>
-      <p v-if="favorites.error && favorites.failedId === product.id" class="favorite-error" role="alert">
-        {{ favorites.error }}
+      <button
+        class="preview-button"
+        type="button"
+        aria-haspopup="dialog"
+        :aria-label="`${product.name} hızlı bakış`"
+        @click="$emit('preview')"
+      >
+        <i class="pi pi-eye" aria-hidden="true"></i> Hızlı bakış
+      </button>
+      <p v-if="favoriteError" class="favorite-error" role="alert">
+        {{ favoriteError }}
       </p>
     </div>
 
@@ -140,6 +149,32 @@ const favorite = computed(() => favorites.isFavorite(props.product.id))
 .favorite-button.active {
   border-color: #f97316;
   color: #f97316;
+}
+
+.preview-button {
+  position: absolute;
+  z-index: 1;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid rgb(55 47 40 / 12%);
+  border-radius: 999px;
+  color: #38332f;
+  background: rgb(255 255 255 / 94%);
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+
+.preview-button:hover,
+.preview-button:focus-visible {
+  border-color: #f97316;
+  color: #a34a10;
 }
 
 .favorite-button:disabled {

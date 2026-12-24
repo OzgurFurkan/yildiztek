@@ -62,6 +62,12 @@ export interface Product {
   colorway: ProductColorway
 }
 
+/** Sibling catalog products that differ only in size or edition. Each keeps its own id. */
+export interface ProductVariants {
+  label: string
+  options: { id: Product['id']; label: string; price: number }[]
+}
+
 export interface Category {
   slug: CategorySlug
   name: string

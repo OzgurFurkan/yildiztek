@@ -3,7 +3,7 @@ import { useNuxtApp, useRuntimeConfig } from '#imports'
 import { useCartStore } from '~/stores/cart'
 import { sampleProducts } from '~/data/products'
 import { normalizeCartQuantity, type CartItem } from '~/types/cart'
-import { orderLabels, type Order } from '~/types/order'
+import { isShippingMethod, orderLabels, type Order, type ShippingMethod } from '~/types/order'
 import type { Address } from '~/types/address'
 
 interface Attempt {
@@ -11,6 +11,7 @@ interface Attempt {
   items: CartItem[]
   deliveryAddressId?: string
   billingAddressId?: string
+  shippingMethod?: ShippingMethod
 }
 type Receipt = Pick<Order, 'orderId' | 'totalAmountKurus'> & { title: string }
 const products = new Map(sampleProducts.map((product) => [product.id, product]))
@@ -20,7 +21,8 @@ export function readPendingOrder(uid: string): Attempt | null {
   try {
     const saved = sessionStorage.getItem(storageKey(uid))
     if (!saved) return null
-    const { key, items, deliveryAddressId, billingAddressId } = JSON.parse(saved) as Attempt
+    const { key, items, deliveryAddressId, billingAddressId, shippingMethod } = JSON.parse(saved) as Attempt
+    if (shippingMethod !== undefined && !isShippingMethod(shippingMethod)) return null
     const ids = [deliveryAddressId, billingAddressId]
     if (
       ids.some((id) => id !== undefined) &&
@@ -45,6 +47,7 @@ export function readPendingOrder(uid: string): Attempt | null {
       key,
       deliveryAddressId,
       billingAddressId,
+      shippingMethod,
       items: items.map(({ productId, quantity }) => ({ productId, quantity })),
     }
   } catch {
@@ -63,7 +66,13 @@ export function useCheckout(uid: string) {
   const receipt = ref<Receipt | null>(null)
   const error = ref('')
   const selection = ref<{ delivery: Address; billing: Address } | null>(null)
-  const payment = computed(() => !!pending.value || !!selection.value)
+  /** Highlighted option; `shipping` is set once the customer confirms it. */
+  const shippingChoice = ref<ShippingMethod>('standard')
+  const shipping = ref<ShippingMethod | null>(null)
+  const payment = computed(() => !!pending.value || (!!selection.value && !!shipping.value))
+  function confirmShipping() {
+    if (selection.value) shipping.value = shippingChoice.value
+  }
   function proceed(delivery: Address, billing: Address) {
     if (
       pending.value ||
@@ -75,6 +84,7 @@ export function useCheckout(uid: string) {
     )
       return
     selection.value = { delivery, billing }
+    shipping.value = null
     error.value = ''
   }
   const current = computed(() =>
@@ -119,7 +129,7 @@ export function useCheckout(uid: string) {
 
   async function submit() {
     if (busy.value || receipt.value || !review.value?.length) return
-    if (!pending.value && (!selection.value || cart.disabled || changed.value || unavailable.value))
+    if (!pending.value && (!payment.value || cart.disabled || changed.value || unavailable.value))
       return
     busy.value = true
     error.value = ''
@@ -132,12 +142,13 @@ export function useCheckout(uid: string) {
       const token = await user.getIdToken()
       if (lifetime.signal.aborted || app.$firebaseAuth?.currentUser?.uid !== uid) return
       if (!pending.value && (changed.value || cart.disabled)) return
-      if (!pending.value && !selection.value) return
+      if (!pending.value && !payment.value) return
       const attempt = pending.value ?? {
         key: crypto.randomUUID(),
         items: review.value,
         deliveryAddressId: selection.value?.delivery.addressId,
         billingAddressId: selection.value?.billing.addressId,
+        shippingMethod: shipping.value ?? undefined,
       }
       // Save before sending. A successful transaction may empty the cart before the response arrives.
       sessionStorage.setItem(storageKey(uid), JSON.stringify(attempt))
@@ -156,6 +167,7 @@ export function useCheckout(uid: string) {
           items: attempt.items,
           deliveryAddressId: attempt.deliveryAddressId,
           billingAddressId: attempt.billingAddressId,
+          shippingMethod: attempt.shippingMethod,
         }),
       })
       if (lifetime.signal.aborted) return
@@ -224,5 +236,8 @@ export function useCheckout(uid: string) {
     selection,
     payment,
     proceed,
+    shippingChoice,
+    shipping,
+    confirmShipping,
   }
 }

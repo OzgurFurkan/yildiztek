@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Button from 'primevue/button'
-import AddressForm from '~/components/organisms/AddressForm.vue'
+import AddressDialog from '~/components/organisms/AddressDialog.vue'
 import { checkoutAddressEvents, useCheckoutAddresses } from '~/composables/useCheckoutAddresses'
 const props = defineProps({ uid: { type: String, required: true }, disabled: Boolean })
 const emit = defineEmits(checkoutAddressEvents)
@@ -20,6 +20,10 @@ const {
   save,
   cancel,
 } = useCheckoutAddresses(props.uid)
+function reload() {
+  cancel()
+  return load()
+}
 function proceed() {
   if (delivery.value && billing.value && !props.disabled && !busy.value)
     emit('proceed', delivery.value, billing.value)
@@ -28,12 +32,20 @@ function proceed() {
 <template>
   <section class="address-choice">
     <p v-if="busy" role="status">{{ adding ? 'Adres kaydediliyor…' : 'Adresler yükleniyor…' }}</p>
-    <div v-if="error" role="alert">
-      {{ error }} <Button v-if="!adding" label="Yeniden dene" @click="load" />
+    <div v-if="error && !adding" role="alert">
+      {{ error }} <Button label="Yeniden dene" @click="load" />
     </div>
     <p v-else-if="success && !adding" role="status">{{ success }}</p>
-    <AddressForm v-if="adding" :busy="busy" @save="save" @cancel="cancel" />
-    <template v-else-if="ready">
+    <AddressDialog
+      :open="!!adding"
+      :address="null"
+      :busy="busy"
+      :error="error"
+      @save="save"
+      @cancel="cancel"
+      @reload="reload"
+    />
+    <template v-if="ready">
       <div v-for="field in fields" :key="field">
         <fieldset>
           <legend>{{ field === 'delivery' ? 'Teslimat adresi' : 'Fatura adresi' }}</legend>
@@ -66,7 +78,7 @@ function proceed() {
       </div>
       <Button
         class="next"
-        label="Ödemeye geç"
+        label="Kargoya geç"
         icon="pi pi-arrow-right"
         icon-pos="right"
         :disabled="disabled || busy || !delivery || !billing"

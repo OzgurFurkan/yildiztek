@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import Button from 'primevue/button'
 import Drawer from 'primevue/drawer'
-import CartSyncStatus from '~/components/molecules/CartSyncStatus.vue'
+import CartSyncStatus from '~/components/organisms/CartSyncStatus.vue'
 import { sampleProducts } from '~/data/products'
 import { useCartStore } from '~/stores/cart'
 import { useUiStore } from '~/stores/ui'

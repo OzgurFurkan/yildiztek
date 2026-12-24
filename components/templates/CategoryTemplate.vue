@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { categoryPhoto } from '~/data/category-hero-products'
 import { computed, ref, watch } from 'vue'
+import MobileFilterDrawer from '~/components/organisms/MobileFilterDrawer.vue'
 import ProductFilterBar from '~/components/organisms/ProductFilterBar.vue'
 import ProductGrid from '~/components/organisms/ProductGrid.vue'
 import { useCatalogStore } from '~/stores/catalog'
@@ -116,12 +117,20 @@ function resetFilters(): void {
         </button>
       </div>
 
-      <ProductFilterBar
-        v-if="availableBrands.length"
-        :filters="catalog.filters"
-        :available-brands="availableBrands"
-        @change="applyFilters"
-      />
+      <template v-if="availableBrands.length">
+        <ProductFilterBar
+          class="inline-filters"
+          :filters="catalog.filters"
+          :available-brands="availableBrands"
+          @change="applyFilters"
+        />
+        <MobileFilterDrawer
+          :filters="catalog.filters"
+          :available-brands="availableBrands"
+          @change="applyFilters"
+          @reset="resetFilters"
+        />
+      </template>
 
       <div v-if="status === 'error'" class="empty-state" role="alert">
         <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
@@ -335,6 +344,12 @@ function resetFilters(): void {
 
   .reset-button {
     font-size: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .catalog-toolbar.inline-filters {
+    display: none;
   }
 }
 </style>

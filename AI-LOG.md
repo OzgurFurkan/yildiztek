@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-24 | Bölüm 7 açıkları ve molecule katman kuralı
+- **Kullanılan yapay zekâ aracı:** Claude Code.
+- **İstem özeti:** Gereksinim belgesine göre kalan açıklar: ürün varyantı ve benzer ürünler, hızlı ürün önizleme, molecule'lerin store erişimi, Bölüm 7 sayfa/pencere envanteri.
+- **Çıktı değerlendirmesi:** Varyantlar ayrı katalog ürünlerini gruplayan server-api/data/variants.json ve GET /api/products/:id/variants ile çözüldü; sepet, stok ve firestore.rules değişmedi. AccountMenu, CategoryNavigation, CartSyncStatus ve FavoriteStatus organisms'e taşındı; ProductCard prop/emit oldu. Envanterde eksik çıkan mobil filtre paneli, adres ekle/düzenle penceresi, hızlı önizleme ve kargo adımı eklendi. Kargo ücretsiz simülasyon; siparişe yalnızca isteğe bağlı shippingMethod alanı girer, eski siparişler ve toplam tutar değişmez. Paket kurulmadı, commit oluşturulmadı.
+- **Yapılan düzeltmeler:** Ekran görüntüsünde görülen yeşil varsayılan düğmeler marka turuncusuna çekildi; mobil önizlemede görsel kırpılması giderildi.
+- **Test/doğrulama sonuçları:** Nuxt ve server-api typecheck, build, generate (14 rota) başarılı; API testleri 37/37. Atom/molecule'lerde store, composable, API erişimi ve ters yönlü import aramada bulunmadı; açık any yok. Headless Edge: misafir akışları geçti, konsol temiz. Adres penceresi ve kargo adımı, sahte oturum ve bellek içi adres/sipariş deposu kullanan geçici bir kopyada geçti; gerçek Firebase hesabıyla test edilmedi. ESLint temiz değil (mevcut yapılandırma sorunları).
+
 ### 2026-12-24 | Şifre sıfırlama ve ürün yorumları
 - **Kullanılan yapay zekâ aracı:** Claude Code.
 - **İstem özeti:** Gereksinim belgesi Bölüm 7'deki iki eksik grup: şifre sıfırlama sayfası; ürün yorumları, puanlı yorum formu, /hesabim/yorumlarim ve Firestore reviews kuralı.

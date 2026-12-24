@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import FavoriteStatus from '~/components/molecules/FavoriteStatus.vue'
+import FavoriteStatus from '~/components/organisms/FavoriteStatus.vue'
 import ProductGrid from '~/components/organisms/ProductGrid.vue'
 import { sampleProducts } from '~/data/products'
 import { useFavoritesStore } from '~/stores/favorites'

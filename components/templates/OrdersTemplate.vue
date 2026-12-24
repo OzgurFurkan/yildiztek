@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useOrders } from '~/composables/useOrders'
+import { shippingMethods } from '~/types/order'
 import Button from 'primevue/button'
 import OrderProgress from '~/components/molecules/OrderProgress.vue'
 
@@ -60,6 +61,7 @@ const addresses = { deliveryAddress: 'Teslimat adresi', billingAddress: 'Fatura 
             <p v-else>Bu siparişte adres bilgisi kaydedilmemiş.</p>
           </section>
         </div>
+        <p v-if="order.shippingMethod">Kargo: {{ shippingMethods[order.shippingMethod].label }} · Ücretsiz</p>
         <h3>Ödeme özeti</h3>
         <p v-if="order.paymentMode === 'simulation'">Simülasyon · Gerçek ödeme alınmadı.</p>
       </template>

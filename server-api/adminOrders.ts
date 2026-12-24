@@ -65,6 +65,7 @@ function summary(
     currency: order.currency,
     paymentMode: order.paymentMode,
     status: order.status,
+    ...(order.shippingMethod && { shippingMethod: order.shippingMethod }),
     stockDeducted: order.stockDeducted,
     stockReturned: order.stockReturned,
   }

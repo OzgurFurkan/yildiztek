@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import ProductDetailTemplate from '~/components/templates/ProductDetailTemplate.vue'
 import type { ApiResponse } from '~/types/api'
-import type { Product } from '~/types/catalog'
+import type { Product, ProductVariants } from '~/types/catalog'
 
 definePageMeta({ key: (route) => route.path })
 
@@ -10,6 +10,12 @@ const param = useRoute().params.id
 const id = Array.isArray(param) ? param[0] : param
 const { data, status, error, refresh } = await useApiFetch<ApiResponse<Product>>(
   '/products/' + encodeURIComponent(id ?? ''),
+  { lazy: true, retry: 0, timeout: 8000 },
+)
+
+// Optional: a failure here only hides the variant buttons.
+const { data: variants } = await useApiFetch<ApiResponse<ProductVariants | null>>(
+  '/products/' + encodeURIComponent(id ?? '') + '/variants',
   { lazy: true, retry: 0, timeout: 8000 },
 )
 
@@ -21,7 +27,7 @@ usePageSeo(() => data.value?.data.name ?? 'Ürün', () => data.value?.data.summa
 </script>
 
 <template>
-  <ProductDetailTemplate v-if="data" :product="data.data" />
+  <ProductDetailTemplate v-if="data" :product="data.data" :variants="variants?.data ?? null" />
   <main v-else class="product-status">
     <p v-if="status === 'pending' || status === 'idle'" role="status">Ürün yükleniyor…</p>
     <template v-else-if="notFound">

@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import CampaignArtwork from '~/components/molecules/CampaignArtwork.vue'
-import CartSyncStatus from '~/components/molecules/CartSyncStatus.vue'
-import FavoriteStatus from '~/components/molecules/FavoriteStatus.vue'
+import CartSyncStatus from '~/components/organisms/CartSyncStatus.vue'
+import FavoriteStatus from '~/components/organisms/FavoriteStatus.vue'
+import VariantSelector from '~/components/molecules/VariantSelector.vue'
+import SimilarProducts from '~/components/organisms/SimilarProducts.vue'
 import ProductReviews from '~/components/organisms/ProductReviews.vue'
 import { catalogCategories } from '~/data/categories'
-import type { Product } from '~/types/catalog'
+import type { Product, ProductVariants } from '~/types/catalog'
 import { useCartStore } from '~/stores/cart'
 import { useFavoritesStore } from '~/stores/favorites'
 import { useUiStore } from '~/stores/ui'
@@ -17,6 +19,7 @@ const ui = useUiStore()
 
 const props = defineProps<{
   product: Product
+  variants: ProductVariants | null
 }>()
 
 const { availability, label, failed, retry } = useAvailability(() => [props.product.id])
@@ -75,6 +78,8 @@ const features = computed(() =>
             <AtomsPriceTag v-if="product.oldPrice" previous :amount="product.oldPrice" />
           </div>
 
+          <VariantSelector v-if="variants" :variants="variants" :current-id="product.id" />
+
           <AtomsStockLabel :label="label(product.id)" />
           <button v-if="failed" type="button" @click="retry">Stoku tekrar kontrol et</button>
           <Button
@@ -127,6 +132,12 @@ const features = computed(() =>
       </section>
 
       <ProductReviews :key="product.id" :product-id="product.id" />
+
+      <SimilarProducts
+        :key="product.id"
+        :product="product"
+        :excluded-ids="variants?.options.map((option) => option.id) ?? []"
+      />
     </div>
   </main>
 </template>

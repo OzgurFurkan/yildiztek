@@ -331,3 +331,21 @@ test('iki ayrı sepet son stok için yarıştığında tek sipariş oluşur', as
   assert.equal(a.orders.size + b.orders.size, 1)
   assert.equal(a.state.cart.length + b.state.cart.length, 2)
 })
+
+test('kargo seçimi isteğe bağlıdır, saklanır ve tutarı değiştirmez', async (t) => {
+  const { post, state, orders, key } = await fixture(t)
+  const body = { items: lines, ...selection }
+  const invalid = await post({ ...body, shippingMethod: 'drone' })
+  assert.equal(invalid.status, 400)
+  assert.equal(state.attempts, 0)
+  assert.equal((await post({ ...body, shippingMethod: 'express' })).status, 201)
+  const order = orders.get(key)!
+  assert.equal(order.shippingMethod, 'express')
+  assert.equal(
+    order.totalAmountKurus,
+    Math.round(first.price * 100) * 2 + Math.round(second.price * 100),
+  )
+  assert.equal((await post({ ...body, shippingMethod: 'express' })).status, 200)
+  assert.equal((await post({ ...body, shippingMethod: 'standard' })).status, 409)
+  assert.equal((await post(body)).status, 409)
+})

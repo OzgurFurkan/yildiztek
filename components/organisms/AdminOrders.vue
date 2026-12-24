@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Button from 'primevue/button'
 import { useAdminOrders } from '~/composables/useAdminOrders'
-import { orderLabels } from '~/types/order'
+import { orderLabels, shippingMethods } from '~/types/order'
 import OrderProgress from '~/components/molecules/OrderProgress.vue'
 
 const { filtered, detail, search, status, actions, busy, error, load } = useAdminOrders()
@@ -78,6 +78,7 @@ function confirmCancel() {
       />
       <template v-else>
         <p v-if="order.paymentMode === 'simulation'">Simülasyon · Gerçek ödeme alınmadı.</p>
+        <p v-if="order.shippingMethod">Kargo · {{ shippingMethods[order.shippingMethod].label }}</p>
         <div class="addresses">
           <div v-for="(label, key) in addresses" :key="key">
             <strong>{{ label }}</strong>

@@ -4,7 +4,7 @@ defineProps({ step: { type: Number, required: true } })
 <template>
   <ol aria-label="Sipariş adımları">
     <li
-      v-for="(label, index) in ['Sepetim', 'Adres', 'Ödeme']"
+      v-for="(label, index) in ['Sepetim', 'Adres', 'Kargo', 'Ödeme']"
       :key="label"
       :aria-current="step === index + 1 ? 'step' : undefined"
       :class="{ done: index + 1 < step }"

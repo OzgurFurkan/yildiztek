@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Button from 'primevue/button'
-import AddressForm from '~/components/organisms/AddressForm.vue'
+import AddressDialog from '~/components/organisms/AddressDialog.vue'
 import { useAddresses } from '~/composables/useAddresses'
 const props = defineProps({ uid: { type: String, required: true } })
 const {
@@ -23,7 +23,7 @@ const {
     <header>
       <h1>Adreslerim</h1>
       <Button
-        v-if="ready && editing === undefined"
+        v-if="ready"
         label="Yeni adres ekle"
         icon="pi pi-plus"
         :disabled="busy"
@@ -32,17 +32,19 @@ const {
     </header>
     <AtomsStatusMessage v-if="busy">{{ ready ? 'İşleminiz sürüyor…' : 'Adresler yükleniyor…' }}</AtomsStatusMessage>
     <p v-else-if="success" role="status">{{ success }}</p>
-    <div v-if="error" role="alert">
+    <div v-if="error && editing === undefined" role="alert">
       {{ error }} <Button label="Listeyi yenile" severity="secondary" @click="load" />
     </div>
-    <AddressForm
-      v-if="editing !== undefined"
-      :address="editing"
+    <AddressDialog
+      :open="editing !== undefined"
+      :address="editing ?? null"
       :busy="busy"
+      :error="error"
       @save="save"
       @cancel="reset"
+      @reload="load"
     />
-    <template v-else-if="ready">
+    <template v-if="ready">
       <section v-if="!addresses.length" class="empty">
         <i class="pi pi-map-marker" aria-hidden="true" />
         <h2>Henüz kayıtlı adresiniz yok</h2>
@@ -123,8 +125,7 @@ i {
   gap: 18px;
 }
 article,
-section,
-form {
+section {
   border: 1px solid var(--yildiztek-border);
   border-radius: 18px;
   padding: clamp(16px, 4vw, 28px);

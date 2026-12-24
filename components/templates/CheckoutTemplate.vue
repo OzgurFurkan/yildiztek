@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import Button from 'primevue/button'
 import { useState } from '#imports'
-import { onBeforeUnmount, useTemplateRef, watch, watchEffect } from 'vue'
-import CartSyncStatus from '~/components/molecules/CartSyncStatus.vue'
+import { computed, onBeforeUnmount, useTemplateRef, watch, watchEffect } from 'vue'
+import CartSyncStatus from '~/components/organisms/CartSyncStatus.vue'
+import ShippingOptions from '~/components/molecules/ShippingOptions.vue'
 import CheckoutAddresses from '~/components/organisms/CheckoutAddresses.vue'
 import { useCheckout } from '~/composables/useCheckout'
 import { useCartStore } from '~/stores/cart'
+import { shippingMethods } from '~/types/order'
 
 const props = defineProps({ uid: { type: String, required: true } })
 const cart = useCartStore()
@@ -23,17 +25,25 @@ const {
   selection,
   payment,
   proceed,
+  shippingChoice,
+  shipping,
+  confirmShipping,
 } = useCheckout(props.uid)
+// A pending request keeps the option it was first sent with.
+const shippingSummary = computed(() => {
+  const method = pending.value?.shippingMethod ?? shipping.value
+  return method ? shippingMethods[method] : null
+})
 // The checkout layout renders the step indicator.
 const step = useState('checkout-step', () => 0)
 watchEffect(() => {
-  step.value = receipt.value ? 0 : payment.value ? 3 : 2
+  step.value = receipt.value ? 0 : payment.value ? 4 : selection.value ? 3 : 2
 })
 onBeforeUnmount(() => {
   step.value = 0
 })
 const heading = useTemplateRef('heading')
-watch([payment, receipt], () => heading.value?.focus(), { flush: 'post' })
+watch([selection, payment, receipt], () => heading.value?.focus(), { flush: 'post' })
 const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' })
 </script>
 
@@ -53,17 +63,24 @@ const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: '
     </section>
     <template v-else>
       <NuxtLink v-if="!busy" to="/sepet">← Sepetime dön</NuxtLink>
-      <h1 ref="heading" tabindex="-1">{{ payment ? 'Ödeme' : 'Adres seçimi' }}</h1>
+      <h1 ref="heading" tabindex="-1">{{ payment ? 'Ödeme' : selection ? 'Kargo seçimi' : 'Adres seçimi' }}</h1>
       <CartSyncStatus />
       <p v-if="error" role="alert">{{ error }}</p>
       <div v-if="rows.length" class="review">
         <CheckoutAddresses
           v-if="!pending"
-          v-show="!payment"
+          v-show="!selection"
           :uid="uid"
           :disabled="cart.disabled || changed || unavailable"
           @proceed="proceed"
         />
+        <section v-if="selection && !payment">
+          <ShippingOptions v-model="shippingChoice" />
+          <button type="button" class="back" @click="selection = null">Adres seçimine dön</button>
+          <button type="button" :disabled="cart.disabled || changed || unavailable" @click="confirmShipping">
+            Ödemeye geç
+          </button>
+        </section>
         <section v-if="payment">
           <template v-if="selection">
             <h2>Adresler</h2>
@@ -79,6 +96,16 @@ const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: '
               class="back"
               label="Adres seçimini değiştir"
               @click="selection = null"
+            />
+          </template>
+          <template v-if="shippingSummary">
+            <h2>Kargo</h2>
+            <p>{{ shippingSummary.label }} · Ücretsiz</p>
+            <Button
+              v-if="!pending && !busy"
+              class="back"
+              label="Kargo seçimini değiştir"
+              @click="shipping = null"
             />
           </template>
           <h2>Ürünler</h2>
@@ -219,6 +246,11 @@ button:enabled:hover {
 .back {
   background: var(--yildiztek-orange-soft);
   margin-bottom: 24px;
+}
+
+section .back:first-of-type {
+  margin-top: 18px;
+  margin-bottom: 12px;
 }
 [role='alert'] {
   color: #a22b16;

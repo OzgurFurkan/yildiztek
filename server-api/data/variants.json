@@ -1,0 +1,76 @@
+[
+  {
+    "label": "Ekran boyutu",
+    "options": [
+      { "id": "apple-iphone-17-pro", "label": "6,3 inç (Pro)" },
+      { "id": "apple-iphone-17-pro-max", "label": "6,9 inç (Pro Max)" }
+    ]
+  },
+  {
+    "label": "Ekran boyutu",
+    "options": [
+      { "id": "apple-macbook-air-13-m3", "label": "13 inç" },
+      { "id": "apple-macbook-air-15-m3", "label": "15 inç" }
+    ]
+  },
+  {
+    "label": "Ekran boyutu",
+    "options": [
+      { "id": "apple-macbook-air-13-m4", "label": "13 inç" },
+      { "id": "apple-macbook-air-15-m4", "label": "15 inç" }
+    ]
+  },
+  {
+    "label": "Ekran boyutu",
+    "options": [
+      { "id": "apple-macbook-air-13-m5", "label": "13 inç" },
+      { "id": "apple-macbook-air-15-m5", "label": "15 inç" }
+    ]
+  },
+  {
+    "label": "Kasa boyutu",
+    "options": [
+      { "id": "samsung-galaxy-watch7-40-mm", "label": "40 mm" },
+      { "id": "samsung-galaxy-watch7-44-mm", "label": "44 mm" }
+    ]
+  },
+  {
+    "label": "Kasa boyutu",
+    "options": [
+      { "id": "samsung-galaxy-watch8-40-mm", "label": "40 mm" },
+      { "id": "samsung-galaxy-watch8-44-mm", "label": "44 mm" }
+    ]
+  },
+  {
+    "label": "Sürüm",
+    "options": [
+      { "id": "sony-playstation-5", "label": "Disk sürücülü" },
+      { "id": "sony-playstation-5-digital-edition", "label": "Digital Edition" }
+    ]
+  },
+  {
+    "label": "Ekran boyutu",
+    "options": [
+      { "id": "lg-oled-evo-c4-oled42c4pua", "label": "42 inç" },
+      { "id": "lg-oled-evo-c4-oled48c4pua", "label": "48 inç" },
+      { "id": "lg-oled-evo-c4-oled55c4pua", "label": "55 inç" },
+      { "id": "lg-oled-evo-c4-oled65c4pua", "label": "65 inç" },
+      { "id": "lg-oled-evo-c4-oled77c4pua", "label": "77 inç" }
+    ]
+  },
+  {
+    "label": "Ekran boyutu",
+    "options": [
+      { "id": "lg-oled-evo-g4-oled55g4sub", "label": "55 inç" },
+      { "id": "lg-oled-evo-g4-oled65g4sub", "label": "65 inç" },
+      { "id": "lg-oled-evo-g4-oled77g4wua", "label": "77 inç" }
+    ]
+  },
+  {
+    "label": "Ekran boyutu",
+    "options": [
+      { "id": "samsung-q60d-qe55q60dauxtk", "label": "55 inç" },
+      { "id": "samsung-q60d-qe65q60dauxtk", "label": "65 inç" }
+    ]
+  }
+]
