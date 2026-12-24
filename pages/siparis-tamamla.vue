@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watchEffect } from 'vue'
 import { navigateTo, useHead } from '#imports'
-import CheckoutTemplate from '~/components/templates/CheckoutTemplate.vue'
+import CheckoutFlow from '~/components/organisms/CheckoutFlow.vue'
 import { useAuthStore } from '~/stores/auth'
 
 definePageMeta({ layout: 'checkout', middleware: 'auth' })
@@ -20,7 +20,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <CheckoutTemplate
+  <CheckoutFlow
     v-if="mounted && auth.isInitialized && auth.user"
     :key="auth.user.uid"
     :uid="auth.user.uid"

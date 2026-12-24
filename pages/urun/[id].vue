@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import ProductDetailTemplate from '~/components/templates/ProductDetailTemplate.vue'
+import ProductDetail from '~/components/organisms/ProductDetail.vue'
 import type { ApiResponse } from '~/types/api'
 import type { Product, ProductVariants } from '~/types/catalog'
 
@@ -27,7 +27,7 @@ usePageSeo(() => data.value?.data.name ?? 'Ürün', () => data.value?.data.summa
 </script>
 
 <template>
-  <ProductDetailTemplate v-if="data" :product="data.data" :variants="variants?.data ?? null" />
+  <ProductDetail v-if="data" :product="data.data" :variants="variants?.data ?? null" />
   <main v-else class="product-status">
     <p v-if="status === 'pending' || status === 'idle'" role="status">Ürün yükleniyor…</p>
     <template v-else-if="notFound">

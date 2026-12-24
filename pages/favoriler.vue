@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
 import { navigateTo, useHead } from '#imports'
-import FavoritesTemplate from '~/components/templates/FavoritesTemplate.vue'
+import FavoriteList from '~/components/organisms/FavoriteList.vue'
 import { useAuthStore } from '~/stores/auth'
 
 // Like the order pages, a custom path avoids nesting the page under hesabim.vue.
@@ -24,6 +24,6 @@ onMounted(() => {
 </script>
 
 <template>
-  <FavoritesTemplate v-if="mounted && auth.isInitialized && auth.user" :key="auth.user.uid" />
+  <FavoriteList v-if="mounted && auth.isInitialized && auth.user" :key="auth.user.uid" />
   <main v-else role="status">Oturum kontrol ediliyor…</main>
 </template>

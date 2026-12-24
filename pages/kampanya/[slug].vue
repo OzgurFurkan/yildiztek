@@ -15,7 +15,7 @@ if (!category) throw createError({ statusCode: 503, fatal: true })
 usePageSeo(item.title, item.title + ' için Yıldıztek kataloğundaki ürünleri ve fiyatları incele.')
 </script>
 <template>
-  <TemplatesCollectionTemplate
+  <OrganismsCollectionCatalog
     v-if="item"
     :title="item.title"
     :category="category"

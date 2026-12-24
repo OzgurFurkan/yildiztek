@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-24 | Template katmanından veri erişiminin kaldırılması
+- **Kullanılan yapay zekâ aracı:** Claude Code.
+- **İstem özeti:** Gereksinim belgesi Bölüm 4'e göre store veya API kullanan template'leri düzeltmek; davranış, görünüm ve SSR/CSR değişmesin. README ve kısa raporu güncellemek. Commit yok.
+- **Çıktı değerlendirmesi:** İstemde 6 bileşen sayılmıştı; Addresses, MyReviews ve Orders template'leri de composable üzerinden veri çektiği için 9 dosya `components/organisms/` altına taşındı (CartContents, CategoryCatalog, CheckoutFlow, CollectionCatalog, FavoriteList, ProductDetail, AddressBook, MyReviewList, OrderHistory). Dosya içerikleri değişmedi. Atom ve molecule'lerde store/API erişimi ve ters yönlü import bulunmadı; bazı molecule'ler `data/` altındaki sabit verileri içe aktarıyor.
+- **Yapılan düzeltmeler:** Sayfalardaki import ve etiketler ile `layouts/checkout.vue` yorumu güncellendi. README klasör yapısı ve bilinen eksikler, KISA-RAPOR araç listesi ve katman kuralı cümlesi güncellendi.
+- **Test/doğrulama sonuçları:** Değişiklikler uygulanmış temiz klonda `npm ci`, `npx eslint .`, typecheck, generate, build, API typecheck başarılı; API testleri 37/37. Önceki ve yeni derleme headless Edge ile karşılaştırıldı: 22 SSR/SSG yanıtı, 12 rotanın 1280 ve 375 px metinleri ve 11 misafir akış adımı aynı; konsolda hata veya uyarı yok. Ekran görüntülerindeki küçük piksel farkları aynı derlemenin tekrarında da görüldü. Girişli kullanıcı akışları (ödeme adımları, favoriler, adresler, siparişler, yorumlar) test edilmedi.
+
 ### 2026-12-24 | ESLint TypeScript desteği
 - **Kullanılan yapay zekâ aracı:** Claude Code.
 - **İstem özeti:** ESLint yapılandırmasına TypeScript desteği eklemek, gerçek hataları davranışı değiştirmeden düzeltmek, temiz klonda doğrulamak. Toplu `--fix` ve commit yok.

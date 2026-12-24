@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
 import { navigateTo, useHead } from '#imports'
-import AddressesTemplate from '~/components/templates/AddressesTemplate.vue'
+import AddressBook from '~/components/organisms/AddressBook.vue'
 import { useAuthStore } from '~/stores/auth'
 definePageMeta({ layout: 'account', middleware: 'auth' })
 defineOptions({ name: 'AddressesPage' })
@@ -21,7 +21,7 @@ onMounted(() => {
 })
 </script>
 <template>
-  <AddressesTemplate
+  <AddressBook
     v-if="mounted && auth.isInitialized && auth.user"
     :key="auth.user.uid"
     :uid="auth.user.uid"

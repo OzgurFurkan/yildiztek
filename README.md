@@ -116,8 +116,8 @@ Ardından çıkış yapıp yeniden girin. Panel `/admin` adresindedir.
 components/
   atoms/        küçük arayüz parçaları
   molecules/    atom birleşimleri (prop/emit)
-  organisms/    bağımsız bölümler (store/composable kullanabilir)
-  templates/    sayfa gövdeleri
+  organisms/    bağımsız bölümler (store/composable/API kullanabilir)
+  templates/    veri erişimi olmayan sayfa gövdeleri (veri prop ile gelir)
 layouts/        default, auth, checkout, account
 pages/          dosya tabanlı rotalar
 stores/         Pinia store'ları
@@ -200,7 +200,6 @@ Herkese açık katalog uçları: ürün listesi ve detayı, ilgili ürünler, va
 - Ödeme ve kargo simülasyondur. Kart formu yalnızca biçim denetimi yapar.
 - Katalog puanları demodur. Ürün kartları bu demo puanı, ürün detayı ise gerçek yorum ortalamasını gösterir.
 - Yorum düzenlenemez; yalnızca silinip yeniden yazılabilir.
-- `components/templates/` altındaki bazı bileşenler veri çeker veya store kullanır. Ders belgesindeki "template veri içermez" kuralına tam uymaz.
 - Hazır test kullanıcısı ve örnek sipariş depoda yoktur; kurulumdan sonra elle oluşturulur.
 - Google ile giriş, çoklu dil, karanlık tema ve canlı yayın yoktur.
 - Arayüz için birim testi (Vitest) yoktur; testler yalnızca API tarafındadır.

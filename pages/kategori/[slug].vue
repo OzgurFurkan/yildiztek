@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import CategoryTemplate from '~/components/templates/CategoryTemplate.vue'
+import CategoryCatalog from '~/components/organisms/CategoryCatalog.vue'
 import type { ApiResponse } from '~/types/api'
 import type { Category } from '~/types/catalog'
 
@@ -23,7 +23,7 @@ usePageSeo(() => data.value?.data.name ?? 'Kategori', () => data.value?.data.des
 
 <template>
   <main class="category-page">
-    <CategoryTemplate v-if="data" :category="data.data" />
+    <CategoryCatalog v-if="data" :category="data.data" />
     <div v-else-if="status !== 'error'" class="category-status" role="status">
       <p>Kategori yükleniyor…</p>
     </div>

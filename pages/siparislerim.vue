@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { navigateTo, useHead, useRoute } from '#imports'
-import OrdersTemplate from '~/components/templates/OrdersTemplate.vue'
+import OrderHistory from '~/components/organisms/OrderHistory.vue'
 import { useAuthStore } from '~/stores/auth'
 
 defineOptions({ name: 'OrdersPage' })
@@ -25,7 +25,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <OrdersTemplate
+  <OrderHistory
     v-if="mounted && auth.isInitialized && auth.user"
     :key="auth.user.uid + ':' + id"
     :uid="auth.user.uid"

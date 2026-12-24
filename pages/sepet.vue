@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import CartTemplate from '~/components/templates/CartTemplate.vue'
+import CartContents from '~/components/organisms/CartContents.vue'
 
 definePageMeta({ layout: 'checkout' })
 useHead({ title: 'Sepetim | Yıldıztek' })
 </script>
 
 <template>
-  <CartTemplate />
+  <CartContents />
 </template>

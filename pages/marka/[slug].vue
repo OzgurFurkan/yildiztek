@@ -14,7 +14,7 @@ if (!item)
 usePageSeo(item.name, item.name + ' için Yıldıztek kataloğundaki ürünleri ve fiyatları incele.')
 </script>
 <template>
-  <TemplatesCollectionTemplate
+  <OrganismsCollectionCatalog
     v-if="item"
     :title="item.name"
     :brand="item.name"

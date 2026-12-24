@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
 import { navigateTo, useHead } from '#imports'
-import MyReviewsTemplate from '~/components/templates/MyReviewsTemplate.vue'
+import MyReviewList from '~/components/organisms/MyReviewList.vue'
 import { useAuthStore } from '~/stores/auth'
 
 // Like the order pages, a custom path avoids nesting the page under hesabim.vue.
@@ -24,7 +24,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <MyReviewsTemplate
+  <MyReviewList
     v-if="mounted && auth.isInitialized && auth.user"
     :key="auth.user.uid"
     :uid="auth.user.uid"

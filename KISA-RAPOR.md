@@ -5,7 +5,7 @@
 
 ## Süreç
 
-Proje, Vue 3 + Vite + JavaScript ile yazılmış küçük bir tek sayfalı uygulamadan başladı. 18 Aralık 2026 denetiminde Nuxt, TypeScript, Express ve Firebase altyapısı yoktu. Sırasıyla Nuxt 3 iskeleti, Express katalog API'si, Firebase oturumu ve Firestore, sepet ve sipariş akışı, yönetici paneli, Atomic Design düzenlemesi ve eksik sayfalar eklendi. Kodlama ajanı olarak GitHub Copilot ve Claude Code kullanıldı.
+Proje, Vue 3 + Vite + JavaScript ile yazılmış küçük bir tek sayfalı uygulamadan başladı. 18 Aralık 2026 denetiminde Nuxt, TypeScript, Express ve Firebase altyapısı yoktu. Sırasıyla Nuxt 3 iskeleti, Express katalog API'si, Firebase oturumu ve Firestore, sepet ve sipariş akışı, yönetici paneli, Atomic Design düzenlemesi ve eksik sayfalar eklendi. Kodlama ajanı olarak GitHub Copilot, Claude Code ve ChatGPT Codex (AI-LOG kayıtlarında "OpenAI Codex") kullanıldı.
 
 ## Karşılaşılan zorluklar
 
@@ -33,7 +33,7 @@ Proje, Vue 3 + Vite + JavaScript ile yazılmış küçük bir tek sayfalı uygul
 - **Görsel sorunlar geç fark edildi:** Marka rengine uymayan yeşil varsayılan düğmeler ve mobil önizlemede kırpılan görsel ancak ekran görüntüsünden sonra düzeltildi.
 - **Telif konusunu çözemedi:** Görsellerin kullanım hakkı insan kontrolü gerektiriyor.
 - **Kod kalitesi aracı geç düzeldi:** ESLint yapılandırmasında TypeScript desteği olmadığı için dosyalar uzun süre ayrıştırılamadı ve denetim hatalı olduğu halde geliştirme sürdü. Son aşamada `typescript-eslint` eklendi; `npx eslint .` artık hatasız tamamlanıyor.
-- **Katman kuralı tam uygulanmadı:** Bazı `components/templates` bileşenleri hâlâ veri çekiyor.
+- **Katman kuralı geç uygulandı:** Bazı `components/templates` bileşenleri uzun süre store, composable veya API kullandı. Son aşamada bunlar `components/organisms` altına taşındı; template'lerde veri erişimi kalmadı.
 
 ## Sonuç
 

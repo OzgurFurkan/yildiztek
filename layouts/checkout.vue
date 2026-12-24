@@ -4,7 +4,7 @@ import { useRoute, useState } from '#imports'
 import CheckoutSteps from '~/components/molecules/CheckoutSteps.vue'
 
 const route = useRoute()
-// Payment progress lives in CheckoutTemplate; 0 hides the indicator (session check, receipt).
+// Payment progress lives in CheckoutFlow; 0 hides the indicator (session check, receipt).
 const checkoutStep = useState('checkout-step', () => 0)
 const step = computed(() => (route.name === 'sepet' ? 1 : checkoutStep.value))
 </script>
