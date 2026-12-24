@@ -192,6 +192,9 @@ Herkese açık katalog uçları: ürün listesi ve detayı, ilgili ürünler, va
 ## Bilinen eksikler
 
 - **Görsel lisansları:** [data/product-images.json](data/product-images.json) içinde 65 üründeki görsellerin lisansı "Doğrulanmadı" olarak kayıtlıdır. iFixit görselleri yalnızca ticari olmayan kullanım içindir. Proje bu haliyle yayımlanmamalıdır.
+
+- **Görsel kaynakları:** Ürün görselleri ürünlerin kendi satış sitelerinden, bir kısmı Amazon.com'dan, bazıları da iFixit'ten alınmıştır. Öğretim üyesinin açıklaması doğrultusunda yalnızca bu ders projesinde eğitim amacıyla kullanılmaktadır; Teknosa'dan görsel alınmamıştır.
+
 - Arayüz Teknosa'nın birebir kopyası değildir.
 - Ödeme ve kargo simülasyondur. Kart formu yalnızca biçim denetimi yapar.
 - Katalog puanları demodur. Ürün kartları bu demo puanı, ürün detayı ise gerçek yorum ortalamasını gösterir.
