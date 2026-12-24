@@ -7,6 +7,7 @@ import QuantitySelector from '~/components/molecules/QuantitySelector.vue'
 import VariantSelector from '~/components/molecules/VariantSelector.vue'
 import SimilarProducts from '~/components/organisms/SimilarProducts.vue'
 import ProductReviews from '~/components/organisms/ProductReviews.vue'
+import { useProductReviews } from '~/composables/useReviews'
 import { catalogCategories } from '~/data/categories'
 import type { Product, ProductVariants } from '~/types/catalog'
 import { useCartStore } from '~/stores/cart'
@@ -24,6 +25,10 @@ const props = defineProps<{
 }>()
 
 const { availability, label, failed, retry } = useAvailability(() => [props.product.id])
+
+// One instance for the summary at the top and the list below, so reviews are fetched once.
+const reviewList = useProductReviews(props.product.id)
+const { reviews, average, pending: reviewsPending, error: reviewsError } = reviewList
 
 const favorite = computed(() => favorites.isFavorite(props.product.id))
 
@@ -76,7 +81,16 @@ const features = computed(() =>
           <p class="product-brand">{{ product.brand }}</p>
           <h1 :id="`product-${product.id}`">{{ product.name }}</h1>
 
-          <AtomsRatingScore :score="product.rating" :count="product.reviewCount" />
+          <p class="review-summary" role="status">
+            <template v-if="reviewsPending">Değerlendirmeler yükleniyor…</template>
+            <template v-else-if="reviewsError">Değerlendirmeler yüklenemedi.</template>
+            <template v-else-if="reviews.length">
+              <AtomsReviewStars :rating="average" />
+              <strong>{{ average.toLocaleString('tr-TR', { maximumFractionDigits: 1 }) }}</strong>
+              · {{ reviews.length }} değerlendirme
+            </template>
+            <template v-else>Henüz değerlendirme yok</template>
+          </p>
 
           <div class="product-price">
             <AtomsPriceTag :amount="product.price" />
@@ -141,7 +155,7 @@ const features = computed(() =>
         </div>
       </section>
 
-      <ProductReviews :key="product.id" :product-id="product.id" />
+      <ProductReviews :key="product.id" :list="reviewList" />
 
       <SimilarProducts
         :key="product.id"
@@ -251,11 +265,12 @@ h1 {
   line-height: 1.18;
 }
 
-.product-rating {
+.review-summary {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 7px;
-  margin-top: 17px;
+  margin: 17px 0 0;
   color: #766e66;
   font-size: 12px;
 }

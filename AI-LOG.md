@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-24 | Yorum ortalaması, teslim belgeleri ve temiz kurulum
+- **Kullanılan yapay zekâ aracı:** Claude Code.
+- **İstem özeti:** Ürün detayındaki puan alanını gerçek yorumlara bağlamak; `jsconfig.json` temizliği; Türkçe `README.md` ve `KISA-RAPOR.md`; temiz klonda kurulum doğrulaması. Commit yok.
+- **Çıktı değerlendirmesi:** Özet ve yorum listesi tek `useProductReviews` örneğini paylaşır. Kartlardaki demo puanlar değişmedi. İlk temiz klonda yalnızca kökte `npm ci` sonrasında `typecheck`, `build` ve `generate` başarısız oldu; `server-api` paketleri kurulmuyordu.
+- **Yapılan düzeltmeler:** Kök `package.json` dosyasına `postinstall` eklendi; paket listesi değişmedi. `.env.example` dosyasına boş `NUXT_PUBLIC_PRIMEUI_LICENSE` eklendi. `jsconfig.json` silindi.
+- **Test/doğrulama sonuçları:** Commit edilmemiş değişiklikler uygulanmış yeni klonda (`.env.local` olmadan) `npm ci`, `typecheck`, `build`, `generate`, API typecheck başarılı; API testleri 37/37. Tarayıcı testi, gerçek Firebase ile yorum akışı ve README'deki Firebase/ADC adımları denenmedi.
+
 ### 2026-12-24 | Demo kart formu, adet seçici ve Vite temizliği
 - **Kullanılan yapay zekâ aracı:** Claude Code.
 - **İstem özeti:** Ödeme adımına yalnızca istemcide doğrulanan demo kart formu; ürün detayı ve hızlı bakışa adet seçici; kullanılmayan `pages/primevue-test.vue` ve Vite kalıntılarının silinmesi. Yeni paket ve commit yok.

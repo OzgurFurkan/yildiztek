@@ -3,15 +3,14 @@ import { onMounted, ref } from 'vue'
 import Button from 'primevue/button'
 import ReviewForm from '~/components/molecules/ReviewForm.vue'
 import ReviewItem from '~/components/molecules/ReviewItem.vue'
-import { useProductReviews } from '~/composables/useReviews'
+import type { useProductReviews } from '~/composables/useReviews'
 import { useAuthStore } from '~/stores/auth'
 import { useUiStore } from '~/stores/ui'
 
-const props = defineProps<{ productId: string }>()
+const props = defineProps<{ list: ReturnType<typeof useProductReviews> }>()
 const auth = useAuthStore()
 const ui = useUiStore()
-const { reviews, pending, error, load, average, ownReview, saving, saveError, submit } =
-  useProductReviews(props.productId)
+const { reviews, pending, error, load, average, ownReview, saving, saveError, submit } = props.list
 // The server cannot know the session, so decide between form and sign-in after mounting.
 const mounted = ref(false)
 onMounted(() => {
