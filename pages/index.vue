@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { useCatalogStore } from '~/stores/catalog'
 import type { ApiResponse } from '~/types/api'
 import type { Banner, Campaign } from '~/types/catalog'
 
 const options = { retry: 0, timeout: 8000 }
-const [categories, campaigns, banners] = await Promise.all([
-  useCatalogCategories(),
+const catalog = useCatalogStore()
+const [, campaigns, banners] = await Promise.all([
+  catalog.loadCategories(),
   useApiFetch<ApiResponse<Campaign[]>>('/campaigns', options),
   useApiFetch<ApiResponse<Banner[]>>('/banners', options),
 ])
@@ -18,10 +20,16 @@ usePageSeo('Teknoloji mağazası', 'Telefon, bilgisayar ve ev teknolojilerini ke
 
 <template>
   <TemplatesHomeTemplate
-    :categories="section(categories.data.value, categories.status.value)"
+    :categories="
+      catalog.categoriesStatus === 'success'
+        ? catalog.categories
+        : catalog.categoriesStatus === 'error'
+          ? null
+          : undefined
+    "
     :campaigns="section(campaigns.data.value, campaigns.status.value)"
     :banners="section(banners.data.value, banners.status.value)"
-    @retry-categories="categories.refresh()"
+    @retry-categories="catalog.loadCategories(true)"
     @retry-campaigns="campaigns.refresh()"
     @retry-banners="banners.refresh()"
   />

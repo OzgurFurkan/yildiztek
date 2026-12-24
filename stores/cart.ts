@@ -11,12 +11,15 @@ import {
   type CartChange,
 } from '../utils/cartSync'
 import { useAuthStore } from './auth'
+import { useUiStore } from './ui'
 
 const prices = new Map(sampleProducts.map(({ id, price }) => [id, price]))
+const names = new Map(sampleProducts.map(({ id, name }) => [id, name]))
 
 export const useCartStore = defineStore('cart', () => {
   const app = useNuxtApp()
   const auth = useAuthStore()
+  const ui = useUiStore()
   const items = ref<CartItem[]>([])
   const loading = ref(true)
   const saving = ref(false)
@@ -111,11 +114,26 @@ export const useCartStore = defineStore('cart', () => {
     }
   }
 
+  function announce(change: CartChange, before: number) {
+    if (change.kind === 'clear') return ui.notify({ severity: 'info', summary: 'Sepet temizlendi' })
+    if (change.kind === 'merge' || change.kind === 'set') return
+    const detail = names.get(change.productId)
+    if (change.kind === 'add')
+      return ui.notify({ severity: 'success', summary: 'Sepete eklendi', detail })
+    const removed = change.kind === 'remove' || before <= 1
+    const summary = removed ? 'Sepetten çıkarıldı' : 'Sepetteki adet azaltıldı'
+    ui.notify({ severity: 'info', summary, detail })
+  }
+
   async function apply(change: CartChange) {
     const version = generation
     const uid = auth.user?.uid
     if (disabled.value || !isCurrent(version, uid)) return false
     error.value = ''
+    const before =
+      'productId' in change
+        ? (items.value.find((item) => item.productId === change.productId)?.quantity ?? 0)
+        : 0
     if (!uid) {
       if (change.kind === 'merge') return false
       if (change.kind === 'clear') items.value = []
@@ -129,6 +147,7 @@ export const useCartStore = defineStore('cart', () => {
       }
       try {
         saveGuestCart(items.value)
+        announce(change, before)
         return true
       } catch {
         error.value = 'Sepet yalnızca bu sekmede güncellendi. Tarayıcıya kaydedilemedi.'
@@ -140,6 +159,7 @@ export const useCartStore = defineStore('cart', () => {
     try {
       await account.write(change)
       if (!isCurrent(version, uid)) return false
+      announce(change, before)
       if (change.kind === 'merge') {
         canMerge.value = false
         try {

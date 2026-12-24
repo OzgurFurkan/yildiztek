@@ -10,12 +10,14 @@ import {
   saveGuestFavorites,
 } from '../utils/favoritesSync'
 import { useAuthStore } from './auth'
+import { useUiStore } from './ui'
 
-const catalog = new Set(sampleProducts.map(({ id }) => id))
+const names = new Map(sampleProducts.map(({ id, name }) => [id, name]))
 
 export const useFavoritesStore = defineStore('favorites', () => {
   const app = useNuxtApp()
   const auth = useAuthStore()
+  const ui = useUiStore()
   const ids = ref<string[]>([])
   const loading = ref(true)
   const saving = ref(false)
@@ -109,6 +111,15 @@ export const useFavoritesStore = defineStore('favorites', () => {
     }
   }
 
+  function announce(change: FavoriteChange) {
+    if (change.kind === 'merge') return
+    ui.notify({
+      severity: change.kind === 'add' ? 'success' : 'info',
+      summary: change.kind === 'add' ? 'Favorilere eklendi' : 'Favorilerden çıkarıldı',
+      detail: names.get(change.productId),
+    })
+  }
+
   async function apply(change: FavoriteChange) {
     const version = generation
     const uid = auth.user?.uid
@@ -122,6 +133,7 @@ export const useFavoritesStore = defineStore('favorites', () => {
       if (change.kind === 'add') ids.value.push(change.productId)
       try {
         saveGuestFavorites(ids.value)
+        announce(change)
       } catch {
         failedId.value = target
         error.value = 'Favoriler yalnızca bu sekmede güncellendi. Tarayıcıya kaydedilemedi.'
@@ -133,6 +145,7 @@ export const useFavoritesStore = defineStore('favorites', () => {
     try {
       await account.write(change)
       if (!isCurrent(version, uid)) return
+      announce(change)
       if (change.kind === 'merge') {
         canMerge.value = false
         try {
@@ -158,7 +171,7 @@ export const useFavoritesStore = defineStore('favorites', () => {
   }
 
   function toggle(productId: string) {
-    if (!catalog.has(productId)) return
+    if (!names.has(productId)) return
     if (loadFailed.value) {
       // The saved state is unknown, so reload it instead of guessing.
       void connect()

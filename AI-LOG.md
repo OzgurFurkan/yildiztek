@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-24 | UI ve katalog store'ları, toast, mini sepet, giriş modalı
+- **Kullanılan yapay zekâ aracı:** Claude Code.
+- **İstem özeti:** stores/ui.ts ve stores/catalog.ts; sepet/favori toast'ları, sağdan açılan mini sepet, misafir ödeme adımında giriş modalı.
+- **Çıktı değerlendirmesi:** Toast, Drawer ve Dialog app.vue içindeki AppOverlays bileşeninde toplandı. Menü verisi ve kategori filtre durumu catalog store'una taşındı; useCatalogCategories ve useMenuCatalog composable'ları kaldırıldı. Modalden girişte kullanıcı sepette kalır. Paket kurulmadı, commit oluşturulmadı.
+- **Yapılan düzeltmeler:** Yok.
+- **Test/doğrulama sonuçları:** typecheck ve build başarılı. Headless Edge ile misafir akışları (SSR menü, menü markaları, filtre/sıfırlama, toast'lar, mini sepet, giriş modalı ve boş form doğrulaması, /giris) geçti, konsol hatası görülmedi. Başarılı giriş ve girişli sepet/favori akışı test edilmedi. ESLint temiz değil (mevcut yapılandırma sorunları).
+
 ### 2026-12-24 | Favoriler özelliği
 - **Kullanılan yapay zekâ aracı:** Claude Code.
 - **İstem özeti:** Favoriler Pinia store'u; girişli kullanıcı için Firestore users/{uid}/favorites, misafir için yerel saklama; kural izni, ürün kartı ve detayda favori butonu, /hesabim/favoriler sayfası.

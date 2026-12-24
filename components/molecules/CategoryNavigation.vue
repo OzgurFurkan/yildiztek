@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onServerPrefetch, onUnmounted, ref, watch } from 'vue'
+import { useCatalogStore } from '~/stores/catalog'
 import CategoryMenuDetails from './CategoryMenuDetails.vue'
 import type { CategorySlug } from '~/types/catalog'
 
@@ -25,9 +26,10 @@ const membership: Record<CategorySlug, Group> = {
   'coffee-machine': 'home',
 }
 
-const { data, status, refresh } = useCatalogCategories()
-const { catalog, load } = useMenuCatalog()
-const categories = computed(() => Array.isArray(data.value?.data) ? data.value.data : [])
+const catalogStore = useCatalogStore()
+const status = computed(() => catalogStore.categoriesStatus)
+const categories = computed(() => catalogStore.categories)
+onServerPrefetch(() => catalogStore.loadCategories())
 const groups = computed(() => Object.entries(groupNames).map(([id, name]) => ({
   id,
   name,
@@ -115,12 +117,14 @@ function closeDropdown(event: KeyboardEvent): void {
 }
 
 watch([activeGroup, activeCategory], ([group, category]) => {
-  if (group || category) load()
+  if (group || category) catalogStore.loadMenu()
 })
 
 watch(() => route.fullPath, closeMenus)
 
 onMounted(() => {
+  // Client-only pages, and static pages built without the API, load here.
+  void catalogStore.loadCategories(true)
   document.addEventListener('keydown', closeDropdown)
   document.addEventListener('pointerdown', dismissOutside)
   document.addEventListener('focusin', dismissOutside)
@@ -137,10 +141,10 @@ onUnmounted(() => {
 <template>
   <nav ref="navigation" class="category-bar" aria-label="Ürün kategorileri" @pointerenter="cancelPending" @pointerleave="leaveMenu">
     <div class="category-content">
-      <span v-if="status === 'pending'" role="status">Kategoriler yükleniyor…</span>
+      <span v-if="status === 'idle' || status === 'pending'" role="status">Kategoriler yükleniyor…</span>
       <span v-else-if="!groups.length" role="alert">
         Kategorilere ulaşılamadı.
-        <button type="button" @click="refresh()">Tekrar dene</button>
+        <button type="button" @click="catalogStore.loadCategories(true)">Tekrar dene</button>
       </span>
       <button
         v-else
@@ -172,8 +176,8 @@ onUnmounted(() => {
             :id="`group-${group.id}`"
             class="dropdown"
             :categories="group.categories"
-            :catalog="catalog"
-            @retry="load(true)"
+            :catalog="catalogStore.menu"
+            @retry="catalogStore.loadMenu(true)"
             @pointerenter="cancelPending"
             @select="closeMenus"
           />
@@ -218,8 +222,8 @@ onUnmounted(() => {
                 :id="`details-${category.slug}`"
                 class="panel-detail"
                 :categories="[category]"
-                :catalog="catalog"
-                @retry="load(true)"
+                :catalog="catalogStore.menu"
+                @retry="catalogStore.loadMenu(true)"
                 @pointerenter="cancelPending"
                 @select="closeMenus"
               />

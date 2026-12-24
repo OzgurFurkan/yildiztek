@@ -97,3 +97,10 @@ export interface Brand {
   name: string
   href: string
 }
+
+export interface MenuCatalog {
+  pending: boolean
+  failed: boolean
+  products: Product[]
+  brands: Brand[]
+}

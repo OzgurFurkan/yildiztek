@@ -7,10 +7,12 @@ import { catalogCategories } from '~/data/categories'
 import type { Product } from '~/types/catalog'
 import { useCartStore } from '~/stores/cart'
 import { useFavoritesStore } from '~/stores/favorites'
+import { useUiStore } from '~/stores/ui'
 import { MAX_CART_QUANTITY } from '~/types/cart'
 
 const cart = useCartStore()
 const favorites = useFavoritesStore()
+const ui = useUiStore()
 
 const props = defineProps<{
   product: Product
@@ -19,6 +21,10 @@ const props = defineProps<{
 const { availability, label, failed, retry } = useAvailability(() => [props.product.id])
 
 const favorite = computed(() => favorites.isFavorite(props.product.id))
+
+async function addToCart() {
+  if (await cart.addProduct(props.product.id)) ui.openMiniCart()
+}
 
 const atLimit = computed(() =>
   cart.items.some((item) => item.productId === props.product.id && item.quantity >= MAX_CART_QUANTITY),
@@ -76,7 +82,7 @@ const features = computed(() =>
             icon="pi pi-shopping-cart"
             label="Sepete Ekle"
             :disabled="availability[product.id] !== true || atLimit || cart.disabled"
-            @click="cart.addProduct(product.id)"
+            @click="addToCart"
           />
           <Button
             class="add-favorite"

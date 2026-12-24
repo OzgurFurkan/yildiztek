@@ -7,7 +7,9 @@ import { useEmailAuth } from '~/composables/useEmailAuth'
 import { useAuthStore } from '~/stores/auth'
 import { displayNameError } from '~/utils/userProfile'
 
-const props = defineProps({ register: Boolean })
+// Embedded forms report success and leave navigation to their container.
+const props = defineProps({ register: Boolean, embedded: Boolean })
+const emit = defineEmits<{ success: [] }>()
 const auth = useAuthStore()
 const { register: registerAccount, login, needsRetry, retryProfile } = useEmailAuth()
 const app = useNuxtApp()
@@ -84,7 +86,8 @@ async function submit() {
     }
     password.value = repeat.value = ''
     attempted.value = false
-    await navigateTo(route.query.devam === 'sepet' ? '/sepet' : '/')
+    if (props.embedded) emit('success')
+    else await navigateTo(route.query.devam === 'sepet' ? '/sepet' : '/')
   } finally {
     submitting.value = false
   }

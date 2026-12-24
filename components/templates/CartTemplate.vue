@@ -9,10 +9,12 @@ import CartItem from '~/components/molecules/CartItem.vue'
 import CartSyncStatus from '~/components/molecules/CartSyncStatus.vue'
 import { sampleProducts } from '~/data/products'
 import { useCartStore } from '~/stores/cart'
+import { useUiStore } from '~/stores/ui'
 import { formatCartPrice } from '~/utils/formatCartPrice'
 
 const cart = useCartStore()
 const auth = useAuthStore()
+const ui = useUiStore()
 const pending = ref(false)
 onMounted(() => {
   watch(() => auth.user?.uid, (uid) => {
@@ -28,6 +30,10 @@ const rows = computed(() =>
 )
 const { availability, loading, failed, retry } = useAvailability(() => rows.value.map(row => row.product.id))
 const unavailable = computed(() => rows.value.filter(row => availability.value[row.product.id] !== true))
+function checkout() {
+  if (!auth.user) return ui.openLogin()
+  return navigateTo('/siparis-tamamla')
+}
 </script>
 
 <template>
@@ -75,7 +81,7 @@ const unavailable = computed(() => rows.value.filter(row => availability.value[r
           icon="pi pi-arrow-right"
           icon-pos="right"
           :disabled="cart.disabled || pending || loading || unavailable.length > 0"
-          @click="navigateTo(auth.user ? '/siparis-tamamla' : '/giris?devam=sepet')"
+          @click="checkout"
         />
       </div>
     </template>

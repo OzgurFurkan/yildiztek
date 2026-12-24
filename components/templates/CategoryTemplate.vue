@@ -3,13 +3,15 @@ import { categoryPhoto } from '~/data/category-hero-products'
 import { computed, ref, watch } from 'vue'
 import ProductFilterBar from '~/components/organisms/ProductFilterBar.vue'
 import ProductGrid from '~/components/organisms/ProductGrid.vue'
+import { useCatalogStore } from '~/stores/catalog'
 import type { PaginatedResponse } from '~/types/api'
 import type { Category, Product, ProductFilterState, ProductPriceFilter } from '~/types/catalog'
 
 const props = defineProps<{ category: Omit<Category, 'campaignCard'> }>()
 
-const defaults: ProductFilterState = { brand: 'all', price: 'all', sort: 'featured' }
-const filterState = ref<ProductFilterState>(defaults)
+// Every category visit starts unfiltered.
+const catalog = useCatalogStore()
+catalog.resetFilters()
 const ranges: Record<ProductPriceFilter, { minPrice?: number; maxPrice?: number }> = {
   all: {},
   'under-10000': { maxPrice: 9999.99 },
@@ -20,9 +22,9 @@ const ranges: Record<ProductPriceFilter, { minPrice?: number; maxPrice?: number 
 // The unfiltered catalog also supplies every brand. Reuse that response for local pages.
 const page = ref(1)
 const pageSize = 8
-const unfiltered = computed(() => filterState.value.brand === 'all' && filterState.value.price === 'all')
+const unfiltered = computed(() => catalog.filters.brand === 'all' && catalog.filters.price === 'all')
 const query = computed(() => {
-  const { brand, price, sort } = filterState.value
+  const { brand, price, sort } = catalog.filters
   return {
     page: unfiltered.value ? 1 : page.value,
     limit: unfiltered.value ? 100 : pageSize,
@@ -54,7 +56,7 @@ const availableBrands = ref<string[]>([])
 watch(
   result,
   (response) => {
-    const { brand, price } = filterState.value
+    const { brand, price } = catalog.filters
     if (!response || brand !== 'all' || price !== 'all') return
 
     availableBrands.value = [...new Set(response.data.map((product) => product.brand))]
@@ -64,17 +66,17 @@ watch(
 )
 
 function applyFilters(filters: ProductFilterState): void {
-  const { brand, price, sort } = filterState.value
+  const { brand, price, sort } = catalog.filters
   if (brand === filters.brand && price === filters.price && sort === filters.sort) return
 
   page.value = 1
-  filterState.value = filters
+  catalog.setFilters(filters)
   void refresh()
 }
 
 function resetFilters(): void {
   page.value = 1
-  applyFilters(defaults)
+  applyFilters({ brand: 'all', price: 'all', sort: 'featured' })
 }
 </script>
 
@@ -116,7 +118,7 @@ function resetFilters(): void {
 
       <ProductFilterBar
         v-if="availableBrands.length"
-        :filters="filterState"
+        :filters="catalog.filters"
         :available-brands="availableBrands"
         @change="applyFilters"
       />

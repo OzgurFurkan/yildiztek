@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { CatalogCategory, CategorySlug, Product } from '~/types/catalog'
-import type { useMenuCatalog } from '~/composables/useMenuCatalog'
+import type { CatalogCategory, CategorySlug, MenuCatalog, Product } from '~/types/catalog'
 import { formatCartPrice } from '~/utils/formatCartPrice'
 
 const props = defineProps<{
   categories: CatalogCategory[]
-  catalog: ReturnType<typeof useMenuCatalog>['catalog']['value']
+  catalog: MenuCatalog
 }>()
 const emit = defineEmits<{ select: []; retry: [] }>()
 
