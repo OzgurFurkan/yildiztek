@@ -6,7 +6,7 @@ import { useAuthStore } from '~/stores/auth'
 
 defineOptions({ name: 'OrdersPage' })
 // eslint-disable-next-line no-undef -- Nuxt page macro
-definePageMeta({ middleware: 'auth', path: '/hesabim/siparislerim/:id?' })
+definePageMeta({ layout: 'account', middleware: 'auth', path: '/hesabim/siparislerim/:id?' })
 const route = useRoute()
 const auth = useAuthStore()
 const mounted = ref(false)

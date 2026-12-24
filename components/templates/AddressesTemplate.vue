@@ -20,7 +20,6 @@ const {
 </script>
 <template>
   <main class="addresses">
-    <NuxtLink to="/hesabim">← Hesabım</NuxtLink>
     <header>
       <h1>Adreslerim</h1>
       <Button
@@ -114,7 +113,6 @@ h2 {
   font-size: 1.25rem;
   margin-bottom: 16px;
 }
-a,
 i {
   color: var(--yildiztek-action-text);
   font-weight: 600;

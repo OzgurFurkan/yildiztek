@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-24 | auth, checkout ve account layout'ları
+- **Kullanılan yapay zekâ aracı:** Claude Code.
+- **İstem özeti:** layouts/ altına auth (sade), checkout (adım göstergeli) ve account (yan menülü) layout'larını ekle, sayfaları definePageMeta ile bağla; header, adım göstergesi ve menü iki kez görünmesin.
+- **Çıktı değerlendirmesi:** Auth layout logo + footer (kullanıcı seçimi). Adım göstergesi CartTemplate/CheckoutTemplate içinden checkout layout'una taşındı. Hesap yan menüsü eklenince şablonlardaki tekrar eden "Adreslerim" ve "← Hesabım" bağlantıları kaldırıldı. Admin sayfası default layout'ta kaldı. Paket kurulmadı, commit oluşturulmadı.
+- **Yapılan düzeltmeler:** Eklenen useRoute/useState kullanımları lint için #imports üzerinden açıkça içe aktarıldı.
+- **Test/doğrulama sonuçları:** typecheck ve build başarılı. Değişen dosyalarda ESLint temiz değil (Nuxt otomatik import'ları için no-undef ve tek kelimelik dosya adları). /giris ve /sepet headless Edge ekran görüntüsüyle kontrol edildi (API kapalıyken). Oturum gerektiren sayfalar tarayıcıda test edilmedi.
+
 ### 2026-12-23 | 9.3.4 Görsel manifesti tür düzeltmesi
 
 Kataloğun tamamında görsel bulunduğunda JSON çıkarımı missing alanını içermiyordu. Katalog testi, manifest kayıtlarını opsiyonel string missing alanıyla tiplendiriyor. Görselsiz üründe eksik görsel açıklaması koşulu korundu. Nuxt ve Express strict typecheck geçti. Hedefli katalog testi hem 100/100 katalog hem geçici kopyadaki görselsiz ürün örneğiyle geçti. Gerçek katalog ve görsel dosyaları korundu.

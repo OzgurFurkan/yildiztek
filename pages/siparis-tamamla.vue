@@ -4,7 +4,7 @@ import { navigateTo, useHead } from '#imports'
 import CheckoutTemplate from '~/components/templates/CheckoutTemplate.vue'
 import { useAuthStore } from '~/stores/auth'
 
-definePageMeta({ middleware: 'auth' })
+definePageMeta({ layout: 'checkout', middleware: 'auth' })
 defineOptions({ name: 'CheckoutPage' })
 useHead({ title: 'Siparişi tamamla | Yıldıztek' })
 const auth = useAuthStore()

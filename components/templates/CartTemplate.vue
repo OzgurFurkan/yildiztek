@@ -7,7 +7,6 @@ import { useAuthStore } from '~/stores/auth'
 import { readPendingOrder } from '~/composables/useCheckout'
 import CartItem from '~/components/molecules/CartItem.vue'
 import CartSyncStatus from '~/components/molecules/CartSyncStatus.vue'
-import CheckoutSteps from '~/components/molecules/CheckoutSteps.vue'
 import { sampleProducts } from '~/data/products'
 import { useCartStore } from '~/stores/cart'
 import { formatCartPrice } from '~/utils/formatCartPrice'
@@ -33,7 +32,6 @@ const unavailable = computed(() => rows.value.filter(row => availability.value[r
 
 <template>
   <main class="cart">
-    <CheckoutSteps :step="1" />
     <header>
       <h1>Sepetim</h1>
       <button v-if="rows.length" type="button" :disabled="cart.disabled" @click="cart.clearCart()">
@@ -94,7 +92,7 @@ const unavailable = computed(() => rows.value.filter(row => availability.value[r
 .cart {
   max-width: 1060px;
   margin: 0 auto;
-  padding: 36px 24px 64px;
+  padding: 0 24px 64px;
 }
 
 header,
@@ -182,7 +180,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 @media (max-width: 760px) {
   .cart {
-    padding: 20px 12px 40px;
+    padding: 0 12px 40px;
   }
 }
 </style>

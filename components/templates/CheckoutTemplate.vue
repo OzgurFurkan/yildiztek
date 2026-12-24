@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import Button from 'primevue/button'
-import { useTemplateRef, watch } from 'vue'
+import { useState } from '#imports'
+import { onBeforeUnmount, useTemplateRef, watch, watchEffect } from 'vue'
 import CartSyncStatus from '~/components/molecules/CartSyncStatus.vue'
-import CheckoutSteps from '~/components/molecules/CheckoutSteps.vue'
 import CheckoutAddresses from '~/components/organisms/CheckoutAddresses.vue'
 import { useCheckout } from '~/composables/useCheckout'
 import { useCartStore } from '~/stores/cart'
@@ -24,13 +24,21 @@ const {
   payment,
   proceed,
 } = useCheckout(props.uid)
+// The checkout layout renders the step indicator.
+const step = useState('checkout-step', () => 0)
+watchEffect(() => {
+  step.value = receipt.value ? 0 : payment.value ? 3 : 2
+})
+onBeforeUnmount(() => {
+  step.value = 0
+})
 const heading = useTemplateRef('heading')
 watch([payment, receipt], () => heading.value?.focus(), { flush: 'post' })
 const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' })
 </script>
 
 <template>
-  <main class="checkout">
+  <main class="checkout" :class="{ stepped: !receipt }">
     <section v-if="receipt" class="receipt" role="status">
       <i class="pi pi-check-circle" aria-hidden="true" />
       <h1 ref="heading" tabindex="-1">{{ receipt.title }}</h1>
@@ -44,7 +52,6 @@ const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: '
       <NuxtLink to="/">Alışverişe devam et</NuxtLink>
     </section>
     <template v-else>
-      <CheckoutSteps :step="payment ? 3 : 2" />
       <NuxtLink v-if="!busy" to="/sepet">← Sepetime dön</NuxtLink>
       <h1 ref="heading" tabindex="-1">{{ payment ? 'Ödeme' : 'Adres seçimi' }}</h1>
       <CartSyncStatus />
@@ -136,6 +143,9 @@ const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: '
   color: var(--yildiztek-charcoal);
   line-height: 1.5;
   overflow-wrap: anywhere;
+}
+.checkout.stepped {
+  padding-top: 0;
 }
 a {
   color: var(--yildiztek-action-text);

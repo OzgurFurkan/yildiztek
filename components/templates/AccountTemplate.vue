@@ -19,22 +19,11 @@ defineProps({
         </div>
       </div>
       <ProfileForm :uid="uid" />
-      <NuxtLink to="/adreslerim"><i class="pi pi-map-marker" aria-hidden="true" /> Adreslerim</NuxtLink>
     </section>
   </main>
 </template>
 
 <style scoped>
-a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--yildiztek-border);
-  color: var(--yildiztek-action-text);
-  font-weight: 600;
-}
 main {
   padding: clamp(24px, 5vh, 64px) 16px;
   background: radial-gradient(ellipse at top, #ffe9d8, transparent 65%);

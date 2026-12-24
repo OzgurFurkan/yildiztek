@@ -3,7 +3,7 @@ import { onMounted, ref, watch } from 'vue'
 import { navigateTo, useHead } from '#imports'
 import AddressesTemplate from '~/components/templates/AddressesTemplate.vue'
 import { useAuthStore } from '~/stores/auth'
-definePageMeta({ middleware: 'auth' })
+definePageMeta({ layout: 'account', middleware: 'auth' })
 defineOptions({ name: 'AddressesPage' })
 useHead({ title: 'Adreslerim | Yıldıztek' })
 const auth = useAuthStore()

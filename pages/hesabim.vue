@@ -4,7 +4,7 @@ import { navigateTo, useHead } from '#imports'
 import AccountTemplate from '~/components/templates/AccountTemplate.vue'
 import { useAuthStore } from '~/stores/auth'
 
-definePageMeta({ middleware: 'auth' })
+definePageMeta({ layout: 'account', middleware: 'auth' })
 defineOptions({ name: 'AccountPage' })
 useHead({ title: 'Hesabım | Yıldıztek' })
 const auth = useAuthStore()
