@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-24 | Favoriler özelliği
+- **Kullanılan yapay zekâ aracı:** Claude Code.
+- **İstem özeti:** Favoriler Pinia store'u; girişli kullanıcı için Firestore users/{uid}/favorites, misafir için yerel saklama; kural izni, ürün kartı ve detayda favori butonu, /hesabim/favoriler sayfası.
+- **Çıktı değerlendirmesi:** Sepet senkronizasyonu örnek alındı (ayrı istemci eklentisi, işlemle yazma, isteğe bağlı misafir birleştirme). Favoriler sayfası diğer hesap sayfaları gibi oturum gerektirir. Paket kurulmadı, commit oluşturulmadı.
+- **Yapılan düzeltmeler:** Yok.
+- **Test/doğrulama sonuçları:** typecheck ve build başarılı. Headless Edge ile misafir akışı (kartta ekleme, yenileme sonrası kalıcılık, detayda çıkarma, /hesabim/favoriler → /giris) geçti. Girişli kullanıcı, favoriler sayfası içeriği ve firestore.rules test edilmedi; kural Firebase'de yayınlanmalı. ESLint temiz değil (mevcut yapılandırma import type satırlarında ayrıştırma hatası veriyor).
+
 ### 2026-12-24 | auth, checkout ve account layout'ları
 - **Kullanılan yapay zekâ aracı:** Claude Code.
 - **İstem özeti:** layouts/ altına auth (sade), checkout (adım göstergeli) ve account (yan menülü) layout'larını ekle, sayfaları definePageMeta ile bağla; header, adım göstergesi ve menü iki kez görünmesin.

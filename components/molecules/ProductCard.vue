@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import CampaignArtwork from '~/components/molecules/CampaignArtwork.vue'
 import { catalogCategories } from '~/data/categories'
+import { useFavoritesStore } from '~/stores/favorites'
 import type { Product } from '~/types/catalog'
 
 const props = defineProps<{
@@ -13,6 +14,8 @@ const categoryIcon = computed(
   () => catalogCategories.find((category) => category.slug === props.product.categorySlug)?.icon ?? 'pi-sparkles',
 )
 
+const favorites = useFavoritesStore()
+const favorite = computed(() => favorites.isFavorite(props.product.id))
 </script>
 
 <template>
@@ -24,9 +27,19 @@ const categoryIcon = computed(
         </AtomsProductThumbnail>
       </NuxtLink>
       <AtomsProductBadge :label="product.badge" />
-      <button class="favorite-button" type="button" :aria-label="`${product.name} favorilere ekle`">
-        <i class="pi pi-heart" aria-hidden="true"></i>
+      <button
+        class="favorite-button"
+        :class="{ active: favorite }"
+        type="button"
+        :aria-label="`${product.name} ${favorite ? 'favorilerden çıkar' : 'favorilere ekle'}`"
+        :disabled="favorites.busy"
+        @click="favorites.toggle(product.id)"
+      >
+        <i class="pi" :class="favorite ? 'pi-heart-fill' : 'pi-heart'" aria-hidden="true"></i>
       </button>
+      <p v-if="favorites.error && favorites.failedId === product.id" class="favorite-error" role="alert">
+        {{ favorites.error }}
+      </p>
     </div>
 
     <NuxtLink class="product-content-link" :to="`/urun/${product.id}`">
@@ -123,9 +136,28 @@ const categoryIcon = computed(
   transition: color 150ms ease, border-color 150ms ease;
 }
 
-.favorite-button:hover {
+.favorite-button:hover,
+.favorite-button.active {
   border-color: #f97316;
   color: #f97316;
+}
+
+.favorite-button:disabled {
+  cursor: default;
+}
+
+.favorite-error {
+  position: absolute;
+  z-index: 1;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 4px;
+  color: #902020;
+  background: #fff;
+  font-size: 11px;
 }
 
 .product-content {

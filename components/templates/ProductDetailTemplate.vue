@@ -2,18 +2,23 @@
 import { computed } from 'vue'
 import CampaignArtwork from '~/components/molecules/CampaignArtwork.vue'
 import CartSyncStatus from '~/components/molecules/CartSyncStatus.vue'
+import FavoriteStatus from '~/components/molecules/FavoriteStatus.vue'
 import { catalogCategories } from '~/data/categories'
 import type { Product } from '~/types/catalog'
 import { useCartStore } from '~/stores/cart'
+import { useFavoritesStore } from '~/stores/favorites'
 import { MAX_CART_QUANTITY } from '~/types/cart'
 
 const cart = useCartStore()
+const favorites = useFavoritesStore()
 
 const props = defineProps<{
   product: Product
 }>()
 
 const { availability, label, failed, retry } = useAvailability(() => [props.product.id])
+
+const favorite = computed(() => favorites.isFavorite(props.product.id))
 
 const atLimit = computed(() =>
   cart.items.some((item) => item.productId === props.product.id && item.quantity >= MAX_CART_QUANTITY),
@@ -73,7 +78,18 @@ const features = computed(() =>
             :disabled="availability[product.id] !== true || atLimit || cart.disabled"
             @click="cart.addProduct(product.id)"
           />
+          <Button
+            class="add-favorite"
+            type="button"
+            severity="secondary"
+            outlined
+            :icon="favorite ? 'pi pi-heart-fill' : 'pi pi-heart'"
+            :label="favorite ? 'Favorilerden Çıkar' : 'Favorilere Ekle'"
+            :disabled="favorites.busy"
+            @click="favorites.toggle(product.id)"
+          />
           <CartSyncStatus />
+          <FavoriteStatus />
           <p v-if="atLimit" role="status">
             Bu ürün için {{ MAX_CART_QUANTITY }} adet sınırına ulaştınız.
           </p>
@@ -240,6 +256,10 @@ h1 {
   border-color: var(--yildiztek-orange);
   background: var(--yildiztek-orange);
   color: #272625;
+}
+
+.add-favorite {
+  margin: 18px 0 0 10px;
 }
 
 .source-note {

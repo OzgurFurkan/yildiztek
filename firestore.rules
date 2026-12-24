@@ -46,6 +46,20 @@ service cloud.firestore {
         allow get, list, delete: if isOwner();
         allow create, update: if isOwner() && validCartItem();
       }
+
+      match /favorites/{productId} {
+        function validFavorite() {
+          let data = request.resource.data;
+          return productId.matches('^[a-zA-Z0-9_-]{1,128}$')
+            && data.keys().hasAll(['createdAt'])
+            && data.keys().hasOnly(['createdAt'])
+            && data.createdAt == request.time;
+        }
+
+        allow get, list, delete: if isOwner();
+        allow create: if isOwner() && validFavorite();
+        allow update: if false;
+      }
     }
 
     match /{document=**} {
