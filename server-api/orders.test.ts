@@ -258,6 +258,7 @@ test('tek adres iki amaçla kullanılabilir ve eski adres içermeyen kayıt tekr
   const order = orders.get(key)!
   assert.deepEqual(order.deliveryAddress, order.billingAddress)
   const { deliveryAddress: _delivery, billingAddress: _billing, ...legacy } = order
+  void [_delivery, _billing] // Omitted from the legacy order.
   orders.set(key, legacy)
   assert.equal((await post({ items: lines })).status, 200)
   assert.equal((await post()).status, 409)

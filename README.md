@@ -104,6 +104,7 @@ Ardından çıkış yapıp yeniden girin. Panel `/admin` adresindedir.
 | Komut | İş |
 | --- | --- |
 | `npm run typecheck` | Nuxt tür denetimi |
+| `npx eslint .` | ESLint denetimi (dosya değiştirmez) |
 | `npm run build` / `npm run preview` | Üretim derlemesi ve önizleme |
 | `npm run generate` | Statik çıktı |
 | `npm --prefix server-api test` | API testleri (`node:test`) |
@@ -203,5 +204,5 @@ Herkese açık katalog uçları: ürün listesi ve detayı, ilgili ürünler, va
 - Hazır test kullanıcısı ve örnek sipariş depoda yoktur; kurulumdan sonra elle oluşturulur.
 - Google ile giriş, çoklu dil, karanlık tema ve canlı yayın yoktur.
 - Arayüz için birim testi (Vitest) yoktur; testler yalnızca API tarafındadır.
-- `npx eslint .` hatasız değildir.
+- ESLint tür bilgisi gerektiren kuralları çalıştırmaz; tür hataları `npm run typecheck` ile denetlenir.
 - Firestore kuralları için otomatik test yoktur.

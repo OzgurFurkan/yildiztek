@@ -13,6 +13,13 @@ Her kayıt, tamamlanan bir AI destekli çalışma için aşağıdaki alanlarla t
 
 ## Kayıtlar
 
+### 2026-12-24 | ESLint TypeScript desteği
+- **Kullanılan yapay zekâ aracı:** Claude Code.
+- **İstem özeti:** ESLint yapılandırmasına TypeScript desteği eklemek, gerçek hataları davranışı değiştirmeden düzeltmek, temiz klonda doğrulamak. Toplu `--fix` ve commit yok.
+- **Çıktı değerlendirmesi:** Eski çıktının çoğu taranmaması gereken üretilmiş klasörlerden ve TypeScript ayrıştırma hatalarından geliyordu. Yapılandırma düzeldikten sonra 9 hata (kullanılmayan değişken) ve 1 gereksiz disable yorumu kaldı.
+- **Yapılan düzeltmeler:** Tek devDependency `typescript-eslint` eklendi. Üretilmiş klasörler ve yerel `.github/modernize` araçları tarama dışı. `no-undef` TS/Vue dosyalarında (Nuxt otomatik içe aktarımları; typecheck denetliyor), `vue/multi-word-component-names` yalnızca `pages/`, `layouts/`, `error.vue` için (Nuxt dosya adları) kapatıldı. Kalan hatalar kod içinde `void` ifadeleriyle giderildi.
+- **Test/doğrulama sonuçları:** `npx eslint .`, `npx oxlint .`, `typecheck`, `build`, API typecheck başarılı; API testleri 37/37. Temiz klonda `npm ci`, ESLint, typecheck ve build başarılı. `--fix` çalıştırılmadı; tarayıcı testi yapılmadı.
+
 ### 2026-12-24 | Yorum ortalaması, teslim belgeleri ve temiz kurulum
 - **Kullanılan yapay zekâ aracı:** Claude Code.
 - **İstem özeti:** Ürün detayındaki puan alanını gerçek yorumlara bağlamak; `jsconfig.json` temizliği; Türkçe `README.md` ve `KISA-RAPOR.md`; temiz klonda kurulum doğrulaması. Commit yok.

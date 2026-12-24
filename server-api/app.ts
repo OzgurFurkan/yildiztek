@@ -137,6 +137,7 @@ app.get('/api/products/:id/variants', (req, res: Response<{ data: ProductVariant
 app.use((_req, res) => fail(res, 404, 'NOT_FOUND', 'Adres bulunamadı.'))
 
 app.use((error: unknown, _req: Request, res: Response<ApiError>, _next: NextFunction) => {
+  void _next // Express recognizes an error handler by its four parameters.
   if (error instanceof QueryError) return fail(res, 400, 'INVALID_QUERY', error.message)
   if (error instanceof URIError) return fail(res, 400, 'INVALID_URI', 'Geçersiz adres.')
   fail(res, 500, 'INTERNAL_ERROR', 'İstek işlenemedi.')

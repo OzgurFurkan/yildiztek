@@ -72,6 +72,7 @@ test('adres ekleme, kısmi güncelleme, posta kodunu kaldırma ve silme', async 
   const updated = await send('PATCH', { city: 'Yenişehir', postalCode: '' })
   assert.equal(updated.status, 200)
   const { postalCode: _postalCode, ...base } = sample
+  void _postalCode // Omitted from the expected object.
   assert.deepEqual(await updated.json(), {
     data: { ...base, title: 'Ev', city: 'Yenişehir', addressId: id },
   })

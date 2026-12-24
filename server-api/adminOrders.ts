@@ -185,6 +185,7 @@ export function adminOrderRouter(store: Store = firestore) {
     },
   )
   router.use((err: unknown, _req: express.Request, res: Response, _next: express.NextFunction) => {
+    void _next // Express recognizes an error handler by its four parameters.
     if (err instanceof Conflict) {
       res
         .status(409)

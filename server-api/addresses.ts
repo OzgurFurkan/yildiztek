@@ -88,6 +88,7 @@ export function addressRouter(auth: RequestHandler, book = firestoreBook) {
   router.patch('/:addressId', change)
   router.delete('/:addressId', change)
   const handleError: ErrorRequestHandler = (error: unknown, _req, res, _next) => {
+    void _next // Express recognizes an error handler by its four parameters.
     if (
       error instanceof InvalidAddress ||
       error instanceof SyntaxError ||

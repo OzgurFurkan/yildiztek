@@ -8,7 +8,11 @@ export const addressFormProps = {
 }
 
 export const addressFormEvents = {
-  save: (_data: AddressDocument) => true,
+  // The parameter only types the emitted payload.
+  save: (data: AddressDocument) => {
+    void data
+    return true
+  },
   cancel: () => true,
 }
 

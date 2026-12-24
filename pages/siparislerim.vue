@@ -5,7 +5,6 @@ import OrdersTemplate from '~/components/templates/OrdersTemplate.vue'
 import { useAuthStore } from '~/stores/auth'
 
 defineOptions({ name: 'OrdersPage' })
-// eslint-disable-next-line no-undef -- Nuxt page macro
 definePageMeta({ layout: 'account', middleware: 'auth', path: '/hesabim/siparislerim/:id?' })
 const route = useRoute()
 const auth = useAuthStore()

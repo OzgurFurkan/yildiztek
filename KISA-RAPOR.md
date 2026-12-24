@@ -32,7 +32,7 @@ Proje, Vue 3 + Vite + JavaScript ile yazılmış küçük bir tek sayfalı uygul
 - **Canlı sistemi doğrulayamadı:** Gerçek oturum, ADC ve Firestore kontrollerinin çoğu kullanıcı tarafından yapıldı veya sahte oturum ve bellek içi depo ile denendi.
 - **Görsel sorunlar geç fark edildi:** Marka rengine uymayan yeşil varsayılan düğmeler ve mobil önizlemede kırpılan görsel ancak ekran görüntüsünden sonra düzeltildi.
 - **Telif konusunu çözemedi:** Görsellerin kullanım hakkı insan kontrolü gerektiriyor.
-- **Kod kalitesi aracı temiz değil:** ESLint yapılandırması hata vermeye devam ediyor.
+- **Kod kalitesi aracı geç düzeldi:** ESLint yapılandırmasında TypeScript desteği olmadığı için dosyalar uzun süre ayrıştırılamadı ve denetim hatalı olduğu halde geliştirme sürdü. Son aşamada `typescript-eslint` eklendi; `npx eslint .` artık hatasız tamamlanıyor.
 - **Katman kuralı tam uygulanmadı:** Bazı `components/templates` bileşenleri hâlâ veri çekiyor.
 
 ## Sonuç

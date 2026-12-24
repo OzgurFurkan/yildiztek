@@ -324,6 +324,7 @@ export function orderRouter(
         )
         // The confirmation response does not need private address snapshots.
         const { deliveryAddress: _delivery, billingAddress: _billing, ...summary } = order
+        void [_delivery, _billing] // Omitted from the response.
         res.status(replay ? 200 : 201).json({
           data: { ...summary, orderId, createdAt: order.createdAt.toDate().toISOString() },
         })
